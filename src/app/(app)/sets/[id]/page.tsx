@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BrainCircuit, Layers } from "lucide-react";
+import { BrainCircuit, Copy, Layers } from "lucide-react";
 
 import { UserAvatar } from "@/components/layout/user-avatar";
 import { SetActions } from "@/components/sets/set-actions";
@@ -55,12 +55,30 @@ export default async function SetPage({ params }: SetPageProps) {
               <span aria-hidden>·</span>
               <span>{set.cards.length} ta atama</span>
             </p>
+            {set.copiedFrom && (
+              <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                <Copy className="size-4" aria-hidden />
+                <span>
+                  Asl to&apos;plam:{" "}
+                  <Link
+                    href={`/sets/${set.copiedFrom.id}`}
+                    className="font-semibold text-brand-text hover:underline"
+                  >
+                    {set.copiedFrom.title}
+                  </Link>
+                  {set.copiedFrom.ownerName && <> · {set.copiedFrom.ownerName}</>}
+                </span>
+              </p>
+            )}
           </div>
           <SetActions
             setId={set.id}
             title={set.title}
             isOwner={set.isOwner}
             visibility={set.visibility}
+            canSave={set.canSave}
+            saved={set.saved}
+            canCopy={set.canCopy}
           />
         </div>
 

@@ -5,7 +5,7 @@ flashcards, and master them with an adaptive **Learn** mode that shows the words
 more often. The interface is in Uzbek; code and comments are in English.
 
 **Features:** email/username + password and Google sign-in · set editor with autosave,
-drag-to-reorder and bulk import (paste or CSV) · public / password-protected / private sets ·
+drag-to-reorder and bulk import (paste or CSV) · public / password-protected / private sets · save other people's sets and copy them into your library ·
 flashcards with 3D flip, swipe and keyboard shortcuts · adaptive Learn mode (multiple choice and
 typed answers, typo tolerance, check-ins, summary) · profile with stats, weekly chart, streak
 heatmap and hardest words · signed-in devices with remote sign-out · password reset by email · study groups with invite links, shared sets and member progress ·
@@ -113,6 +113,10 @@ session can be resumed at any time.
 
 ## Notes
 
+- Saving and copying: anyone who can open someone else's set can save it ("Saqlanganlar" in the
+  library, always showing the current content). Public sets can be copied by anyone; password-
+  protected or group-shared sets only when the owner ticks "Nusxa olishga ruxsat berish". A copy
+  is a private, independent set that links back to its source; copies are rate limited.
 - Study groups: up to 15 members join through a secret invite link (the owner can renew it).
   Sets added to a group can be opened by its members even when private or password-protected;
   each member can add their own sets, the owner can remove any set or member.

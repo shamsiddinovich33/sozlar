@@ -53,6 +53,7 @@ model User {
   groupSets     GroupSet[]
   devices       DeviceSession[]
   resetTokens   PasswordResetToken[]
+  savedSets     SavedSet[]
 }
 
 // Auth.js standard models
@@ -104,6 +105,10 @@ model Set {
   description  String?
   visibility   Visibility @default(PRIVATE)
   passwordHash String?
+  /// Others who can open a password-protected or group-shared set may copy it (public sets always can)
+  allowCopy    Boolean    @default(false)
+  /// The set this one was copied from (cleared if that set is deleted)
+  copiedFromId String?
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 
@@ -111,8 +116,25 @@ model Set {
   cards         Card[]
   studySessions StudySession[]
   groupSets     GroupSet[]
+  copiedFrom    Set?           @relation("SetCopies", fields: [copiedFromId], references: [id], onDelete: SetNull)
+  copies        Set[]          @relation("SetCopies")
+  savedBy       SavedSet[]
 
   @@index([ownerId, updatedAt])
+  @@index([copiedFromId])
+}
+
+/// Someone else's set kept in the user's library ("Saqlanganlar"); always shows its current content.
+model SavedSet {
+  userId    String
+  setId     String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  set  Set  @relation(fields: [setId], references: [id], onDelete: Cascade)
+
+  @@id([userId, setId])
+  @@index([setId])
 }
 
 model Card {

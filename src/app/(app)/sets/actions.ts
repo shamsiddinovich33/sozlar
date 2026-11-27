@@ -134,7 +134,7 @@ export async function importCards(
 export async function updateVisibility(
   setId: unknown,
   input: unknown,
-): Promise<ActionResult<{ visibility: Visibility; hasPassword: boolean }>> {
+): Promise<ActionResult<{ visibility: Visibility; hasPassword: boolean; allowCopy: boolean }>> {
   return runAction(async () => {
     const userId = await requireUserId();
     const id = setIdSchema.parse(setId);
@@ -148,7 +148,11 @@ export async function updateVisibility(
       else throw new ActionError(`Parol kamida ${LIMITS.setPasswordMin} ta belgi bo'lishi kerak`);
     }
 
-    await db.set.update({ where: { id }, data: { visibility: data.visibility, passwordHash } });
-    return { visibility: data.visibility, hasPassword: passwordHash !== null };
+    const allowCopy = data.allowCopy ?? false;
+    await db.set.update({
+      where: { id },
+      data: { visibility: data.visibility, passwordHash, allowCopy },
+    });
+    return { visibility: data.visibility, hasPassword: passwordHash !== null, allowCopy };
   });
 }

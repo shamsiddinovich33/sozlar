@@ -99,6 +99,7 @@ export async function getRecentSets(userId: string, take = 10): Promise<SetSumma
 
 /** The user's own sets, optionally filtered by title and sorted. */
 export async function getLibrarySets(userId: string, search: LibrarySearch): Promise<SetSummary[]> {
+  if (search.tab === "saved") return getSavedSets(userId, search);
   const rows = await db.set.findMany({
     where: {
       ownerId: userId,
@@ -109,4 +110,21 @@ export async function getLibrarySets(userId: string, search: LibrarySearch): Pro
     take: 200,
   });
   return rows.map((row) => toSummary(row, userId));
+}
+
+/** Other people's sets the user saved and can still see, newest saved first (or A–Z). */
+async function getSavedSets(userId: string, search: LibrarySearch): Promise<SetSummary[]> {
+  const rows = await db.savedSet.findMany({
+    where: {
+      userId,
+      set: {
+        ...visibleTo(userId),
+        ...(search.q && { title: { contains: search.q, mode: "insensitive" } }),
+      },
+    },
+    select: { createdAt: true, set: { select: summarySelect } },
+    orderBy: search.sort === "az" ? { set: { title: "asc" } } : { createdAt: "desc" },
+    take: 200,
+  });
+  return rows.map((row) => toSummary(row.set, userId, row.createdAt));
 }

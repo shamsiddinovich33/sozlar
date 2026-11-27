@@ -5,11 +5,19 @@ import { usePathname, useRouter } from "next/navigation";
 import { Loader2, Search } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
-import type { LibrarySort } from "@/lib/validators/library";
+import type { LibrarySort, LibraryTab } from "@/lib/validators/library";
 
 const SEARCH_DEBOUNCE_MS = 300;
 
-export function LibraryToolbar({ q, sort }: { q: string; sort: LibrarySort }) {
+export function LibraryToolbar({
+  q,
+  sort,
+  tab,
+}: {
+  q: string;
+  sort: LibrarySort;
+  tab: LibraryTab;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const [query, setQuery] = useState(q);
@@ -19,10 +27,11 @@ export function LibraryToolbar({ q, sort }: { q: string; sort: LibrarySort }) {
       const params = new URLSearchParams();
       if (nextQuery.trim()) params.set("q", nextQuery.trim());
       if (nextSort !== "recent") params.set("sort", nextSort);
+      if (tab !== "mine") params.set("tab", tab);
       const qs = params.toString();
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
     },
-    [pathname, router],
+    [pathname, router, tab],
   );
 
   // Keep the URL in sync with the search box. Re-checks after every navigation, so a slow

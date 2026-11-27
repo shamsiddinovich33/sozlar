@@ -14,6 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { LIMITS } from "@/lib/limits";
@@ -40,6 +41,7 @@ type PrivacyDialogProps = {
   onOpenChange: (open: boolean) => void;
   visibility: Visibility;
   hasPassword: boolean;
+  allowCopy: boolean;
   /** Persists the change; resolves to an error message or null on success. */
   onSave: (input: VisibilityInput) => Promise<string | null>;
 };
@@ -53,8 +55,15 @@ export function PrivacyDialog(props: PrivacyDialogProps) {
   );
 }
 
-function PrivacyForm({ onOpenChange, visibility, hasPassword, onSave }: PrivacyDialogProps) {
+function PrivacyForm({
+  onOpenChange,
+  visibility,
+  hasPassword,
+  allowCopy: savedAllowCopy,
+  onSave,
+}: PrivacyDialogProps) {
   const [value, setValue] = useState<Visibility>(visibility);
+  const [allowCopy, setAllowCopy] = useState(savedAllowCopy);
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -68,7 +77,9 @@ function PrivacyForm({ onOpenChange, visibility, hasPassword, onSave }: PrivacyD
     }
     setSaving(true);
     const input: VisibilityInput =
-      value === "PASSWORD" ? { visibility: value, password } : { visibility: value };
+      value === "PASSWORD"
+        ? { visibility: value, password, allowCopy }
+        : { visibility: value, allowCopy };
     const message = await onSave(input);
     setSaving(false);
     if (message) setError(message);
@@ -128,6 +139,29 @@ function PrivacyForm({ onOpenChange, visibility, hasPassword, onSave }: PrivacyD
                 ? "Parol o'rnatilgan. O'zgartirish uchun yangisini kiriting."
                 : `Kamida ${LIMITS.setPasswordMin} ta belgi`}
             </p>
+          </div>
+        )}
+
+        {value === "PUBLIC" ? (
+          <p className="text-xs text-muted-foreground">
+            Ochiq to&apos;plamni boshqalar o&apos;z kutubxonasiga nusxalay oladi.
+          </p>
+        ) : (
+          <div className="flex items-start gap-2">
+            <Checkbox
+              id="set-allow-copy"
+              checked={allowCopy}
+              onCheckedChange={(checked) => setAllowCopy(checked === true)}
+              className="mt-0.5"
+            />
+            <Label htmlFor="set-allow-copy" className="grid cursor-pointer gap-0.5 font-normal">
+              <span className="font-semibold">Nusxa olishga ruxsat berish</span>
+              <span className="text-xs text-muted-foreground">
+                {value === "PASSWORD"
+                  ? "Parolni biladiganlar va guruhingiz a'zolari to'plamni o'z kutubxonasiga nusxalay oladi"
+                  : "To'plam guruhingizga qo'shilgan bo'lsa, guruh a'zolari uni o'z kutubxonasiga nusxalay oladi"}
+              </span>
+            </Label>
           </div>
         )}
 

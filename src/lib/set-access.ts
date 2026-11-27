@@ -22,3 +22,26 @@ export function decideSetAccess(
       return "not_found";
   }
 }
+
+/** Anyone who may open someone else's set can keep it in their "Saqlanganlar" list. */
+export function canSaveSet(
+  set: { ownerId: string },
+  viewerId: string,
+  decision: AccessDecision,
+): boolean {
+  return decision === "allow" && set.ownerId !== viewerId;
+}
+
+/**
+ * Who may copy a set into their own library: the owner (a duplicate), anyone for public sets,
+ * and people who can open a password-protected or group-shared set only if the owner allowed it.
+ */
+export function canCopySet(
+  set: { ownerId: string; visibility: Visibility; allowCopy: boolean },
+  viewerId: string,
+  decision: AccessDecision,
+): boolean {
+  if (decision !== "allow") return false;
+  if (set.ownerId === viewerId || set.visibility === "PUBLIC") return true;
+  return set.allowCopy;
+}

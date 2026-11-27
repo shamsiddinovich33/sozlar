@@ -7,7 +7,7 @@ import type { Mastery, Visibility } from "@prisma/client";
 import { db } from "@/lib/db";
 import { getAuthSecret } from "@/lib/secret";
 import { isSharedWithUserGroup } from "@/lib/queries/visibility";
-import { decideSetAccess } from "@/lib/set-access";
+import { canCopySet, canSaveSet, decideSetAccess } from "@/lib/set-access";
 import { unlockCookieName, verifyUnlockToken } from "@/lib/unlock-token";
 import type { SetOwner } from "@/types/sets";
 
@@ -27,6 +27,16 @@ export type ViewerSet = {
   visibility: Visibility;
   owner: SetOwner;
   isOwner: boolean;
+  /** Owner's setting: others may copy a password-protected or group-shared set */
+  allowCopy: boolean;
+  /** The viewer may keep this set in "Saqlanganlar" */
+  canSave: boolean;
+  /** The viewer already saved it */
+  saved: boolean;
+  /** The viewer may copy it into their own library */
+  canCopy: boolean;
+  /** Where this set was copied from, when the viewer may know about that set */
+  copiedFrom: { id: string; title: string; ownerName: string | null } | null;
   cards: ViewerCard[];
 };
 
@@ -39,7 +49,7 @@ export type SetViewResult =
 export async function getSetAccess(setId: string, userId: string) {
   const set = await db.set.findUnique({
     where: { id: setId },
-    select: { id: true, ownerId: true, visibility: true },
+    select: { id: true, ownerId: true, visibility: true, allowCopy: true },
   });
   if (!set) return { decision: "not_found" as const, set: null };
   if (set.ownerId === userId || set.visibility === "PUBLIC") {
@@ -57,8 +67,8 @@ export async function getSetAccess(setId: string, userId: string) {
 /** Loads a set with the viewer's progress and favorites, if the viewer may see it. */
 export const getSetForViewer = cache(
   async (setId: string, userId: string): Promise<SetViewResult> => {
-    const { decision } = await getSetAccess(setId, userId);
-    if (decision === "not_found") return { status: "not_found" };
+    const { decision, set: access } = await getSetAccess(setId, userId);
+    if (decision === "not_found" || !access) return { status: "not_found" };
 
     const set = await db.set.findUnique({
       where: { id: setId },
@@ -68,10 +78,27 @@ export const getSetForViewer = cache(
         description: true,
         visibility: true,
         ownerId: true,
+        allowCopy: true,
         owner: { select: { name: true, username: true, image: true } },
+        savedBy: { where: { userId }, select: { userId: true } },
+        copiedFrom: {
+          select: {
+            id: true,
+            title: true,
+            visibility: true,
+            ownerId: true,
+            owner: { select: { name: true, username: true } },
+          },
+        },
       },
     });
     if (!set) return { status: "not_found" };
+    // Never reveal the title of someone else's private source set.
+    const source =
+      set.copiedFrom &&
+      (set.copiedFrom.visibility !== "PRIVATE" || set.copiedFrom.ownerId === userId)
+        ? set.copiedFrom
+        : null;
     if (decision === "needs_password") {
       return { status: "needs_password", set: { id: set.id, title: set.title, owner: set.owner } };
     }
@@ -97,6 +124,15 @@ export const getSetForViewer = cache(
         visibility: set.visibility,
         owner: set.owner,
         isOwner: set.ownerId === userId,
+        allowCopy: set.allowCopy,
+        canSave: canSaveSet(access, userId, decision),
+        saved: set.savedBy.length > 0,
+        canCopy: canCopySet(access, userId, decision),
+        copiedFrom: source && {
+          id: source.id,
+          title: source.title,
+          ownerName: source.owner.username ?? source.owner.name,
+        },
         cards: cards.map((c) => ({
           id: c.id,
           term: c.term,

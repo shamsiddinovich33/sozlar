@@ -13,6 +13,7 @@ export default function NewSetPage() {
         description: "",
         visibility: "PRIVATE",
         hasPassword: false,
+        allowCopy: false,
         cards: [],
       }}
     />

@@ -1,12 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Ellipsis, Pencil, RotateCcw, Share2, Trash2 } from "lucide-react";
+import {
+  Bookmark,
+  BookmarkCheck,
+  Copy,
+  Ellipsis,
+  Loader2,
+  Pencil,
+  RotateCcw,
+  Share2,
+  Trash2,
+} from "lucide-react";
 import { toast } from "sonner";
 import type { Visibility } from "@prisma/client";
 
+import { copySet, setSaved } from "@/app/(app)/sets/library-actions";
 import { deleteSet, resetProgress } from "@/app/(app)/sets/study-actions";
 import { ConfirmDialog } from "@/components/sets/confirm-dialog";
 import { Button } from "@/components/ui/button";
@@ -18,11 +29,58 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-type SetActionsProps = { setId: string; title: string; isOwner: boolean; visibility: Visibility };
+type SetActionsProps = {
+  setId: string;
+  title: string;
+  isOwner: boolean;
+  visibility: Visibility;
+  canSave: boolean;
+  saved: boolean;
+  canCopy: boolean;
+};
 
-export function SetActions({ setId, title, isOwner, visibility }: SetActionsProps) {
+export function SetActions({
+  setId,
+  title,
+  isOwner,
+  visibility,
+  canSave,
+  saved: initiallySaved,
+  canCopy,
+}: SetActionsProps) {
   const router = useRouter();
   const [confirm, setConfirm] = useState<"delete" | "reset" | null>(null);
+  const [saved, setSavedState] = useState(initiallySaved);
+  const [saving, startSaving] = useTransition();
+  const [copying, startCopying] = useTransition();
+
+  function toggleSaved() {
+    const next = !saved;
+    setSavedState(next);
+    startSaving(async () => {
+      const result = await setSaved({ setId, saved: next });
+      if (!result.ok) {
+        setSavedState(!next);
+        toast.error(result.error);
+        return;
+      }
+      toast.success(
+        next ? 'Kutubxonadagi "Saqlanganlar"ga qo\'shildi' : "Saqlanganlardan olib tashlandi",
+      );
+    });
+  }
+
+  function copy() {
+    startCopying(async () => {
+      const result = await copySet(setId);
+      if (!result.ok) {
+        toast.error(result.error);
+        return;
+      }
+      toast.success("Nusxa kutubxonangizga qo'shildi. Uni xohlagancha tahrirlashingiz mumkin");
+      router.push(`/sets/${result.data.id}`);
+    });
+  }
 
   async function share() {
     const url = `${window.location.origin}/sets/${setId}`;
@@ -39,7 +97,24 @@ export function SetActions({ setId, title, isOwner, visibility }: SetActionsProp
   }
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
+      {canSave && (
+        <Button
+          variant={saved ? "secondary" : "outline"}
+          onClick={toggleSaved}
+          disabled={saving}
+          aria-pressed={saved}
+        >
+          {saved ? <BookmarkCheck aria-hidden /> : <Bookmark aria-hidden />}
+          {saved ? "Saqlangan" : "Saqlash"}
+        </Button>
+      )}
+      {canCopy && !isOwner && (
+        <Button variant="outline" onClick={copy} disabled={copying}>
+          {copying ? <Loader2 className="animate-spin" aria-hidden /> : <Copy aria-hidden />}
+          O&apos;zimga nusxalash
+        </Button>
+      )}
       <Button variant="outline" onClick={() => void share()}>
         <Share2 aria-hidden />
         Ulashish
@@ -57,6 +132,18 @@ export function SetActions({ setId, title, isOwner, visibility }: SetActionsProp
                 <Pencil aria-hidden />
                 Tahrirlash
               </Link>
+            </DropdownMenuItem>
+          )}
+          {isOwner && (
+            <DropdownMenuItem onSelect={copy} disabled={copying}>
+              <Copy aria-hidden />
+              Nusxa yaratish
+            </DropdownMenuItem>
+          )}
+          {!isOwner && !canCopy && (
+            <DropdownMenuItem disabled>
+              <Copy aria-hidden />
+              Nusxa olish yopiq (muallif ruxsat bermagan)
             </DropdownMenuItem>
           )}
           <DropdownMenuItem onSelect={() => setConfirm("reset")}>

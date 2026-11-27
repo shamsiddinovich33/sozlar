@@ -55,6 +55,7 @@ export type SetEditorInitial = {
   description: string;
   visibility: Visibility;
   hasPassword: boolean;
+  allowCopy: boolean;
   cards: SavedCard[];
 };
 
@@ -85,6 +86,7 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
   );
   const [visibility, setVisibility] = useState(initial.visibility);
   const [hasPassword, setHasPassword] = useState(initial.hasPassword);
+  const [allowCopy, setAllowCopy] = useState(initial.allowCopy);
   const [importOpen, setImportOpen] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [finishing, setFinishing] = useState(false);
@@ -271,6 +273,7 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
     if (!result.ok) return result.error;
     setVisibility(result.data.visibility);
     setHasPassword(result.data.hasPassword);
+    setAllowCopy(result.data.allowCopy);
     toast.success("Ko'rinish sozlamasi saqlandi");
     return null;
   }
@@ -418,6 +421,7 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
         onOpenChange={setPrivacyOpen}
         visibility={visibility}
         hasPassword={hasPassword}
+        allowCopy={allowCopy}
         onSave={handleVisibilitySave}
       />
     </div>

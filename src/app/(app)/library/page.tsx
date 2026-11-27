@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { BookOpenText, SearchX } from "lucide-react";
+import { BookOpenText, Bookmark, SearchX } from "lucide-react";
 
 import { LibraryToolbar } from "@/components/library/library-toolbar";
 import { EmptyState } from "@/components/sets/empty-state";
@@ -11,11 +11,17 @@ import { Button } from "@/components/ui/button";
 import { groupByRecency } from "@/lib/dates";
 import { getLibrarySets } from "@/lib/queries/sets";
 import { requireUser } from "@/lib/session";
+import { cn } from "@/lib/utils";
 import { librarySearchSchema } from "@/lib/validators/library";
 import type { LibrarySearch } from "@/lib/validators/library";
 import type { SetSummary } from "@/types/sets";
 
 export const metadata: Metadata = { title: "Kutubxonam" };
+
+const TABS = [
+  { id: "mine", label: "Mening to'plamlarim" },
+  { id: "saved", label: "Saqlanganlar" },
+] as const;
 
 type LibraryPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -41,8 +47,28 @@ export default async function LibraryPage({ searchParams }: LibraryPageProps) {
   return (
     <div className="grid gap-6">
       <h1 className="text-2xl font-bold sm:text-3xl">Kutubxonam</h1>
-      <LibraryToolbar q={search.q ?? ""} sort={search.sort} />
-      <Suspense key={`${search.q ?? ""}|${search.sort}`} fallback={<SetListSkeleton count={6} />}>
+      <nav aria-label="Kutubxona bo'limlari" className="flex gap-6 border-b border-border">
+        {TABS.map((t) => (
+          <Link
+            key={t.id}
+            href={t.id === "saved" ? "/library?tab=saved" : "/library"}
+            aria-current={search.tab === t.id ? "page" : undefined}
+            className={cn(
+              "-mb-px border-b-2 pb-2.5 text-sm font-semibold transition-colors",
+              search.tab === t.id
+                ? "border-brand text-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {t.label}
+          </Link>
+        ))}
+      </nav>
+      <LibraryToolbar q={search.q ?? ""} sort={search.sort} tab={search.tab} />
+      <Suspense
+        key={`${search.tab}|${search.q ?? ""}|${search.sort}`}
+        fallback={<SetListSkeleton count={6} />}
+      >
         <LibraryResults userId={user.id} search={search} />
       </Suspense>
     </div>
@@ -63,6 +89,12 @@ async function LibraryResults({ userId, search }: { userId: string; search: Libr
             icon={SearchX}
             title="Hech narsa topilmadi"
             description={`"${search.q}" bo'yicha to'plam topilmadi. Boshqa so'z bilan qidirib ko'ring.`}
+          />
+        ) : search.tab === "saved" ? (
+          <EmptyState
+            icon={Bookmark}
+            title="Saqlangan to'plamlar yo'q"
+            description="Boshqalarning to'plamini ochib, «Saqlash» tugmasini bosing — u shu yerda turadi."
           />
         ) : (
           <EmptyState

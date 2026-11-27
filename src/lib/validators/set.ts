@@ -66,11 +66,15 @@ export const importCardsSchema = z.object({
   options: importOptionsSchema,
 });
 
+/** Others who can open a password-protected or group-shared set may copy it. */
+const allowCopy = z.boolean().optional();
+
 export const visibilitySchema = z.discriminatedUnion("visibility", [
-  z.object({ visibility: z.literal("PUBLIC") }),
-  z.object({ visibility: z.literal("PRIVATE") }),
+  z.object({ visibility: z.literal("PUBLIC"), allowCopy }),
+  z.object({ visibility: z.literal("PRIVATE"), allowCopy }),
   z.object({
     visibility: z.literal("PASSWORD"),
+    allowCopy,
     /** Empty keeps the current password (if any). */
     password: z
       .string()
@@ -100,3 +104,5 @@ export const submitAnswerSchema = z.object({
   /** Study session to count the answer in */
   sessionId: cardIdSchema.optional(),
 });
+
+export const savedSetSchema = z.object({ setId: setIdSchema, saved: z.boolean() });
