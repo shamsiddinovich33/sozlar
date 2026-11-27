@@ -8,7 +8,7 @@ import { summarizeProgress } from "@/lib/learning";
 import type { LibrarySearch } from "@/lib/validators/library";
 import type { ContinueSet, SetSummary } from "@/types/sets";
 
-const summarySelect = {
+export const summarySelect = {
   id: true,
   title: true,
   visibility: true,
@@ -18,9 +18,9 @@ const summarySelect = {
   _count: { select: { cards: true } },
 } satisfies Prisma.SetSelect;
 
-type SummaryRow = Prisma.SetGetPayload<{ select: typeof summarySelect }>;
+export type SummaryRow = Prisma.SetGetPayload<{ select: typeof summarySelect }>;
 
-function toSummary(row: SummaryRow, userId: string, lastStudiedAt?: Date): SetSummary {
+export function toSummary(row: SummaryRow, userId: string, lastStudiedAt?: Date): SetSummary {
   const isOwner = row.ownerId === userId;
   const candidates = [lastStudiedAt, isOwner ? row.updatedAt : undefined].filter(
     (d): d is Date => d instanceof Date,

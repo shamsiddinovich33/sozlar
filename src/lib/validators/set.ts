@@ -68,9 +68,11 @@ export const importCardsSchema = z.object({
 
 /** Others who can open a password-protected or group-shared set may copy it. */
 const allowCopy = z.boolean().optional();
+/** List a public set in "Kashf etish" (ignored for other visibilities). */
+const discoverable = z.boolean().optional();
 
 export const visibilitySchema = z.discriminatedUnion("visibility", [
-  z.object({ visibility: z.literal("PUBLIC"), allowCopy }),
+  z.object({ visibility: z.literal("PUBLIC"), allowCopy, discoverable }),
   z.object({ visibility: z.literal("PRIVATE"), allowCopy }),
   z.object({
     visibility: z.literal("PASSWORD"),

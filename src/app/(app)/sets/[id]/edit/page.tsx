@@ -24,6 +24,7 @@ export default async function EditSetPage({ params }: { params: Promise<{ id: st
       visibility: true,
       passwordHash: true,
       allowCopy: true,
+      discoverable: true,
       cards: {
         orderBy: [{ position: "asc" }, { createdAt: "asc" }],
         select: { id: true, term: true, definition: true, position: true },
@@ -42,6 +43,7 @@ export default async function EditSetPage({ params }: { params: Promise<{ id: st
         visibility: set.visibility,
         hasPassword: set.passwordHash !== null,
         allowCopy: set.allowCopy,
+        discoverable: set.discoverable,
         cards: set.cards,
       }}
     />

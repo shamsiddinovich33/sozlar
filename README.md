@@ -5,7 +5,7 @@ flashcards, and master them with an adaptive **Learn** mode that shows the words
 more often. The interface is in Uzbek; code and comments are in English.
 
 **Features:** email/username + password and Google sign-in · set editor with autosave,
-drag-to-reorder and bulk import (paste or CSV) · public / password-protected / private sets · save other people's sets and copy them into your library ·
+drag-to-reorder and bulk import (paste or CSV) · public / password-protected / private sets · save other people's sets and copy them into your library · "Kashf etish" search of public sets ·
 flashcards with 3D flip, swipe and keyboard shortcuts · adaptive Learn mode (multiple choice and
 typed answers, typo tolerance, check-ins, summary) · profile with stats, weekly chart, streak
 heatmap and hardest words · signed-in devices with remote sign-out · password reset by email · study groups with invite links, shared sets and member progress ·
@@ -82,7 +82,7 @@ prisma/
 src/
   app/(marketing)/       landing page
   app/(auth)/            login, register (+ server actions)
-  app/(app)/             dashboard, library, profile, sets/{new,[id],[id]/edit,flashcards,learn}
+  app/(app)/             dashboard, library, explore, groups, profile, sets/{new,[id],[id]/edit,flashcards,learn}
   components/            ui (shadcn), flashcard, learn, set-editor, import-dialog, charts, …
   lib/learning/          adaptive learning algorithm (framework-independent, fully tested)
   lib/validators/        Zod schemas (Uzbek error messages)
@@ -113,6 +113,10 @@ session can be resumed at any time.
 
 ## Notes
 
+- "Kashf etish" lists public sets whose owners ticked "Kashf etish bo'limida ko'rsatish" (on by
+  default when a set becomes public, off for sets that were public before the feature) and that
+  have at least 4 cards. It searches titles, descriptions and cards, sorted by saves and copies
+  or by date. Password-protected and private sets are never listed.
 - Saving and copying: anyone who can open someone else's set can save it ("Saqlanganlar" in the
   library, always showing the current content). Public sets can be copied by anyone; password-
   protected or group-shared sets only when the owner ticks "Nusxa olishga ruxsat berish". A copy

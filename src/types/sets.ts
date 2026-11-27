@@ -22,3 +22,10 @@ export type ContinueSet = SetSummary & {
   /** Overall progress with partial credit, 0–100 */
   progressPercent: number;
 };
+
+/** A public set listed in "Kashf etish". */
+export type ExploreSet = SetSummary & {
+  description: string | null;
+  savedCount: number;
+  copyCount: number;
+};

@@ -14,6 +14,7 @@ export default function NewSetPage() {
         visibility: "PRIVATE",
         hasPassword: false,
         allowCopy: false,
+        discoverable: false,
         cards: [],
       }}
     />

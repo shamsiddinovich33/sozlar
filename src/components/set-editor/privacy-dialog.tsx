@@ -42,6 +42,7 @@ type PrivacyDialogProps = {
   visibility: Visibility;
   hasPassword: boolean;
   allowCopy: boolean;
+  discoverable: boolean;
   /** Persists the change; resolves to an error message or null on success. */
   onSave: (input: VisibilityInput) => Promise<string | null>;
 };
@@ -60,10 +61,15 @@ function PrivacyForm({
   visibility,
   hasPassword,
   allowCopy: savedAllowCopy,
+  discoverable: savedDiscoverable,
   onSave,
 }: PrivacyDialogProps) {
   const [value, setValue] = useState<Visibility>(visibility);
   const [allowCopy, setAllowCopy] = useState(savedAllowCopy);
+  // A set that becomes public is listed by default; an already public one keeps its setting.
+  const [discoverable, setDiscoverable] = useState(
+    visibility === "PUBLIC" ? savedDiscoverable : true,
+  );
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -79,7 +85,9 @@ function PrivacyForm({
     const input: VisibilityInput =
       value === "PASSWORD"
         ? { visibility: value, password, allowCopy }
-        : { visibility: value, allowCopy };
+        : value === "PUBLIC"
+          ? { visibility: value, allowCopy, discoverable }
+          : { visibility: value, allowCopy };
     const message = await onSave(input);
     setSaving(false);
     if (message) setError(message);
@@ -143,9 +151,21 @@ function PrivacyForm({
         )}
 
         {value === "PUBLIC" ? (
-          <p className="text-xs text-muted-foreground">
-            Ochiq to&apos;plamni boshqalar o&apos;z kutubxonasiga nusxalay oladi.
-          </p>
+          <div className="flex items-start gap-2">
+            <Checkbox
+              id="set-discoverable"
+              checked={discoverable}
+              onCheckedChange={(checked) => setDiscoverable(checked === true)}
+              className="mt-0.5"
+            />
+            <Label htmlFor="set-discoverable" className="grid cursor-pointer gap-0.5 font-normal">
+              <span className="font-semibold">Kashf etish bo&apos;limida ko&apos;rsatish</span>
+              <span className="text-xs text-muted-foreground">
+                Har kim to&apos;plamingizni qidiruv orqali topa oladi. Ochiq to&apos;plamni
+                boshqalar o&apos;z kutubxonasiga nusxalay oladi.
+              </span>
+            </Label>
+          </div>
         ) : (
           <div className="flex items-start gap-2">
             <Checkbox

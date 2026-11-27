@@ -8,6 +8,8 @@ export const LIMITS = {
   setPasswordMin: 4,
   setPasswordMax: 72,
   minCardsToStudy: 2,
+  /** Smaller public sets are not listed in "Kashf etish" */
+  minCardsToDiscover: 4,
 } as const;
 
 export const DEFAULT_SET_TITLE = "Nomsiz to'plam";

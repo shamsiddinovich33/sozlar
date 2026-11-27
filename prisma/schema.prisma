@@ -107,6 +107,8 @@ model Set {
   passwordHash String?
   /// Others who can open a password-protected or group-shared set may copy it (public sets always can)
   allowCopy    Boolean    @default(false)
+  /// A public set listed in "Kashf etish" (the owner's choice; off for sets made public earlier)
+  discoverable Boolean    @default(false)
   /// The set this one was copied from (cleared if that set is deleted)
   copiedFromId String?
   createdAt    DateTime   @default(now())
@@ -122,6 +124,7 @@ model Set {
 
   @@index([ownerId, updatedAt])
   @@index([copiedFromId])
+  @@index([visibility, discoverable, createdAt])
 }
 
 /// Someone else's set kept in the user's library ("Saqlanganlar"); always shows its current content.
