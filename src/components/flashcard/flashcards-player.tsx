@@ -109,7 +109,7 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
   const { starred, toggle: toggleStar } = useFavorites(
     cards.filter((c) => c.starred).map((c) => c.id),
   );
-  const { supported: canSpeak, speak } = useSpeech();
+  const { canSpeak, speak } = useSpeech();
   const cardsById = useMemo(() => new Map(cards.map((c) => [c.id, c])), [cards]);
 
   const [options, setOptions] = useState<FlashcardsOptions>(DEFAULT_OPTIONS);
@@ -434,7 +434,7 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
                   back={<CardFaceText text={back} />}
                   toolbar={
                     <>
-                      {canSpeak && (
+                      {canSpeak(showingTerm ? "en" : "uz") && (
                         <SpeakButton
                           label="Talaffuzni eshitish"
                           onClick={() =>

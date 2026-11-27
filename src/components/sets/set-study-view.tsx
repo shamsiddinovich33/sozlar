@@ -16,7 +16,7 @@ export function SetStudyView({ cards }: { cards: ViewerCard[] }) {
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const { starred, toggle } = useFavorites(cards.filter((c) => c.starred).map((c) => c.id));
-  const { supported: canSpeak, speak } = useSpeech();
+  const { canSpeak, speak } = useSpeech();
   const card = cards[index];
 
   function go(delta: number) {
@@ -38,7 +38,7 @@ export function SetStudyView({ cards }: { cards: ViewerCard[] }) {
             back={<CardFaceText text={card.definition} />}
             toolbar={
               <>
-                {canSpeak && (
+                {canSpeak(flipped ? "uz" : "en") && (
                   <SpeakButton
                     label="Talaffuzni eshitish"
                     onClick={() =>
@@ -105,7 +105,7 @@ export function SetStudyView({ cards }: { cards: ViewerCard[] }) {
                     )}
                   </div>
                   <div className="flex">
-                    {canSpeak && (
+                    {canSpeak("en") && (
                       <SpeakButton
                         label={`"${c.term}" talaffuzini eshitish`}
                         onClick={() => speak(c.term, "en")}

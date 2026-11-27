@@ -64,7 +64,7 @@ const QUESTION_MODE_KEY = "lexa:learn-question-mode";
 export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayerProps) {
   const store = useLearnStore();
   const { session, question, phase, feedback, pendingTyped, promptSide, questionMode } = store;
-  const { supported: canSpeak, speak } = useSpeech();
+  const { canSpeak, speak } = useSpeech();
   const reduceMotion = useReducedMotion();
   const [started, setStarted] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -359,7 +359,7 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
               <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 {promptLabel}
               </span>
-              {canSpeak && (
+              {canSpeak(question.promptSide === "definition" ? "uz" : "en") && (
                 <SpeakButton
                   label="Savolni eshitish"
                   onClick={() =>
