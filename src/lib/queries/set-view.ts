@@ -10,6 +10,12 @@ import { isSharedWithUserGroup } from "@/lib/queries/visibility";
 import { canCopySet, canSaveSet, decideSetAccess } from "@/lib/set-access";
 import { unlockCookieName, verifyUnlockToken } from "@/lib/unlock-token";
 import type { SetOwner } from "@/types/sets";
+import {
+  DEFAULT_DEFINITION_LANGUAGE,
+  DEFAULT_TERM_LANGUAGE,
+  toSetLanguage,
+  type SetLanguages,
+} from "@/lib/set-languages";
 
 export type ViewerCard = {
   id: string;
@@ -37,6 +43,7 @@ export type ViewerSet = {
   canCopy: boolean;
   /** Where this set was copied from, when the viewer may know about that set */
   copiedFrom: { id: string; title: string; ownerName: string | null } | null;
+  langs: SetLanguages;
   cards: ViewerCard[];
 };
 
@@ -79,6 +86,8 @@ export const getSetForViewer = cache(
         visibility: true,
         ownerId: true,
         allowCopy: true,
+        termLang: true,
+        definitionLang: true,
         owner: { select: { name: true, username: true, image: true } },
         savedBy: { where: { userId }, select: { userId: true } },
         copiedFrom: {
@@ -128,6 +137,10 @@ export const getSetForViewer = cache(
         canSave: canSaveSet(access, userId, decision),
         saved: set.savedBy.length > 0,
         canCopy: canCopySet(access, userId, decision),
+        langs: {
+          term: toSetLanguage(set.termLang, DEFAULT_TERM_LANGUAGE),
+          definition: toSetLanguage(set.definitionLang, DEFAULT_DEFINITION_LANGUAGE),
+        },
         copiedFrom: source && {
           id: source.id,
           title: source.title,

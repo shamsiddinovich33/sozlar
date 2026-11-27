@@ -143,8 +143,11 @@ session can be resumed at any time.
   the account out on every device.
 - All write operations are Server Actions that validate input with Zod and check ownership or
   access on the server. Password-protected sets are unlocked with a signed, user-bound cookie.
-- Text-to-speech uses the browser's free Web Speech API; terms are read in English and
-  definitions in Uzbek (falling back to the default voice when no Uzbek voice is installed).
+- Every set has a term language and a definition language (12 languages, `src/lib/set-languages.ts`);
+  new sets default to English → the interface language. Text-to-speech uses the browser's free
+  Web Speech API in the set's languages: English is always offered, other languages only when the
+  device has a voice for them (most browsers have no Uzbek voice, so no button is shown there).
+  "Kashf etish" can filter by term and definition language.
 - Email changes are not verified, because the app does not send emails.
 - `pnpm-workspace.yaml` sets `minimumReleaseAge: 1440`: pnpm only installs package versions that
   have been public for at least a day (the default supply-chain policy of newer pnpm releases).

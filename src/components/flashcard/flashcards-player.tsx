@@ -45,6 +45,7 @@ import {
   type DeckCard,
 } from "@/lib/flashcards/deck";
 import { useTranslations } from "next-intl";
+import type { SetLanguages } from "@/lib/set-languages";
 
 const OPTIONS_KEY = "sozlik:flashcards-options";
 const AUTOPLAY_MS = 2500;
@@ -104,9 +105,10 @@ type FlashcardsPlayerProps = {
   setId: string;
   title: string;
   cards: (DeckCard & { starred: boolean })[];
+  langs: SetLanguages;
 };
 
-export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps) {
+export function FlashcardsPlayer({ setId, title, cards, langs }: FlashcardsPlayerProps) {
   const reduceMotion = useReducedMotion();
   const { starred, toggle: toggleStar } = useFavorites(
     cards.filter((c) => c.starred).map((c) => c.id),
@@ -436,11 +438,13 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
                   back={<CardFaceText text={back} />}
                   toolbar={
                     <>
-                      {canSpeak(showingTerm ? "en" : "uz") && (
+                      {canSpeak(showingTerm ? langs.term : langs.definition) && (
                         <SpeakButton
                           label={tc("listen")}
                           onClick={() =>
-                            showingTerm ? speak(card.term, "en") : speak(card.definition, "uz")
+                            showingTerm
+                              ? speak(card.term, langs.term)
+                              : speak(card.definition, langs.definition)
                           }
                         />
                       )}

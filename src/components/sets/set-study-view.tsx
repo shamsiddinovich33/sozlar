@@ -11,9 +11,10 @@ import { useFavorites } from "@/hooks/use-favorites";
 import { useSpeech } from "@/hooks/use-speech";
 import type { ViewerCard } from "@/lib/queries/set-view";
 import { useTranslations } from "next-intl";
+import type { SetLanguages } from "@/lib/set-languages";
 
 /** Set page body: flip-card preview plus the full term list with mastery. */
-export function SetStudyView({ cards }: { cards: ViewerCard[] }) {
+export function SetStudyView({ cards, langs }: { cards: ViewerCard[]; langs: SetLanguages }) {
   const t = useTranslations("set");
   const tc = useTranslations("common");
   const [index, setIndex] = useState(0);
@@ -41,11 +42,13 @@ export function SetStudyView({ cards }: { cards: ViewerCard[] }) {
             back={<CardFaceText text={card.definition} />}
             toolbar={
               <>
-                {canSpeak(flipped ? "uz" : "en") && (
+                {canSpeak(flipped ? langs.definition : langs.term) && (
                   <SpeakButton
                     label={tc("listen")}
                     onClick={() =>
-                      flipped ? speak(card.definition, "uz") : speak(card.term, "en")
+                      flipped
+                        ? speak(card.definition, langs.definition)
+                        : speak(card.term, langs.term)
                     }
                   />
                 )}
@@ -106,10 +109,10 @@ export function SetStudyView({ cards }: { cards: ViewerCard[] }) {
                     )}
                   </div>
                   <div className="flex">
-                    {canSpeak("en") && (
+                    {canSpeak(langs.term) && (
                       <SpeakButton
                         label={tc("listenTo", { text: c.term })}
-                        onClick={() => speak(c.term, "en")}
+                        onClick={() => speak(c.term, langs.term)}
                       />
                     )}
                     <StarButton starred={starred.has(c.id)} onClick={() => toggle(c.id)} />

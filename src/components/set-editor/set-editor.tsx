@@ -49,6 +49,8 @@ import {
 import type { VisibilityInput } from "@/lib/validators/set";
 import type { ActionResult } from "@/types/actions";
 import { useTranslations } from "next-intl";
+import { LanguageSelect } from "@/components/set-editor/language-select";
+import type { SetLanguage } from "@/lib/set-languages";
 
 export type SetEditorInitial = {
   setId: string | null;
@@ -58,10 +60,17 @@ export type SetEditorInitial = {
   hasPassword: boolean;
   allowCopy: boolean;
   discoverable: boolean;
+  termLang: SetLanguage;
+  definitionLang: SetLanguage;
   cards: SavedCard[];
 };
 
-type Details = { title: string; description: string };
+type Details = {
+  title: string;
+  description: string;
+  termLang: SetLanguage;
+  definitionLang: SetLanguage;
+};
 
 const NEW_SET_ROWS = 2;
 
@@ -82,6 +91,8 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
   const [setId, setSetId] = useState(initial.setId);
   const [title, setTitle] = useState(initial.title);
   const [description, setDescription] = useState(initial.description);
+  const [termLang, setTermLang] = useState(initial.termLang);
+  const [definitionLang, setDefinitionLang] = useState(initial.definitionLang);
   const [cards, setCards] = useState<EditorCard[]>(() =>
     initial.cards.length > 0
       ? initial.cards.map(({ id, term, definition }) => ({ id, term, definition }))
@@ -96,13 +107,15 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
   const [finishing, setFinishing] = useState(false);
 
   // Latest editor state for the autosave callback, plus the last state known to be on the server.
-  const stateRef = useRef({ title, description, cards });
-  stateRef.current = { title, description, cards };
+  const stateRef = useRef({ title, description, termLang, definitionLang, cards });
+  stateRef.current = { title, description, termLang, definitionLang, cards };
   const setIdRef = useRef(initial.setId);
   const savedCardsRef = useRef<SavedCard[]>(initial.cards);
   const savedDetailsRef = useRef<Details>({
     title: initial.title,
     description: initial.description,
+    termLang: initial.termLang,
+    definitionLang: initial.definitionLang,
   });
   const listRef = useRef<HTMLOListElement>(null);
   const focusCardIdRef = useRef<string | null>(null);
@@ -118,14 +131,16 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
   /** Sends pending changes. With `force`, creates the set even when nothing was entered yet. */
   const persist = useCallback(
     async (force: boolean) => {
-      const { title: t, description: d, cards: current } = stateRef.current;
+      const { title: t, description: d, cards: current, ...langs } = stateRef.current;
       const next = toSavedCards(current);
       const incompleteIds = new Set(current.filter((c) => !isCardComplete(c)).map((c) => c.id));
       const diff = diffCards(savedCardsRef.current, next, incompleteIds);
-      const details: Details = { title: t, description: d };
+      const details: Details = { title: t, description: d, ...langs };
       const detailsChanged =
         details.title !== savedDetailsRef.current.title ||
-        details.description !== savedDetailsRef.current.description;
+        details.description !== savedDetailsRef.current.description ||
+        details.termLang !== savedDetailsRef.current.termLang ||
+        details.definitionLang !== savedDetailsRef.current.definitionLang;
 
       const id = setIdRef.current;
       if (!id) {
@@ -355,6 +370,26 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
           aria-label={t("descriptionLabel")}
           className="min-h-20"
         />
+        <div className="grid grid-cols-2 gap-3 sm:max-w-md">
+          <LanguageSelect
+            label={t("termLang")}
+            value={termLang}
+            onChange={(lang) => {
+              if (!lang) return;
+              setTermLang(lang);
+              schedule();
+            }}
+          />
+          <LanguageSelect
+            label={t("definitionLang")}
+            value={definitionLang}
+            onChange={(lang) => {
+              if (!lang) return;
+              setDefinitionLang(lang);
+              schedule();
+            }}
+          />
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">

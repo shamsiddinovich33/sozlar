@@ -7,6 +7,11 @@ import { LIMITS } from "@/lib/limits";
 import { summarySelect, toSummary } from "@/lib/queries/sets";
 import type { ExploreSearch } from "@/lib/validators/explore";
 import type { ExploreSet } from "@/types/sets";
+import {
+  DEFAULT_DEFINITION_LANGUAGE,
+  DEFAULT_TERM_LANGUAGE,
+  toSetLanguage,
+} from "@/lib/set-languages";
 
 const PAGE_SIZE = 60;
 
@@ -20,6 +25,8 @@ export async function getExploreSets(userId: string, search: ExploreSearch): Pro
   const where: Prisma.SetWhereInput = {
     visibility: Visibility.PUBLIC,
     discoverable: true,
+    ...(search.term && { termLang: search.term }),
+    ...(search.def && { definitionLang: search.def }),
     ...(q && {
       OR: [
         { title: contains(q) },
@@ -34,6 +41,8 @@ export async function getExploreSets(userId: string, search: ExploreSearch): Pro
     select: {
       ...summarySelect,
       description: true,
+      termLang: true,
+      definitionLang: true,
       _count: { select: { cards: true, savedBy: true, copies: true } },
     },
     orderBy:
@@ -50,6 +59,10 @@ export async function getExploreSets(userId: string, search: ExploreSearch): Pro
     .map((row) => ({
       ...toSummary(row, userId),
       description: row.description,
+      langs: {
+        term: toSetLanguage(row.termLang, DEFAULT_TERM_LANGUAGE),
+        definition: toSetLanguage(row.definitionLang, DEFAULT_DEFINITION_LANGUAGE),
+      },
       savedCount: row._count.savedBy,
       copyCount: row._count.copies,
     }));

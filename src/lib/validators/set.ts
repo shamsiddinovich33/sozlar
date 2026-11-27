@@ -2,6 +2,11 @@ import { z } from "zod";
 
 import { DEFAULT_SET_TITLE, LIMITS } from "@/lib/limits";
 import { msg } from "@/i18n/message";
+import {
+  DEFAULT_DEFINITION_LANGUAGE,
+  DEFAULT_TERM_LANGUAGE,
+  SET_LANGUAGES,
+} from "@/lib/set-languages";
 
 const cardIdSchema = z.string().regex(/^[A-Za-z0-9_-]{8,64}$/, "validation.badId");
 export const setIdSchema = cardIdSchema;
@@ -28,13 +33,15 @@ const setDetailsSchema = z.object({
   title: z
     .string()
     .trim()
-    .max(LIMITS.titleMax, `Sarlavha ${LIMITS.titleMax} belgidan oshmasligi kerak`)
+    .max(LIMITS.titleMax, msg("validation.titleMax", { max: LIMITS.titleMax }))
     .transform((t) => t || DEFAULT_SET_TITLE),
   description: z
     .string()
     .trim()
-    .max(LIMITS.descriptionMax, `Tavsif ${LIMITS.descriptionMax} belgidan oshmasligi kerak`)
+    .max(LIMITS.descriptionMax, msg("validation.descriptionMax", { max: LIMITS.descriptionMax }))
     .transform((d) => d || null),
+  termLang: z.enum(SET_LANGUAGES).default(DEFAULT_TERM_LANGUAGE),
+  definitionLang: z.enum(SET_LANGUAGES).default(DEFAULT_DEFINITION_LANGUAGE),
 });
 
 /** Incremental save: set details plus card changes since the last successful save. */

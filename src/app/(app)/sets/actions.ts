@@ -61,6 +61,8 @@ export async function createSet(input: unknown): Promise<ActionResult<{ id: stri
           ownerId: userId,
           title: await localTitle(data.title),
           description: data.description,
+          termLang: data.termLang,
+          definitionLang: data.definitionLang,
         },
         select: { id: true },
       });
@@ -85,7 +87,12 @@ export async function saveSet(setId: unknown, input: unknown): Promise<ActionRes
       await getOwnedSetOrThrow(id, userId, { id: true }, tx);
       await tx.set.update({
         where: { id },
-        data: { title: await localTitle(data.title), description: data.description },
+        data: {
+          title: await localTitle(data.title),
+          description: data.description,
+          termLang: data.termLang,
+          definitionLang: data.definitionLang,
+        },
       });
       if (data.deleteIds.length > 0) {
         await tx.card.deleteMany({ where: { setId: id, id: { in: data.deleteIds } } });

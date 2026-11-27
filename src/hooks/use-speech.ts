@@ -2,17 +2,15 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-export type SpeechLang = "en" | "uz";
-
-const LANG_TAGS: Record<SpeechLang, string> = { en: "en-US", uz: "uz-UZ" };
+import { SPEECH_TAGS, type SetLanguage } from "@/lib/set-languages";
 
 /**
  * Browsers almost always ship English voices; other languages (Uzbek in particular) are spoken
  * only when the device really has a voice for them, never by a wrong-language fallback voice.
  */
-const ALWAYS_AVAILABLE: readonly SpeechLang[] = ["en"];
+const ALWAYS_AVAILABLE: readonly SetLanguage[] = ["en"];
 
-function findVoice(voices: SpeechSynthesisVoice[], lang: SpeechLang) {
+function findVoice(voices: SpeechSynthesisVoice[], lang: SetLanguage) {
   return voices.find((v) => v.lang.toLowerCase().startsWith(lang));
 }
 
@@ -34,12 +32,12 @@ export function useSpeech() {
 
   /** Whether a speak button for this language should be shown. */
   const canSpeak = useCallback(
-    (lang: SpeechLang) =>
+    (lang: SetLanguage) =>
       supported && (ALWAYS_AVAILABLE.includes(lang) || !!findVoice(voices, lang)),
     [supported, voices],
   );
 
-  const speak = useCallback((text: string, lang: SpeechLang) => {
+  const speak = useCallback((text: string, lang: SetLanguage) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window) || !text.trim()) return;
     const synth = window.speechSynthesis;
     const voice = findVoice(synth.getVoices(), lang);
@@ -50,7 +48,7 @@ export function useSpeech() {
       utterance.voice = voice;
       utterance.lang = voice.lang;
     } else {
-      utterance.lang = LANG_TAGS[lang];
+      utterance.lang = SPEECH_TAGS[lang];
     }
     utterance.rate = 0.95;
     synth.speak(utterance);

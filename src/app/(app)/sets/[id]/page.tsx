@@ -11,6 +11,7 @@ import { LIMITS } from "@/lib/limits";
 import { loadSetPage } from "@/lib/queries/viewer-page";
 import { cn } from "@/lib/utils";
 import { getTranslations } from "next-intl/server";
+import { SET_LANGUAGE_NAMES } from "@/lib/set-languages";
 
 type SetPageProps = { params: Promise<{ id: string }> };
 
@@ -58,6 +59,11 @@ export default async function SetPage({ params }: SetPageProps) {
               <span>{set.owner.username ?? set.owner.name}</span>
               <span aria-hidden>·</span>
               <span>{tc("terms", { count: set.cards.length })}</span>
+              <span aria-hidden>·</span>
+              <span>
+                <span className="sr-only">{t("languages")}: </span>
+                {SET_LANGUAGE_NAMES[set.langs.term]} → {SET_LANGUAGE_NAMES[set.langs.definition]}
+              </span>
             </p>
             {set.copiedFrom && (
               <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
@@ -133,7 +139,7 @@ export default async function SetPage({ params }: SetPageProps) {
         )}
       </header>
 
-      <SetStudyView cards={set.cards} />
+      <SetStudyView cards={set.cards} langs={set.langs} />
     </div>
   );
 }

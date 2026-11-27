@@ -56,6 +56,7 @@ export default async function FlashcardsPage({ params }: PageProps) {
           definition,
           starred,
         }))}
+        langs={set.langs}
       />
     </>
   );

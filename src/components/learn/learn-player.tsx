@@ -39,6 +39,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useLearnStore, type AnswerEvent, type LearnCard } from "@/stores/learn-store";
 import { useTranslations } from "next-intl";
+import type { SetLanguages } from "@/lib/set-languages";
 
 /** Keys of the "learn.correct" messages, picked at random after a correct answer. */
 const CORRECT_MESSAGES = ["great", "awesome", "right", "wellDone", "keepGoing"] as const;
@@ -51,6 +52,7 @@ type LearnPlayerProps = {
   isOwner: boolean;
   cards: LearnCard[];
   saved: CardProgressState[];
+  langs: SetLanguages;
 };
 
 function isTypingTarget(target: EventTarget | null): boolean {
@@ -62,7 +64,7 @@ function isTypingTarget(target: EventTarget | null): boolean {
 
 const QUESTION_MODE_KEY = "lexa:learn-question-mode";
 
-export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayerProps) {
+export function LearnPlayer({ setId, title, isOwner, cards, saved, langs }: LearnPlayerProps) {
   const t = useTranslations("learn");
   const tc = useTranslations("common");
   const store = useLearnStore();
@@ -361,11 +363,14 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
               <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 {promptLabel}
               </span>
-              {canSpeak(question.promptSide === "definition" ? "uz" : "en") && (
+              {canSpeak(question.promptSide === "definition" ? langs.definition : langs.term) && (
                 <SpeakButton
                   label={t("listenQuestion")}
                   onClick={() =>
-                    speak(question.prompt, question.promptSide === "definition" ? "uz" : "en")
+                    speak(
+                      question.prompt,
+                      question.promptSide === "definition" ? langs.definition : langs.term,
+                    )
                   }
                 />
               )}

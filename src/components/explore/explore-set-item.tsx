@@ -4,6 +4,7 @@ import { Bookmark, Copy } from "lucide-react";
 import { SetMeta } from "@/components/sets/set-meta";
 import type { ExploreSet } from "@/types/sets";
 import { useTranslations } from "next-intl";
+import { SET_LANGUAGE_NAMES } from "@/lib/set-languages";
 
 export function ExploreSetItem({ set }: { set: ExploreSet }) {
   const t = useTranslations("explore");
@@ -14,6 +15,9 @@ export function ExploreSetItem({ set }: { set: ExploreSet }) {
         className="group grid h-full gap-2 rounded-xl bg-card p-4 shadow-sm ring-2 ring-transparent transition-all duration-150 hover:ring-brand/60 focus-visible:ring-ring focus-visible:outline-none sm:px-5"
       >
         <span className="truncate text-lg font-semibold">{set.title}</span>
+        <span className="text-xs font-semibold text-brand-text">
+          {SET_LANGUAGE_NAMES[set.langs.term]} → {SET_LANGUAGE_NAMES[set.langs.definition]}
+        </span>
         {set.description && (
           <span className="line-clamp-2 text-sm text-muted-foreground">{set.description}</span>
         )}

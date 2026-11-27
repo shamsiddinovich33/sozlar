@@ -182,7 +182,9 @@
     "noSeparator": "Separator not found",
     "fieldTooLong": "Too long (at most {max} characters)",
     "termSeparatorRequired": "Enter the separator between term and definition",
-    "cardSeparatorRequired": "Enter the separator between cards"
+    "cardSeparatorRequired": "Enter the separator between cards",
+    "titleMax": "The title must be at most {max} characters long",
+    "descriptionMax": "The description must be at most {max} characters long"
   },
   "auth": {
     "or": "or",
@@ -314,7 +316,8 @@
     "metaLearn": "Learn: {title}",
     "notEnoughCards": "Not enough cards",
     "notEnoughCardsText": "A set needs at least {min} cards to learn it.",
-    "backToSet": "Back to the set"
+    "backToSet": "Back to the set",
+    "languages": "Languages"
   },
   "editor": {
     "metaNew": "New set",
@@ -381,7 +384,9 @@
     "allowCopyPrivate": "If the set is added to one of your groups, its members can copy it to their library",
     "metaEditShort": "Edit set",
     "untitled": "Untitled set",
-    "minCardsHint": "You need at least {min} complete cards to learn."
+    "minCardsHint": "You need at least {min} complete cards to learn.",
+    "termLang": "Term language",
+    "definitionLang": "Definition language"
   },
   "import": {
     "title": "Bulk import",
@@ -441,7 +446,10 @@
     "savedBy": "Times saved",
     "savedBySr": "Saved by:",
     "copiedBy": "Times copied",
-    "copiedBySr": "Copied by:"
+    "copiedBySr": "Copied by:",
+    "termLang": "Term language",
+    "definitionLang": "Definition language",
+    "anyLanguage": "Any language"
   },
   "flashcards": {
     "star": "Star",

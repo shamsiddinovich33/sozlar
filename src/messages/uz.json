@@ -182,7 +182,9 @@
     "noSeparator": "Ajratuvchi topilmadi",
     "fieldTooLong": "Juda uzun ({max} belgidan oshmasin)",
     "termSeparatorRequired": "Atama va tarjima orasidagi ajratuvchini kiriting",
-    "cardSeparatorRequired": "Kartalar orasidagi ajratuvchini kiriting"
+    "cardSeparatorRequired": "Kartalar orasidagi ajratuvchini kiriting",
+    "titleMax": "Sarlavha {max} belgidan oshmasligi kerak",
+    "descriptionMax": "Tavsif {max} belgidan oshmasligi kerak"
   },
   "auth": {
     "or": "yoki",
@@ -314,7 +316,8 @@
     "metaLearn": "O'rganish: {title}",
     "notEnoughCards": "Kartalar yetarli emas",
     "notEnoughCardsText": "O'rganish uchun to'plamda kamida {min} ta karta bo'lishi kerak.",
-    "backToSet": "To'plamga qaytish"
+    "backToSet": "To'plamga qaytish",
+    "languages": "Tillar"
   },
   "editor": {
     "metaNew": "Yangi to'plam",
@@ -381,7 +384,9 @@
     "allowCopyPrivate": "To'plam guruhingizga qo'shilgan bo'lsa, guruh a'zolari uni o'z kutubxonasiga nusxalay oladi",
     "metaEditShort": "To'plamni tahrirlash",
     "untitled": "Nomsiz to'plam",
-    "minCardsHint": "O'rganish uchun kamida {min} ta to'liq karta kerak."
+    "minCardsHint": "O'rganish uchun kamida {min} ta to'liq karta kerak.",
+    "termLang": "Atama tili",
+    "definitionLang": "Tarjima tili"
   },
   "import": {
     "title": "Ommaviy import",
@@ -441,7 +446,10 @@
     "savedBy": "Saqlaganlar soni",
     "savedBySr": "Saqlaganlar:",
     "copiedBy": "Nusxa olganlar soni",
-    "copiedBySr": "Nusxa olganlar:"
+    "copiedBySr": "Nusxa olganlar:",
+    "termLang": "Atama tili",
+    "definitionLang": "Tarjima tili",
+    "anyLanguage": "Har qanday til"
   },
   "flashcards": {
     "star": "Yulduzcha qo'yish",

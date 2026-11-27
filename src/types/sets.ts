@@ -1,3 +1,4 @@
+import type { SetLanguages } from "@/lib/set-languages";
 import type { Visibility } from "@prisma/client";
 
 export type SetOwner = {
@@ -26,6 +27,7 @@ export type ContinueSet = SetSummary & {
 /** A public set listed in "Kashf etish". */
 export type ExploreSet = SetSummary & {
   description: string | null;
+  langs: SetLanguages;
   savedCount: number;
   copyCount: number;
 };

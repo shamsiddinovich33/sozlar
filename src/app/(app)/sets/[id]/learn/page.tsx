@@ -58,6 +58,7 @@ export default async function LearnPage({ params }: PageProps) {
         isOwner={set.isOwner}
         cards={set.cards.map(({ id, term, definition }) => ({ id, term, definition }))}
         saved={saved}
+        langs={set.langs}
       />
     </>
   );

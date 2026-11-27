@@ -62,6 +62,8 @@ export async function copySet(setId: unknown): Promise<ActionResult<{ id: string
         title: true,
         description: true,
         ownerId: true,
+        termLang: true,
+        definitionLang: true,
         cards: {
           orderBy: [{ position: "asc" }, { createdAt: "asc" }],
           take: LIMITS.cardsPerSet,
@@ -82,6 +84,8 @@ export async function copySet(setId: unknown): Promise<ActionResult<{ id: string
         ownerId: userId,
         title,
         description: source.description,
+        termLang: source.termLang,
+        definitionLang: source.definitionLang,
         visibility: "PRIVATE",
         copiedFromId: id,
         cards: {

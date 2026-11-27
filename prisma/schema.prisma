@@ -101,20 +101,23 @@ model VerificationToken {
 }
 
 model Set {
-  id           String     @id @default(cuid())
-  ownerId      String
-  title        String
-  description  String?
-  visibility   Visibility @default(PRIVATE)
-  passwordHash String?
+  id             String     @id @default(cuid())
+  ownerId        String
+  title          String
+  description    String?
+  visibility     Visibility @default(PRIVATE)
+  passwordHash   String?
   /// Others who can open a password-protected or group-shared set may copy it (public sets always can)
-  allowCopy    Boolean    @default(false)
+  allowCopy      Boolean    @default(false)
   /// A public set listed in "Kashf etish" (the owner's choice; off for sets made public earlier)
-  discoverable Boolean    @default(false)
+  discoverable   Boolean    @default(false)
+  /// Language codes of the terms and definitions (see src/lib/set-languages.ts)
+  termLang       String     @default("en")
+  definitionLang String     @default("uz")
   /// The set this one was copied from (cleared if that set is deleted)
-  copiedFromId String?
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
+  copiedFromId   String?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
 
   owner         User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   cards         Card[]
@@ -127,6 +130,7 @@ model Set {
   @@index([ownerId, updatedAt])
   @@index([copiedFromId])
   @@index([visibility, discoverable, createdAt])
+  @@index([termLang, definitionLang])
 }
 
 /// Someone else's set kept in the user's library ("Saqlanganlar"); always shows its current content.
