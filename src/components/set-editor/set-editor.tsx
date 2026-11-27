@@ -48,6 +48,7 @@ import {
 } from "@/lib/set-sync";
 import type { VisibilityInput } from "@/lib/validators/set";
 import type { ActionResult } from "@/types/actions";
+import { useTranslations } from "next-intl";
 
 export type SetEditorInitial = {
   setId: string | null;
@@ -74,6 +75,7 @@ function unwrap<T>(result: ActionResult<T>): T {
 }
 
 export function SetEditor({ initial }: { initial: SetEditorInitial }) {
+  const t = useTranslations("editor");
   const router = useRouter();
   const dndId = useId();
 
@@ -152,10 +154,10 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
     try {
       await persist(false);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Saqlanmadi");
+      toast.error(error instanceof Error ? error.message : t("notSaved"));
       throw error;
     }
-  }, [persist]);
+  }, [persist, t]);
 
   const autosave = useAutosave(save);
   const { schedule, flush, hasPendingChanges } = autosave;
@@ -167,11 +169,11 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
       try {
         await persist(true);
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Saqlanmadi");
+        toast.error(error instanceof Error ? error.message : t("notSaved"));
       }
     }
     return setIdRef.current;
-  }, [flush, persist]);
+  }, [flush, persist, t]);
 
   // Warn before leaving with unsaved or incomplete cards.
   useEffect(() => {
@@ -226,7 +228,7 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
 
   function handleAdd() {
     if (cards.length >= LIMITS.cardsPerSet) {
-      toast.error(`Bitta to'plamda ${LIMITS.cardsPerSet} tadan ortiq karta bo'lishi mumkin emas`);
+      toast.error(t("tooManyCards", { max: LIMITS.cardsPerSet }));
       return;
     }
     const card = newCard();
@@ -260,24 +262,23 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
     // Positions are renumbered on the next save.
     schedule();
     toast.success(
-      `${imported.length} ta karta qo'shildi` +
-        (result.data.skipped > 0
-          ? `, ${result.data.skipped} ta xato qator o'tkazib yuborildi`
-          : ""),
+      result.data.skipped > 0
+        ? t("importedSkipped", { count: imported.length, skipped: result.data.skipped })
+        : t("imported", { count: imported.length }),
     );
     return true;
   }
 
   async function handleVisibilitySave(input: VisibilityInput): Promise<string | null> {
     const id = await ensureSet();
-    if (!id) return "Saqlanmadi";
+    if (!id) return t("notSaved");
     const result = await updateVisibility(id, input);
     if (!result.ok) return result.error;
     setVisibility(result.data.visibility);
     setHasPassword(result.data.hasPassword);
     setAllowCopy(result.data.allowCopy);
     setDiscoverable(result.data.discoverable);
-    toast.success("Ko'rinish sozlamasi saqlandi");
+    toast.success(t("visibilitySaved"));
     return null;
   }
 
@@ -286,7 +287,7 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
     await flush();
     setFinishing(false);
     if (hasPendingChanges()) {
-      toast.error("O'zgarishlar saqlanmadi. Qayta urinib ko'ring");
+      toast.error(t("changesNotSaved"));
       return;
     }
     router.push(setIdRef.current ? `/sets/${setIdRef.current}` : "/library");
@@ -296,14 +297,14 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
     const position = (id: string | number) =>
       stateRef.current.cards.findIndex((c) => c.id === id) + 1;
     return {
-      onDragStart: ({ active }) => `${position(active.id)}-karta ko'tarildi`,
+      onDragStart: ({ active }) => t("dndStart", { position: position(active.id) }),
       onDragOver: ({ over }) =>
-        over ? `Karta ${position(over.id)}-o'ringa ko'chirilmoqda` : "Karta ro'yxatdan tashqarida",
+        over ? t("dndOver", { position: position(over.id) }) : t("dndOutside"),
       onDragEnd: ({ over }) =>
-        over ? `Karta ${position(over.id)}-o'ringa joylashtirildi` : "Karta joyiga qaytarildi",
-      onDragCancel: () => "Ko'chirish bekor qilindi. Karta joyiga qaytarildi",
+        over ? t("dndEnd", { position: position(over.id) }) : t("dndReturned"),
+      onDragCancel: () => t("dndCancel"),
     };
-  }, []);
+  }, [t]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
@@ -320,12 +321,12 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="grid gap-1">
           <h1 className="text-2xl font-bold sm:text-3xl">
-            {setId ? "To'plamni tahrirlash" : "Yangi to'plam yaratish"}
+            {setId ? t("titleEdit") : t("titleNew")}
           </h1>
           <SaveIndicator status={autosave.status} onRetry={() => void flush()} />
         </div>
         <Button variant="cta" size="lg" onClick={() => void handleFinish()} disabled={finishing}>
-          Tayyor
+          {t("done")}
         </Button>
       </div>
 
@@ -338,8 +339,8 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
               schedule();
             }}
             maxLength={LIMITS.titleMax}
-            placeholder={'Sarlavha, masalan: "Ingliz tili — 1-dars"'}
-            aria-label="Sarlavha"
+            placeholder={t("titlePlaceholder")}
+            aria-label={t("titleLabel")}
             className="h-12 text-lg font-semibold md:text-lg"
           />
         </div>
@@ -350,8 +351,8 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
             schedule();
           }}
           maxLength={LIMITS.descriptionMax}
-          placeholder="Tavsif qo'shing (ixtiyoriy)"
-          aria-label="Tavsif"
+          placeholder={t("descriptionPlaceholder")}
+          aria-label={t("descriptionLabel")}
           className="min-h-20"
         />
       </div>
@@ -359,17 +360,17 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Button variant="outline" onClick={() => setImportOpen(true)}>
           <ClipboardPaste aria-hidden />
-          Import
+          {t("import")}
         </Button>
         <Button variant="outline" onClick={() => setPrivacyOpen(true)}>
           {VisibilityIconComponent && <VisibilityIconComponent aria-hidden />}
-          Kimga ko&apos;rinadi: {visibilityOption?.label}
+          {t("visibility", { label: t(`options.${visibility}.label`) })}
         </Button>
       </div>
 
       {completeCount < LIMITS.minCardsToStudy && (
         <p className="rounded-lg bg-secondary px-4 py-3 text-sm text-muted-foreground">
-          O&apos;rganish uchun kamida {LIMITS.minCardsToStudy} ta to&apos;liq karta kerak.
+          {t("minCardsHint", { min: LIMITS.minCardsToStudy })}
         </p>
       )}
 
@@ -382,13 +383,12 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
         accessibility={{
           announcements,
           screenReaderInstructions: {
-            draggable:
-              "Kartani ko'chirish uchun Probel tugmasini bosing, so'ng yuqori va pastki strelkalar bilan joyini tanlang. Joylashtirish uchun yana Probel, bekor qilish uchun Escape tugmasini bosing.",
+            draggable: t("dndInstructions"),
           },
         }}
       >
         <SortableContext items={cards} strategy={verticalListSortingStrategy}>
-          <ol ref={listRef} aria-label="Kartalar" className="grid gap-4">
+          <ol ref={listRef} aria-label={t("cards")} className="grid gap-4">
             {cards.map((card, index) => (
               <CardRow
                 key={card.id}
@@ -409,12 +409,12 @@ export function SetEditor({ initial }: { initial: SetEditorInitial }) {
         className="flex h-20 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-card/40 font-semibold tracking-wide uppercase transition-colors hover:border-brand hover:text-brand-text focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none"
       >
         <Plus className="size-5" aria-hidden />
-        So&apos;z qo&apos;shish
+        {t("addWord")}
       </button>
 
       <div className="flex justify-end">
         <Button variant="cta" size="lg" onClick={() => void handleFinish()} disabled={finishing}>
-          Tayyor
+          {t("done")}
         </Button>
       </div>
 

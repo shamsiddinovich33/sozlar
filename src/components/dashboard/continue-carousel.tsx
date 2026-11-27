@@ -8,8 +8,10 @@ import { SetMeta } from "@/components/sets/set-meta";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import type { ContinueSet } from "@/types/sets";
+import { useTranslations } from "next-intl";
 
 export function ContinueCarousel({ sets }: { sets: ContinueSet[] }) {
+  const t = useTranslations("dashboard");
   const scrollerRef = useRef<HTMLUListElement>(null);
 
   function scrollBy(direction: 1 | -1) {
@@ -21,17 +23,17 @@ export function ContinueCarousel({ sets }: { sets: ContinueSet[] }) {
   return (
     <div className="relative">
       <div className="absolute -top-12 right-0 hidden gap-2 sm:flex">
-        <Button variant="outline" size="icon" onClick={() => scrollBy(-1)} aria-label="Oldingilari">
+        <Button variant="outline" size="icon" onClick={() => scrollBy(-1)} aria-label={t("prev")}>
           <ChevronLeft />
         </Button>
-        <Button variant="outline" size="icon" onClick={() => scrollBy(1)} aria-label="Keyingilari">
+        <Button variant="outline" size="icon" onClick={() => scrollBy(1)} aria-label={t("next")}>
           <ChevronRight />
         </Button>
       </div>
       <ul
         ref={scrollerRef}
         tabIndex={0}
-        aria-label="Davom ettirish uchun to'plamlar"
+        aria-label={t("carousel")}
         className="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-4 overflow-x-auto px-4 pb-2 focus-visible:outline-none sm:mx-0 sm:scroll-px-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {sets.map((set) => (
@@ -49,13 +51,20 @@ export function ContinueCarousel({ sets }: { sets: ContinueSet[] }) {
               <SetMeta cardCount={set.cardCount} owner={set.owner} />
             </div>
             <div className="grid gap-1.5">
-              <Progress value={set.progressPercent} aria-label={`${set.title}: progress`} />
+              <Progress
+                value={set.progressPercent}
+                aria-label={t("progressLabel", { title: set.title })}
+              />
               <span className="text-xs text-muted-foreground">
-                {set.progressPercent}% · {set.masteredCount}/{set.cardCount} o&apos;zlashtirilgan
+                {t("progress", {
+                  percent: set.progressPercent,
+                  mastered: set.masteredCount,
+                  total: set.cardCount,
+                })}
               </span>
             </div>
             <Button asChild className="mt-auto w-full">
-              <Link href={`/sets/${set.id}/learn`}>Davom etish</Link>
+              <Link href={`/sets/${set.id}/learn`}>{t("continue")}</Link>
             </Button>
           </li>
         ))}

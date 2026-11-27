@@ -28,20 +28,13 @@ import {
 } from "@/lib/import-parser";
 import { LIMITS } from "@/lib/limits";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
+import { useMessage } from "@/i18n/use-message";
 
 const PREVIEW_LIMIT = 200;
 
-const TERM_OPTIONS: { value: TermSeparator; label: string }[] = [
-  { value: "tab", label: "Tab" },
-  { value: "comma", label: "Vergul" },
-  { value: "custom", label: "O'zingizniki" },
-];
-
-const CARD_OPTIONS: { value: CardSeparator; label: string }[] = [
-  { value: "newline", label: "Yangi qator" },
-  { value: "semicolon", label: "Nuqtali vergul" },
-  { value: "custom", label: "O'zingizniki" },
-];
+const TERM_SEPARATORS: TermSeparator[] = ["tab", "comma", "custom"];
+const CARD_SEPARATORS: CardSeparator[] = ["newline", "semicolon", "custom"];
 
 type ImportDialogProps = {
   open: boolean;
@@ -51,6 +44,10 @@ type ImportDialogProps = {
 };
 
 export function ImportDialog({ open, onOpenChange, onImport }: ImportDialogProps) {
+  const t = useTranslations("import");
+  const message = useMessage();
+  const termOptions = TERM_SEPARATORS.map((value) => ({ value, label: t(value) }));
+  const cardOptions = CARD_SEPARATORS.map((value) => ({ value, label: t(value) }));
   const [text, setText] = useState("");
   const [options, setOptions] = useState<ImportOptions>(DEFAULT_IMPORT_OPTIONS);
   const [submitting, setSubmitting] = useState(false);
@@ -85,7 +82,7 @@ export function ImportDialog({ open, onOpenChange, onImport }: ImportDialogProps
 
   async function handleFile(file: File) {
     if (file.size > LIMITS.importFileBytes) {
-      toast.error("Fayl juda katta (1 MB dan oshmasin)");
+      toast.error(t("fileTooLarge"));
       return;
     }
     const content = await file.text();
@@ -115,18 +112,15 @@ export function ImportDialog({ open, onOpenChange, onImport }: ImportDialogProps
     >
       <DialogContent className="max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)_auto] sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle>Ommaviy import</DialogTitle>
-          <DialogDescription>
-            Ma&apos;lumotlarni Excel, Word yoki Google Docs&apos;dan nusxalab joylashtiring yoki CSV
-            fayl yuklang.
-          </DialogDescription>
+          <DialogTitle>{t("title")}</DialogTitle>
+          <DialogDescription>{t("description")}</DialogDescription>
         </DialogHeader>
 
         <div className="grid gap-5 overflow-y-auto pr-1">
           <div className="grid gap-2">
             <div className="flex items-center justify-between gap-2">
               <label htmlFor="import-text" className="text-sm font-semibold">
-                Matn
+                {t("text")}
               </label>
               <Button
                 type="button"
@@ -135,7 +129,7 @@ export function ImportDialog({ open, onOpenChange, onImport }: ImportDialogProps
                 onClick={() => fileInputRef.current?.click()}
               >
                 <FileUp aria-hidden />
-                CSV yuklash
+                {t("uploadCsv")}
               </Button>
               <input
                 ref={fileInputRef}
@@ -156,7 +150,7 @@ export function ImportDialog({ open, onOpenChange, onImport }: ImportDialogProps
               value={text}
               onChange={(e) => setText(e.target.value)}
               maxLength={LIMITS.importTextMax}
-              placeholder={"So'z 1\tTarjima 1\nSo'z 2\tTarjima 2\nSo'z 3\tTarjima 3"}
+              placeholder={t("placeholder")}
               className="field-sizing-fixed h-44 resize-y font-mono"
               spellCheck={false}
             />
@@ -172,15 +166,15 @@ export function ImportDialog({ open, onOpenChange, onImport }: ImportDialogProps
               }}
             />
             <Label htmlFor="import-skip-header" className="cursor-pointer font-normal">
-              Birinchi qator sarlavha (import qilinmaydi)
+              {t("skipHeader")}
             </Label>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
             <SeparatorField
-              legend="Atama va tarjima orasida"
+              legend={t("betweenTermDefinition")}
               value={options.termSeparator}
-              options={TERM_OPTIONS}
+              options={termOptions}
               onValueChange={(termSeparator) => setOptions((o) => ({ ...o, termSeparator }))}
               custom={options.customTermSeparator ?? ""}
               onCustomChange={(customTermSeparator) =>
@@ -188,9 +182,9 @@ export function ImportDialog({ open, onOpenChange, onImport }: ImportDialogProps
               }
             />
             <SeparatorField
-              legend="Kartalar orasida"
+              legend={t("betweenCards")}
               value={options.cardSeparator}
-              options={CARD_OPTIONS}
+              options={cardOptions}
               onValueChange={(cardSeparator) => setOptions((o) => ({ ...o, cardSeparator }))}
               custom={options.customCardSeparator ?? ""}
               onCustomChange={(customCardSeparator) =>
@@ -202,23 +196,25 @@ export function ImportDialog({ open, onOpenChange, onImport }: ImportDialogProps
           <section aria-labelledby="import-preview-title" className="grid gap-2">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h3 id="import-preview-title" className="text-sm font-semibold">
-                Ko&apos;rib chiqish
+                {t("preview")}
               </h3>
               <p role="status" className="text-sm text-muted-foreground">
-                <span className="font-semibold text-foreground">{validCount} ta karta</span>
+                <span className="font-semibold text-foreground">
+                  {t("cardsCount", { count: validCount })}
+                </span>
                 {result.invalidCount > 0 && (
                   <span className="text-error-text">
                     {" "}
-                    · {result.invalidCount} ta xato qator (o&apos;tkazib yuboriladi)
+                    {t("invalidRows", { count: result.invalidCount })}
                   </span>
                 )}
               </p>
             </div>
             {optionsError ? (
-              <p className="text-sm text-error-text">{optionsError}</p>
+              <p className="text-sm text-error-text">{message(optionsError)}</p>
             ) : result.rows.length === 0 ? (
               <p className="rounded-lg bg-secondary px-3 py-6 text-center text-sm text-muted-foreground">
-                Joylashtirilgan ma&apos;lumotlar shu yerda ko&apos;rinadi
+                {t("emptyPreview")}
               </p>
             ) : (
               <ol className="grid max-h-64 gap-1.5 overflow-y-auto rounded-lg bg-secondary p-2">
@@ -236,7 +232,7 @@ export function ImportDialog({ open, onOpenChange, onImport }: ImportDialogProps
                       {row.definition || "—"}
                       {row.error && (
                         <span className="block text-xs font-semibold text-error-text">
-                          {row.error}
+                          {message(row.error)}
                         </span>
                       )}
                     </span>
@@ -244,7 +240,7 @@ export function ImportDialog({ open, onOpenChange, onImport }: ImportDialogProps
                 ))}
                 {result.rows.length > PREVIEW_LIMIT && (
                   <li className="px-3 py-1 text-xs text-muted-foreground">
-                    … yana {result.rows.length - PREVIEW_LIMIT} ta qator
+                    {t("moreRows", { count: result.rows.length - PREVIEW_LIMIT })}
                   </li>
                 )}
               </ol>
@@ -259,7 +255,7 @@ export function ImportDialog({ open, onOpenChange, onImport }: ImportDialogProps
             onClick={() => onOpenChange(false)}
             disabled={submitting}
           >
-            Bekor qilish
+            {t("cancel")}
           </Button>
           <Button
             type="button"
@@ -268,7 +264,7 @@ export function ImportDialog({ open, onOpenChange, onImport }: ImportDialogProps
             disabled={submitting || validCount === 0 || !!optionsError}
           >
             {submitting && <Loader2 className="animate-spin" aria-hidden />}
-            Import{validCount > 0 ? ` (${validCount})` : ""}
+            {validCount > 0 ? t("submitCount", { count: validCount }) : t("submit")}
           </Button>
         </DialogFooter>
       </DialogContent>

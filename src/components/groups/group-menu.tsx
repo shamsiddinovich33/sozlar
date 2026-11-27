@@ -20,6 +20,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { GROUP_NAME_MAX } from "@/lib/groups";
 import type { ActionResult } from "@/types/actions";
+import { useTranslations } from "next-intl";
 
 type Dialogs = "rename" | "regenerate" | "delete" | "leave" | null;
 
@@ -32,6 +33,8 @@ export function GroupMenu({
   name: string;
   role: GroupRole;
 }) {
+  const t = useTranslations("groups");
+  const tc = useTranslations("common");
   const router = useRouter();
   const [dialog, setDialog] = useState<Dialogs>(null);
   const [newName, setNewName] = useState(name);
@@ -54,7 +57,7 @@ export function GroupMenu({
     <>
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="icon" aria-label="Guruh amallari">
+          <Button variant="outline" size="icon" aria-label={t("actions")}>
             <Ellipsis />
           </Button>
         </DropdownMenuTrigger>
@@ -68,22 +71,22 @@ export function GroupMenu({
                 }}
               >
                 <Pencil aria-hidden />
-                Nomini o&apos;zgartirish
+                {t("rename")}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => setDialog("regenerate")}>
                 <RefreshCw aria-hidden />
-                Taklif havolasini yangilash
+                {t("regenerate")}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem variant="destructive" onSelect={() => setDialog("delete")}>
                 <Trash2 aria-hidden />
-                Guruhni o&apos;chirish
+                {t("delete")}
               </DropdownMenuItem>
             </>
           ) : (
             <DropdownMenuItem variant="destructive" onSelect={() => setDialog("leave")}>
               <LogOut aria-hidden />
-              Guruhdan chiqish
+              {t("leave")}
             </DropdownMenuItem>
           )}
         </DropdownMenuContent>
@@ -95,30 +98,30 @@ export function GroupMenu({
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Guruh nomini o&apos;zgartirish</DialogTitle>
+            <DialogTitle>{t("renameTitle")}</DialogTitle>
           </DialogHeader>
           <form
             className="grid gap-4"
             onSubmit={(e) => {
               e.preventDefault();
               startTransition(async () => {
-                if (await run(() => renameGroup(groupId, newName), "Nom saqlandi")) setDialog(null);
+                if (await run(() => renameGroup(groupId, newName), t("renamed"))) setDialog(null);
               });
             }}
           >
             <Input
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
-              aria-label="Guruh nomi"
+              aria-label={t("name")}
               maxLength={GROUP_NAME_MAX}
               autoFocus
             />
             <div className="flex justify-end gap-2">
               <Button type="button" variant="outline" onClick={() => setDialog(null)}>
-                Bekor qilish
+                {tc("cancel")}
               </Button>
               <Button type="submit" disabled={!newName.trim() || isPending}>
-                Saqlash
+                {tc("save")}
               </Button>
             </div>
           </form>
@@ -128,26 +131,26 @@ export function GroupMenu({
       <ConfirmDialog
         open={dialog === "regenerate"}
         onOpenChange={(open) => !open && setDialog(null)}
-        title="Taklif havolasini yangilash"
-        description="Eski havola ishlamay qoladi. Guruhdagi a'zolar o'z joyida qoladi."
-        confirmLabel="Yangilash"
-        onConfirm={() => run(() => regenerateInvite(groupId), "Yangi havola tayyor")}
+        title={t("regenerate")}
+        description={t("regenerateText")}
+        confirmLabel={t("regenerateConfirm")}
+        onConfirm={() => run(() => regenerateInvite(groupId), t("regenerated"))}
       />
       <ConfirmDialog
         open={dialog === "delete"}
         onOpenChange={(open) => !open && setDialog(null)}
-        title="Guruhni o'chirish"
-        description={`"${name}" guruhi barcha a'zolar uchun o'chiriladi. To'plamlarning o'zi o'chmaydi.`}
-        confirmLabel="O'chirish"
-        onConfirm={() => run(() => deleteGroup(groupId), "Guruh o'chirildi", "/groups")}
+        title={t("delete")}
+        description={t("deleteText", { name })}
+        confirmLabel={tc("delete")}
+        onConfirm={() => run(() => deleteGroup(groupId), t("deleted"), "/groups")}
       />
       <ConfirmDialog
         open={dialog === "leave"}
         onOpenChange={(open) => !open && setDialog(null)}
-        title="Guruhdan chiqish"
-        description="Siz qo'shgan to'plamlar ham guruhdan olib tashlanadi."
-        confirmLabel="Chiqish"
-        onConfirm={() => run(() => leaveGroup(groupId), "Guruhdan chiqdingiz", "/groups")}
+        title={t("leave")}
+        description={t("leaveText")}
+        confirmLabel={t("leaveConfirm")}
+        onConfirm={() => run(() => leaveGroup(groupId), t("left"), "/groups")}
       />
     </>
   );

@@ -1,8 +1,9 @@
 import { z } from "zod";
 
 import { DEFAULT_SET_TITLE, LIMITS } from "@/lib/limits";
+import { msg } from "@/i18n/message";
 
-const cardIdSchema = z.string().regex(/^[A-Za-z0-9_-]{8,64}$/, "Noto'g'ri identifikator");
+const cardIdSchema = z.string().regex(/^[A-Za-z0-9_-]{8,64}$/, "validation.badId");
 export const setIdSchema = cardIdSchema;
 
 const cardText = (label: string) =>
@@ -46,7 +47,7 @@ export const saveSetSchema = setDetailsSchema
   .superRefine((value, ctx) => {
     const ids = [...value.create, ...value.update].map((c) => c.id);
     if (new Set(ids).size !== ids.length) {
-      ctx.addIssue({ code: "custom", message: "Takroriy karta identifikatori" });
+      ctx.addIssue({ code: "custom", message: "validation.duplicateCardId" });
     }
   });
 
@@ -62,7 +63,7 @@ const importOptionsSchema = z.object({
 });
 
 export const importCardsSchema = z.object({
-  text: z.string().max(LIMITS.importTextMax, "Matn juda katta"),
+  text: z.string().max(LIMITS.importTextMax, "validation.textTooLarge"),
   options: importOptionsSchema,
 });
 
@@ -80,9 +81,9 @@ export const visibilitySchema = z.discriminatedUnion("visibility", [
     /** Empty keeps the current password (if any). */
     password: z
       .string()
-      .max(LIMITS.setPasswordMax, `Parol ${LIMITS.setPasswordMax} belgidan oshmasligi kerak`)
+      .max(LIMITS.setPasswordMax, msg("validation.setPasswordMax", { max: LIMITS.setPasswordMax }))
       .refine((p) => p === "" || p.length >= LIMITS.setPasswordMin, {
-        message: `Parol kamida ${LIMITS.setPasswordMin} ta belgi bo'lishi kerak`,
+        message: msg("validation.setPasswordMin", { min: LIMITS.setPasswordMin }),
       }),
   }),
 ]);
@@ -90,7 +91,7 @@ export const visibilitySchema = z.discriminatedUnion("visibility", [
 export type VisibilityInput = z.infer<typeof visibilitySchema>;
 
 export const unlockSetSchema = z.object({
-  password: z.string().min(1, "Parolni kiriting").max(LIMITS.setPasswordMax),
+  password: z.string().min(1, "validation.passwordRequired").max(LIMITS.setPasswordMax),
 });
 
 export const favoriteSchema = z.object({ cardId: cardIdSchema, starred: z.boolean() });

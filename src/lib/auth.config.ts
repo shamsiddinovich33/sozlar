@@ -32,6 +32,7 @@ export const authConfig = {
     session({ session, token }) {
       if (token.id) session.user.id = token.id;
       session.user.username = token.username ?? null;
+      session.user.locale = token.locale ?? null;
       return session;
     },
   },

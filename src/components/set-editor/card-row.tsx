@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { LIMITS } from "@/lib/limits";
 import type { EditorCard } from "@/lib/set-sync";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 type CardRowProps = {
   card: EditorCard;
@@ -19,6 +20,8 @@ type CardRowProps = {
 };
 
 function CardRowInner({ card, index, isDuplicate, onChange, onDelete }: CardRowProps) {
+  const t = useTranslations("editor");
+  const tc = useTranslations("common");
   const {
     attributes,
     listeners,
@@ -52,7 +55,7 @@ function CardRowInner({ card, index, isDuplicate, onChange, onDelete }: CardRowP
             ref={setActivatorNodeRef}
             {...attributes}
             {...listeners}
-            aria-label={`${number}-kartani ko'chirish`}
+            aria-label={t("moveCard", { number })}
             className="grid size-9 cursor-grab touch-none place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none active:cursor-grabbing"
           >
             <GripVertical className="size-4" aria-hidden />
@@ -60,7 +63,7 @@ function CardRowInner({ card, index, isDuplicate, onChange, onDelete }: CardRowP
           <button
             type="button"
             onClick={() => onDelete(card.id)}
-            aria-label={`${number}-kartani o'chirish`}
+            aria-label={t("deleteCard", { number })}
             className="grid size-9 cursor-pointer place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-error-text focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none"
           >
             <Trash2 className="size-4" aria-hidden />
@@ -76,14 +79,14 @@ function CardRowInner({ card, index, isDuplicate, onChange, onDelete }: CardRowP
             onChange={(e) => onChange(card.id, "term", e.target.value)}
             aria-invalid={incomplete && termEmpty}
             data-field="term"
-            aria-label={`${number}-karta: atama`}
+            aria-label={t("cardTerm", { number })}
             className="min-h-11 resize-none"
           />
           <span
             aria-hidden
             className="text-xs font-semibold tracking-wider text-muted-foreground uppercase"
           >
-            Atama
+            {tc("term")}
           </span>
         </div>
         <div className="grid gap-1.5">
@@ -94,14 +97,14 @@ function CardRowInner({ card, index, isDuplicate, onChange, onDelete }: CardRowP
             onChange={(e) => onChange(card.id, "definition", e.target.value)}
             aria-invalid={incomplete && definitionEmpty}
             data-field="definition"
-            aria-label={`${number}-karta: tarjima`}
+            aria-label={t("cardDefinition", { number })}
             className="min-h-11 resize-none"
           />
           <span
             aria-hidden
             className="text-xs font-semibold tracking-wider text-muted-foreground uppercase"
           >
-            Tarjima
+            {tc("definition")}
           </span>
         </div>
       </div>
@@ -109,14 +112,11 @@ function CardRowInner({ card, index, isDuplicate, onChange, onDelete }: CardRowP
         <div className="grid gap-1 px-4 pb-3 text-sm">
           {incomplete && (
             <p className="text-error-text group-focus-within/row:hidden">
-              {termEmpty ? "Atama" : "Tarjima"} bo&apos;sh bo&apos;lmasligi kerak — karta
-              saqlanmaydi
+              {termEmpty ? t("termEmpty") : t("definitionEmpty")}
             </p>
           )}
           {isDuplicate && (
-            <p className="text-amber-700 dark:text-accent-yellow">
-              Bu so&apos;z to&apos;plamda takrorlangan
-            </p>
+            <p className="text-amber-700 dark:text-accent-yellow">{t("duplicate")}</p>
           )}
         </div>
       )}

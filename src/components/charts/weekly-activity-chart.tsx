@@ -2,31 +2,36 @@
 
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
-import { UZ_WEEKDAYS_SHORT, formatDayUz, weekdayOf } from "@/lib/dates";
+import { formatDay, weekdayShort } from "@/lib/dates";
+import { useLocale, useTranslations } from "next-intl";
 
 type Point = { day: string; count: number };
 
 function ChartTooltip({ active, payload }: { active?: boolean; payload?: { payload: Point }[] }) {
+  const t = useTranslations("charts");
+  const locale = useLocale();
   const point = payload?.[0]?.payload;
   if (!active || !point) return null;
   return (
     <div className="rounded-lg bg-popover px-3 py-2 text-sm text-popover-foreground shadow-lg ring-1 ring-border">
-      <p className="text-muted-foreground">{formatDayUz(point.day)}</p>
-      <p className="font-semibold">{point.count} ta javob</p>
+      <p className="text-muted-foreground">{formatDay(point.day, locale)}</p>
+      <p className="font-semibold">{t("answers", { count: point.count })}</p>
     </div>
   );
 }
 
 /** Answers per day for the last 7 days (single series, so no legend). */
 export function WeeklyActivityChart({ data }: { data: Point[] }) {
+  const t = useTranslations("charts");
+  const locale = useLocale();
   const total = data.reduce((sum, d) => sum + d.count, 0);
-  const rows = data.map((d) => ({ ...d, label: UZ_WEEKDAYS_SHORT[weekdayOf(d.day)] }));
+  const rows = data.map((d) => ({ ...d, label: weekdayShort(d.day, locale) }));
 
   return (
     <figure className="grid gap-3">
       <figcaption className="flex items-baseline justify-between gap-2">
-        <span className="font-bold">Haftalik faollik</span>
-        <span className="text-sm text-muted-foreground">{total} ta javob</span>
+        <span className="font-bold">{t("weekly")}</span>
+        <span className="text-sm text-muted-foreground">{t("answers", { count: total })}</span>
       </figcaption>
       <div aria-hidden className="h-52 w-full">
         <ResponsiveContainer width="100%" height="100%">
@@ -65,17 +70,17 @@ export function WeeklyActivityChart({ data }: { data: Point[] }) {
         </ResponsiveContainer>
       </div>
       <table className="sr-only">
-        <caption>So&apos;nggi 7 kundagi javoblar soni</caption>
+        <caption>{t("weeklyCaption")}</caption>
         <thead>
           <tr>
-            <th scope="col">Kun</th>
-            <th scope="col">Javoblar</th>
+            <th scope="col">{t("day")}</th>
+            <th scope="col">{t("answersHeader")}</th>
           </tr>
         </thead>
         <tbody>
           {data.map((d) => (
             <tr key={d.day}>
-              <td>{formatDayUz(d.day)}</td>
+              <td>{formatDay(d.day, locale)}</td>
               <td>{d.count}</td>
             </tr>
           ))}

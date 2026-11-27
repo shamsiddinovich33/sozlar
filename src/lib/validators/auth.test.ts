@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { loginSchema, registerSchema } from "./auth";
+import { parseMsg } from "@/i18n/message";
 
 const valid = {
   name: "Ali Valiyev",
@@ -16,12 +17,13 @@ describe("registerSchema", () => {
     expect(result.email).toBe("ali@example.com");
   });
 
-  it("rejects short passwords with an Uzbek message", () => {
+  it("rejects short passwords with a message key", () => {
     const result = registerSchema.safeParse({ ...valid, password: "1234567" });
     expect(result.success).toBe(false);
-    expect(result.error?.issues[0]?.message).toBe(
-      "Parol kamida 8 ta belgidan iborat bo'lishi kerak",
-    );
+    expect(parseMsg(result.error?.issues[0]?.message ?? "")).toEqual({
+      key: "validation.passwordMin",
+      values: { min: 8 },
+    });
   });
 
   it("rejects invalid usernames", () => {
@@ -33,7 +35,7 @@ describe("registerSchema", () => {
   it("rejects invalid emails", () => {
     const result = registerSchema.safeParse({ ...valid, email: "not-an-email" });
     expect(result.success).toBe(false);
-    expect(result.error?.issues[0]?.message).toBe("Email manzil noto'g'ri");
+    expect(result.error?.issues[0]?.message).toBe("validation.emailInvalid");
   });
 });
 

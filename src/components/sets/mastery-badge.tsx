@@ -1,13 +1,7 @@
 import type { Mastery } from "@prisma/client";
 
 import { cn } from "@/lib/utils";
-
-const MASTERY_LABELS: Record<Mastery, string> = {
-  NEW: "Yangi",
-  LEARNING: "O'rganilmoqda",
-  FAMILIAR: "Tanish",
-  MASTERED: "O'zlashtirilgan",
-};
+import { useTranslations } from "next-intl";
 
 const STYLES: Record<Mastery, string> = {
   NEW: "bg-secondary text-muted-foreground",
@@ -17,6 +11,7 @@ const STYLES: Record<Mastery, string> = {
 };
 
 export function MasteryBadge({ mastery }: { mastery: Mastery }) {
+  const t = useTranslations("mastery");
   return (
     <span
       className={cn(
@@ -24,7 +19,7 @@ export function MasteryBadge({ mastery }: { mastery: Mastery }) {
         STYLES[mastery],
       )}
     >
-      {MASTERY_LABELS[mastery]}
+      {t(mastery)}
     </span>
   );
 }

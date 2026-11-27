@@ -20,8 +20,10 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { registerSchema, type RegisterInput } from "@/lib/validators/auth";
+import { useTranslations } from "next-intl";
 
 export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
+  const t = useTranslations("auth");
   const [formError, setFormError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -55,9 +57,9 @@ export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Ism</FormLabel>
+              <FormLabel>{t("name")}</FormLabel>
               <FormControl>
-                <Input autoComplete="name" placeholder="Ali Valiyev" {...field} />
+                <Input autoComplete="name" placeholder={t("namePlaceholder")} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -68,16 +70,16 @@ export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
           name="username"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Foydalanuvchi nomi</FormLabel>
+              <FormLabel>{t("username")}</FormLabel>
               <FormControl>
                 <Input
                   autoComplete="username"
                   autoCapitalize="none"
-                  placeholder="ali_valiyev"
+                  placeholder={t("usernamePlaceholder")}
                   {...field}
                 />
               </FormControl>
-              <FormDescription>Lotin harflari, raqamlar va _ belgisi</FormDescription>
+              <FormDescription>{t("usernameHint")}</FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -87,9 +89,14 @@ export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{t("email")}</FormLabel>
               <FormControl>
-                <Input type="email" autoComplete="email" placeholder="ali@example.com" {...field} />
+                <Input
+                  type="email"
+                  autoComplete="email"
+                  placeholder={t("emailPlaceholder")}
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -100,18 +107,18 @@ export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Parol</FormLabel>
+              <FormLabel>{t("password")}</FormLabel>
               <FormControl>
                 <PasswordInput autoComplete="new-password" {...field} />
               </FormControl>
-              <FormDescription>Kamida 8 ta belgi</FormDescription>
+              <FormDescription>{t("passwordHint")}</FormDescription>
               <FormMessage />
             </FormItem>
           )}
         />
         <Button type="submit" variant="cta" size="lg" className="mt-2 w-full" disabled={isPending}>
           {isPending && <Loader2 className="animate-spin" aria-hidden />}
-          Ro&apos;yxatdan o&apos;tish
+          {t("register")}
         </Button>
       </form>
     </Form>

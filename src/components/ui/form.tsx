@@ -12,6 +12,7 @@ import {
   type FieldValues,
 } from "react-hook-form";
 
+import { useMessage } from "@/i18n/use-message";
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 
@@ -112,7 +113,9 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
 
 function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
   const { error, formMessageId } = useFormField();
-  const body = error ? String(error.message ?? "") : props.children;
+  const message = useMessage();
+  // Validation messages are message keys (see src/i18n/message.ts).
+  const body = error ? message(String(error.message ?? "")) : props.children;
   if (!body) return null;
   return (
     <p

@@ -9,8 +9,11 @@ import { SetListSkeleton } from "@/components/sets/set-list-skeleton";
 import { getExploreSets } from "@/lib/queries/explore";
 import { requireUser } from "@/lib/session";
 import { exploreSearchSchema, type ExploreSearch } from "@/lib/validators/explore";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = { title: "Kashf etish" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("explore"))("meta") };
+}
 
 type ExplorePageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -19,15 +22,13 @@ type ExplorePageProps = {
 export default async function ExplorePage({ searchParams }: ExplorePageProps) {
   const user = await requireUser();
   const search = exploreSearchSchema.parse(await searchParams);
+  const t = await getTranslations("explore");
 
   return (
     <div className="grid gap-6">
       <div className="grid gap-1">
-        <h1 className="text-2xl font-bold sm:text-3xl">Kashf etish</h1>
-        <p className="text-muted-foreground">
-          Boshqalar ulashgan ochiq to&apos;plamlar. Ularni o&apos;rganing, saqlang yoki
-          o&apos;zingizga nusxalang.
-        </p>
+        <h1 className="text-2xl font-bold sm:text-3xl">{t("title")}</h1>
+        <p className="text-muted-foreground">{t("subtitle")}</p>
       </div>
       <ExploreToolbar q={search.q ?? ""} sort={search.sort} />
       <Suspense key={`${search.q ?? ""}|${search.sort}`} fallback={<SetListSkeleton count={6} />}>
@@ -39,24 +40,22 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
 
 async function ExploreResults({ userId, search }: { userId: string; search: ExploreSearch }) {
   const sets = await getExploreSets(userId, search);
+  const t = await getTranslations("explore");
+  const tc = await getTranslations("common");
   return (
     <>
       <p className="sr-only" role="status">
-        {sets.length} ta to&apos;plam topildi
+        {tc("found", { count: sets.length })}
       </p>
       {sets.length === 0 ? (
         search.q ? (
           <EmptyState
             icon={SearchX}
-            title="Hech narsa topilmadi"
-            description={`"${search.q}" bo'yicha ochiq to'plam topilmadi. Boshqa so'z bilan qidirib ko'ring.`}
+            title={tc("nothingFound")}
+            description={t("notFound", { q: search.q })}
           />
         ) : (
-          <EmptyState
-            icon={Compass}
-            title="Hozircha ochiq to'plamlar yo'q"
-            description="To'plamingizni «Hamma» qilib, «Kashf etish bo'limida ko'rsatish» belgisini yoqsangiz, u shu yerda chiqadi."
-          />
+          <EmptyState icon={Compass} title={t("emptyTitle")} description={t("emptyText")} />
         )
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2">

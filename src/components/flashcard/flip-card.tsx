@@ -4,6 +4,7 @@ import { useId, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 type FlipCardProps = {
   front: ReactNode;
@@ -34,6 +35,7 @@ export function FlipCard({
   backClassName,
   toolbar,
 }: FlipCardProps) {
+  const t = useTranslations("flashcards");
   const reduceMotion = useReducedMotion();
   const hintId = useId();
   return (
@@ -70,7 +72,7 @@ export function FlipCard({
         </span>
       </motion.button>
       <span id={hintId} className="sr-only">
-        Aylantirish uchun bosing yoki Probel tugmasini bosing
+        {t("flipHint")}
       </span>
       {toolbar && <div className="absolute top-3 right-3 z-10 flex gap-1">{toolbar}</div>}
     </div>

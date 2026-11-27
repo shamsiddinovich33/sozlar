@@ -1,17 +1,18 @@
 import Link from "next/link";
 
 import type { ProfileStats } from "@/lib/queries/profile";
+import { useTranslations } from "next-intl";
 
 export function HardestWords({ words }: { words: ProfileStats["hardest"] }) {
+  const t = useTranslations("profile");
   return (
     <section aria-labelledby="hardest-title" className="grid gap-3">
       <h2 id="hardest-title" className="text-lg font-bold">
-        Eng qiyin so&apos;zlar
+        {t("hardest")}
       </h2>
       {words.length === 0 ? (
         <p className="rounded-xl bg-card p-6 text-center text-sm text-muted-foreground">
-          Hozircha qiyin so&apos;zlar yo&apos;q. O&apos;rganishni boshlang — xato qilingan
-          so&apos;zlar shu yerda ko&apos;rinadi.
+          {t("noHardest")}
         </p>
       ) : (
         <ol className="grid gap-2">
@@ -37,7 +38,9 @@ export function HardestWords({ words }: { words: ProfileStats["hardest"] }) {
                 <span className="font-semibold text-error-text">
                   {Math.round(w.errorRate * 100)}%
                 </span>
-                <span className="block text-xs text-muted-foreground">{w.wrongCount} ta xato</span>
+                <span className="block text-xs text-muted-foreground">
+                  {t("mistakes", { count: w.wrongCount })}
+                </span>
               </span>
             </li>
           ))}

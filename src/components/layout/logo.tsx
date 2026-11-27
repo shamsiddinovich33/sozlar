@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 import { LexaMark } from "@/components/brand/lexa-mark";
 import { cn } from "@/lib/utils";
 
 export function Logo({ className, href = "/" }: { className?: string; href?: string }) {
+  const t = useTranslations("nav");
   return (
     <Link
       href={href}
@@ -14,7 +16,7 @@ export function Logo({ className, href = "/" }: { className?: string; href?: str
     >
       <LexaMark className="size-8 text-logo" />
       <span>
-        Lexa<span className="sr-only"> — bosh sahifa</span>
+        Lexa<span className="sr-only">{t("homeSuffix")}</span>
       </span>
     </Link>
   );

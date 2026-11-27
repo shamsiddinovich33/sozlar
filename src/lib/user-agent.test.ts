@@ -31,11 +31,7 @@ describe("describeUserAgent", () => {
   });
 
   it("falls back for unknown or missing agents", () => {
-    expect(describeUserAgent(null)).toEqual({
-      browser: "Noma'lum brauzer",
-      os: "Noma'lum tizim",
-      kind: "desktop",
-    });
+    expect(describeUserAgent(null)).toEqual({ browser: null, os: null, kind: "desktop" });
   });
 });
 

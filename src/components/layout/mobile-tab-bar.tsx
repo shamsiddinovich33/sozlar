@@ -2,15 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { NAV_ITEMS, isNavActive } from "@/components/layout/nav-items";
 import { cn } from "@/lib/utils";
 
 export function MobileTabBar() {
   const pathname = usePathname();
+  const t = useTranslations("nav");
   return (
     <nav
-      aria-label="Asosiy menyu"
+      aria-label={t("main")}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border/60 bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
       <ul className="grid grid-cols-5">
@@ -27,7 +29,7 @@ export function MobileTabBar() {
                 )}
               >
                 <Icon className="size-5" aria-hidden />
-                {label}
+                {t(label)}
               </Link>
             </li>
           );

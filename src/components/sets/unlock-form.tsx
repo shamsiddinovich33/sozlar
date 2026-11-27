@@ -8,8 +8,10 @@ import { unlockSet } from "@/app/(app)/sets/study-actions";
 import { PasswordInput } from "@/components/auth/password-input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { useTranslations } from "next-intl";
 
 export function UnlockForm({ setId, title }: { setId: string; title: string }) {
+  const t = useTranslations("set");
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -22,9 +24,7 @@ export function UnlockForm({ setId, title }: { setId: string; title: string }) {
           <KeyRound className="size-7" aria-hidden />
         </span>
         <h1 className="text-xl font-bold">{title}</h1>
-        <p className="text-sm text-muted-foreground">
-          Bu to&apos;plam parol bilan himoyalangan. Ko&apos;rish uchun parolni kiriting.
-        </p>
+        <p className="text-sm text-muted-foreground">{t("unlockText")}</p>
       </div>
       <form
         className="grid gap-4"
@@ -42,7 +42,7 @@ export function UnlockForm({ setId, title }: { setId: string; title: string }) {
         }}
       >
         <div className="grid gap-2">
-          <Label htmlFor="unlock-password">Parol</Label>
+          <Label htmlFor="unlock-password">{t("password")}</Label>
           <PasswordInput
             id="unlock-password"
             value={password}
@@ -60,7 +60,7 @@ export function UnlockForm({ setId, title }: { setId: string; title: string }) {
         </div>
         <Button type="submit" size="lg" disabled={isPending || password === ""}>
           {isPending && <Loader2 className="animate-spin" aria-hidden />}
-          Ochish
+          {t("open")}
         </Button>
       </form>
     </div>

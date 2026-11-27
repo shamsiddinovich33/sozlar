@@ -3,8 +3,10 @@ import { Bookmark, Copy } from "lucide-react";
 
 import { SetMeta } from "@/components/sets/set-meta";
 import type { ExploreSet } from "@/types/sets";
+import { useTranslations } from "next-intl";
 
 export function ExploreSetItem({ set }: { set: ExploreSet }) {
+  const t = useTranslations("explore");
   return (
     <li className="animate-in duration-200 fade-in-0 slide-in-from-bottom-1">
       <Link
@@ -20,16 +22,16 @@ export function ExploreSetItem({ set }: { set: ExploreSet }) {
           {(set.savedCount > 0 || set.copyCount > 0) && (
             <span className="flex items-center gap-3 text-xs text-muted-foreground tabular-nums">
               {set.savedCount > 0 && (
-                <span className="flex items-center gap-1" title="Saqlaganlar soni">
+                <span className="flex items-center gap-1" title={t("savedBy")}>
                   <Bookmark className="size-3.5" aria-hidden />
-                  <span className="sr-only">Saqlaganlar:</span>
+                  <span className="sr-only">{t("savedBySr")}</span>
                   {set.savedCount}
                 </span>
               )}
               {set.copyCount > 0 && (
-                <span className="flex items-center gap-1" title="Nusxa olganlar soni">
+                <span className="flex items-center gap-1" title={t("copiedBy")}>
                   <Copy className="size-3.5" aria-hidden />
-                  <span className="sr-only">Nusxa olganlar:</span>
+                  <span className="sr-only">{t("copiedBySr")}</span>
                   {set.copyCount}
                 </span>
               )}

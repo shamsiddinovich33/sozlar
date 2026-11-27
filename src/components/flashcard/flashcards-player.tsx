@@ -44,6 +44,7 @@ import {
   type CardResult,
   type DeckCard,
 } from "@/lib/flashcards/deck";
+import { useTranslations } from "next-intl";
 
 const OPTIONS_KEY = "sozlik:flashcards-options";
 const AUTOPLAY_MS = 2500;
@@ -91,11 +92,12 @@ function isTypingTarget(target: EventTarget | null): boolean {
   return target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName);
 }
 
+/** Keys and the "flashcards" message that describes each. */
 const SHORTCUTS = [
-  ["Probel", "Kartani aylantirish"],
-  ["← / →", "Oldingi / keyingi karta"],
-  ["K", "Bilaman"],
-  ["J", "Bilmayman"],
+  ["keySpace", "flip"],
+  ["← / →", "prevNext"],
+  ["K", "know"],
+  ["J", "dontKnow"],
 ] as const;
 
 type FlashcardsPlayerProps = {
@@ -109,6 +111,8 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
   const { starred, toggle: toggleStar } = useFavorites(
     cards.filter((c) => c.starred).map((c) => c.id),
   );
+  const t = useTranslations("flashcards");
+  const tc = useTranslations("common");
   const { canSpeak, speak } = useSpeech();
   const cardsById = useMemo(() => new Map(cards.map((c) => [c.id, c])), [cards]);
 
@@ -176,7 +180,7 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
       return result.data;
     },
     retry: 2,
-    onError: () => toast.error("Natija saqlanmadi. Internet aloqasini tekshiring"),
+    onError: () => toast.error(t("saveFailed")),
   });
 
   const stopAutoplay = useCallback(() => {
@@ -269,7 +273,7 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
       <div className="flex items-center gap-1">
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button variant="ghost" size="icon" aria-label="Klaviatura yorliqlari">
+            <Button variant="ghost" size="icon" aria-label={t("shortcuts")}>
               <Keyboard />
             </Button>
           </TooltipTrigger>
@@ -279,10 +283,10 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
                 <div key={key} className="contents">
                   <dt>
                     <kbd className="rounded bg-secondary px-1.5 py-0.5 font-mono text-xs">
-                      {key}
+                      {key === "keySpace" ? t(key) : key}
                     </kbd>
                   </dt>
-                  <dd>{label}</dd>
+                  <dd>{t(label)}</dd>
                 </div>
               ))}
             </dl>
@@ -292,7 +296,7 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
           variant="ghost"
           size="icon"
           onClick={() => handleOptionsChange({ ...options, autoplay: !options.autoplay })}
-          aria-label={options.autoplay ? "Avtomatik o'ynatishni to'xtatish" : "Avtomatik o'ynatish"}
+          aria-label={options.autoplay ? t("stopAutoplay") : t("autoplay")}
           aria-pressed={options.autoplay}
           disabled={deck.finished}
         >
@@ -305,7 +309,7 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
             stopAutoplay();
             setOptionsOpen(true);
           }}
-          aria-label="Sozlamalar"
+          aria-label={t("settings")}
         >
           <Settings2 />
         </Button>
@@ -328,12 +332,10 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
       <div className="mx-auto grid w-full max-w-3xl grid-cols-1 gap-6">
         {header}
         <div className="grid justify-items-center gap-4 rounded-2xl bg-card p-10 text-center">
-          <p className="text-lg font-semibold">Yulduzcha qo&apos;yilgan kartalar yo&apos;q</p>
-          <p className="text-muted-foreground">
-            Kartalarga yulduzcha qo&apos;ying yoki barcha kartalarni o&apos;rganing.
-          </p>
+          <p className="text-lg font-semibold">{t("noStarred")}</p>
+          <p className="text-muted-foreground">{t("noStarredText")}</p>
           <Button onClick={() => handleOptionsChange({ ...options, starredOnly: false })}>
-            Barcha kartalarni ko&apos;rsatish
+            {t("showAll")}
           </Button>
         </div>
         {optionsDialog}
@@ -351,22 +353,22 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
           className="grid justify-items-center gap-6 rounded-2xl bg-card p-8 text-center sm:p-10"
         >
           <h2 id="round-done" className="text-2xl font-bold sm:text-3xl">
-            Ajoyib! Barcha kartalarni ko&apos;rib chiqdingiz
+            {t("roundDone")}
           </h2>
           <div className="grid w-full max-w-sm grid-cols-2 gap-4">
             <div className="grid gap-1 rounded-xl bg-success/15 p-4">
               <span className="text-3xl font-bold text-success-text">{counts.known}</span>
-              <span className="text-sm">Bilaman</span>
+              <span className="text-sm">{t("know")}</span>
             </div>
             <div className="grid gap-1 rounded-xl bg-error/15 p-4">
               <span className="text-3xl font-bold text-error-text">{counts.unknown}</span>
-              <span className="text-sm">Bilmayman</span>
+              <span className="text-sm">{t("dontKnow")}</span>
             </div>
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             {retry.length > 0 && (
               <Button variant="cta" size="lg" onClick={() => restart(options, retry)} autoFocus>
-                Bilmaganlarni takrorlash ({retry.length})
+                {t("retryUnknown", { count: retry.length })}
               </Button>
             )}
             <Button
@@ -375,10 +377,10 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
               onClick={() => restart(options)}
               autoFocus={retry.length === 0}
             >
-              Qaytadan boshlash
+              {t("restart")}
             </Button>
             <Button asChild variant="outline" size="lg">
-              <Link href={`/sets/${setId}`}>To&apos;plamga qaytish</Link>
+              <Link href={`/sets/${setId}`}>{t("backToSet")}</Link>
             </Button>
           </div>
         </section>
@@ -397,13 +399,13 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
             {position} / {total}
           </span>
           <span className="text-muted-foreground">
-            <span className="text-success-text">{counts.known} bilaman</span> ·{" "}
-            <span className="text-error-text">{counts.unknown} bilmayman</span>
+            <span className="text-success-text">{t("knownCount", { count: counts.known })}</span> ·{" "}
+            <span className="text-error-text">{t("unknownCount", { count: counts.unknown })}</span>
           </span>
         </div>
         <Progress
           value={(position / total) * 100}
-          aria-label="Kartalar bo'yicha progress"
+          aria-label={t("progress")}
           indicatorClassName="bg-brand"
         />
       </div>
@@ -428,15 +430,15 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
                   onFlip={() => {
                     if (!wasDragged()) act("flip");
                   }}
-                  frontLabel={options.termFirst ? "Atama" : "Tarjima"}
-                  backLabel={options.termFirst ? "Tarjima" : "Atama"}
+                  frontLabel={options.termFirst ? tc("term") : tc("definition")}
+                  backLabel={options.termFirst ? tc("definition") : tc("term")}
                   front={<CardFaceText text={front} />}
                   back={<CardFaceText text={back} />}
                   toolbar={
                     <>
                       {canSpeak(showingTerm ? "en" : "uz") && (
                         <SpeakButton
-                          label="Talaffuzni eshitish"
+                          label={tc("listen")}
                           onClick={() =>
                             showingTerm ? speak(card.term, "en") : speak(card.definition, "uz")
                           }
@@ -464,7 +466,7 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
           aria-keyshortcuts="J"
         >
           <X aria-hidden />
-          <span className="max-[359px]:sr-only">Bilmayman</span>
+          <span className="max-[359px]:sr-only">{t("dontKnow")}</span>
         </Button>
         <div className="flex gap-0 sm:gap-2">
           <Button
@@ -472,7 +474,7 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
             size="icon"
             onClick={() => act("prev")}
             disabled={deck.index === 0}
-            aria-label="Oldingi karta"
+            aria-label={tc("prevCard")}
             aria-keyshortcuts="ArrowLeft"
           >
             <ChevronLeft />
@@ -481,7 +483,7 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
             variant="ghost"
             size="icon"
             onClick={() => act("next")}
-            aria-label="Keyingi karta"
+            aria-label={tc("nextCard")}
             aria-keyshortcuts="ArrowRight"
           >
             <ChevronRight />
@@ -495,12 +497,10 @@ export function FlashcardsPlayer({ setId, title, cards }: FlashcardsPlayerProps)
           aria-keyshortcuts="K"
         >
           <Check aria-hidden />
-          <span className="max-[359px]:sr-only">Bilaman</span>
+          <span className="max-[359px]:sr-only">{t("know")}</span>
         </Button>
       </div>
-      <p className="text-center text-xs text-muted-foreground">
-        Telefonda: o&apos;ngga suring — bilaman, chapga — bilmayman
-      </p>
+      <p className="text-center text-xs text-muted-foreground">{t("swipeHint")}</p>
 
       {optionsDialog}
     </div>

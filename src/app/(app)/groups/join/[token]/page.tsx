@@ -7,8 +7,11 @@ import { MAX_GROUP_MEMBERS, canJoin } from "@/lib/groups";
 import { getGroupByInvite } from "@/lib/queries/groups";
 import { requireUser } from "@/lib/session";
 import { inviteTokenSchema } from "@/lib/validators/groups";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = { title: "Guruhga taklif" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("groups"))("joinMeta") };
+}
 
 export default async function JoinGroupPage({ params }: { params: Promise<{ token: string }> }) {
   const user = await requireUser();
@@ -17,6 +20,7 @@ export default async function JoinGroupPage({ params }: { params: Promise<{ toke
   const group = await getGroupByInvite(token.data, user.id);
   if (!group) notFound();
   if (group.isMember) redirect(`/groups/${group.id}`);
+  const t = await getTranslations("groups");
 
   return (
     <div className="mx-auto grid w-full max-w-md justify-items-center gap-5 rounded-2xl bg-card p-8 text-center shadow-lg">
@@ -24,25 +28,20 @@ export default async function JoinGroupPage({ params }: { params: Promise<{ toke
         <UsersRound className="size-8" aria-hidden />
       </span>
       <div className="grid gap-1.5">
-        <p className="text-sm text-muted-foreground">
-          {group.ownerName} sizni o&apos;quv guruhiga taklif qildi
-        </p>
+        <p className="text-sm text-muted-foreground">{t("invitedBy", { name: group.ownerName })}</p>
         <h1 className="text-2xl font-bold break-words">{group.name}</h1>
         <p className="text-sm text-muted-foreground">
-          {group.memberCount} a&apos;zo · {group.setCount} ta to&apos;plam
+          {t("counts", { members: group.memberCount, sets: group.setCount })}
         </p>
       </div>
       {canJoin(group.memberCount) ? (
         <>
-          <p className="text-sm text-muted-foreground">
-            Qo&apos;shilganingizdan keyin guruh a&apos;zolari sizning ismingiz va natijalaringizni
-            ko&apos;radi.
-          </p>
+          <p className="text-sm text-muted-foreground">{t("joinText")}</p>
           <JoinGroupButton token={token.data} />
         </>
       ) : (
         <p role="alert" className="text-error-text">
-          Guruh to&apos;lgan (ko&apos;pi bilan {MAX_GROUP_MEMBERS} a&apos;zo).
+          {t("joinFull", { max: MAX_GROUP_MEMBERS })}
         </p>
       )}
     </div>

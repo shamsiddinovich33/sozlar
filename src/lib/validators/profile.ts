@@ -15,12 +15,12 @@ export const changePasswordSchema = z
     newPassword: registerSchema.shape.password,
   })
   .refine((v) => v.currentPassword !== v.newPassword, {
-    message: "Yangi parol joriy paroldan farq qilishi kerak",
+    message: "validation.newPasswordSame",
     path: ["newPassword"],
   });
 
 export const deleteAccountSchema = z.object({
-  confirmUsername: z.string().trim().toLowerCase().min(1, "Foydalanuvchi nomini kiriting"),
+  confirmUsername: z.string().trim().toLowerCase().min(1, "validation.usernameRequired"),
   password: z.string().max(72),
 });
 

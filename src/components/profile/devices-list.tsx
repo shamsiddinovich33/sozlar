@@ -15,6 +15,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import type { DeviceKind } from "@/lib/user-agent";
+import { useTranslations } from "next-intl";
 
 export type DeviceItem = {
   id: string;
@@ -36,6 +37,8 @@ export function DevicesList({
   /** False for a sign-in made before devices were tracked (it is not in the list). */
   currentTracked: boolean;
 }) {
+  const t = useTranslations("profile.device");
+  const tc = useTranslations("common");
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -46,7 +49,7 @@ export function DevicesList({
     startTransition(async () => {
       const result = await revokeDevice({ id: device.id });
       setPendingId(null);
-      if (result.ok) toast.success(`${device.title} qurilmasi chiqarildi`);
+      if (result.ok) toast.success(t("signedOut", { device: device.title }));
       else toast.error(result.error);
     });
   }
@@ -55,7 +58,7 @@ export function DevicesList({
     startTransition(async () => {
       const result = await revokeOtherDevices();
       setConfirmOpen(false);
-      if (result.ok) toast.success(`${result.data} ta qurilma chiqarildi`);
+      if (result.ok) toast.success(t("signedOutCount", { count: result.data }));
       else toast.error(result.error);
     });
   }
@@ -64,14 +67,14 @@ export function DevicesList({
     <div className="grid gap-4">
       {!currentTracked && (
         <p className="rounded-lg bg-muted px-4 py-3 text-sm text-muted-foreground">
-          Bu qurilma ro&apos;yxatda ko&apos;rinishi uchun bir marta chiqib, qaytadan kiring.
+          {t("notTracked")}
         </p>
       )}
 
       {devices.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Hozircha qurilmalar yo&apos;q.</p>
+        <p className="text-sm text-muted-foreground">{t("none")}</p>
       ) : (
-        <ul className="grid divide-y divide-border/60" aria-label="Kirilgan qurilmalar">
+        <ul className="grid divide-y divide-border/60" aria-label={t("list")}>
           {devices.map((device) => {
             const Icon = ICONS[device.kind];
             return (
@@ -84,19 +87,21 @@ export function DevicesList({
                     <span className="truncate">{device.title}</span>
                     {device.current && (
                       <span className="rounded-full bg-success/15 px-2 py-0.5 text-xs font-semibold text-success-text">
-                        Shu qurilma
+                        {t("current")}
                       </span>
                     )}
                   </p>
                   <p className="text-sm text-muted-foreground">
                     {[
                       device.location,
-                      device.current ? "Hozir faol" : `Oxirgi faollik: ${device.lastSeen}`,
+                      device.current ? t("activeNow") : t("lastSeen", { time: device.lastSeen }),
                     ]
                       .filter(Boolean)
                       .join(" · ")}
                   </p>
-                  <p className="text-xs text-muted-foreground">Kirilgan: {device.signedIn}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {t("signedIn", { time: device.signedIn })}
+                  </p>
                 </div>
                 {!device.current && (
                   <Button
@@ -104,14 +109,14 @@ export function DevicesList({
                     size="sm"
                     onClick={() => revoke(device)}
                     disabled={isPending}
-                    aria-label={`${device.title} qurilmasini chiqarish`}
+                    aria-label={t("signOutLabel", { device: device.title })}
                   >
                     {pendingId === device.id ? (
                       <Loader2 className="animate-spin" aria-hidden />
                     ) : (
                       <LogOut aria-hidden />
                     )}
-                    <span className="max-sm:sr-only">Chiqarish</span>
+                    <span className="max-sm:sr-only">{t("signOut")}</span>
                   </Button>
                 )}
               </li>
@@ -124,7 +129,7 @@ export function DevicesList({
         <div>
           <Button variant="outline" onClick={() => setConfirmOpen(true)} disabled={isPending}>
             <LogOut aria-hidden />
-            Boshqa barcha qurilmalardan chiqish
+            {t("signOutAll")}
           </Button>
         </div>
       )}
@@ -132,19 +137,16 @@ export function DevicesList({
       <Dialog open={confirmOpen} onOpenChange={(open) => !isPending && setConfirmOpen(open)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Boshqa qurilmalardan chiqilsinmi?</DialogTitle>
-            <DialogDescription>
-              {others.length} ta qurilma akkauntdan chiqariladi. Shu qurilmada esa kirgan holda
-              qolasiz.
-            </DialogDescription>
+            <DialogTitle>{t("confirmTitle")}</DialogTitle>
+            <DialogDescription>{t("confirmText", { count: others.length })}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirmOpen(false)} disabled={isPending}>
-              Bekor qilish
+              {tc("cancel")}
             </Button>
             <Button variant="destructive" onClick={revokeAll} disabled={isPending}>
               {isPending && <Loader2 className="animate-spin" aria-hidden />}
-              Chiqarish
+              {t("signOut")}
             </Button>
           </DialogFooter>
         </DialogContent>

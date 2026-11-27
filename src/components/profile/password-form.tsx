@@ -10,8 +10,10 @@ import { PasswordInput } from "@/components/auth/password-input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { changePasswordSchema } from "@/lib/validators/profile";
+import { useTranslations } from "next-intl";
 
 export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
+  const t = useTranslations("profile");
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -22,11 +24,11 @@ export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
     setError(null);
     const parsed = changePasswordSchema.safeParse({ currentPassword: current, newPassword: next });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Ma'lumotlar noto'g'ri");
+      setError(parsed.error.issues[0]?.message ?? "errors.invalid");
       return;
     }
     if (next !== confirm) {
-      setError("Parollar mos kelmadi");
+      setError("validation.passwordsDontMatch");
       return;
     }
     startTransition(async () => {
@@ -38,8 +40,8 @@ export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
       setCurrent("");
       setNext("");
       setConfirm("");
-      toast.success(hasPassword ? "Parol o'zgartirildi" : "Parol o'rnatildi", {
-        description: "Boshqa qurilmalar akkauntdan chiqarildi.",
+      toast.success(hasPassword ? t("passwordChanged") : t("passwordSet"), {
+        description: t("othersSignedOut"),
       });
     });
   }
@@ -53,15 +55,11 @@ export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
       }}
       noValidate
     >
-      {!hasPassword && (
-        <p className="text-sm text-muted-foreground">
-          Siz Google orqali kirgansiz. Email va parol bilan ham kirish uchun parol o&apos;rnating.
-        </p>
-      )}
+      {!hasPassword && <p className="text-sm text-muted-foreground">{t("googleNoPassword")}</p>}
       <FormAlert message={error} />
       {hasPassword && (
         <div className="grid gap-2">
-          <Label htmlFor="current-password">Joriy parol</Label>
+          <Label htmlFor="current-password">{t("currentPassword")}</Label>
           <PasswordInput
             id="current-password"
             value={current}
@@ -71,7 +69,7 @@ export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
         </div>
       )}
       <div className="grid gap-2">
-        <Label htmlFor="new-password">Yangi parol</Label>
+        <Label htmlFor="new-password">{t("newPassword")}</Label>
         <PasswordInput
           id="new-password"
           value={next}
@@ -80,11 +78,11 @@ export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
           aria-describedby="new-password-hint"
         />
         <p id="new-password-hint" className="text-sm text-muted-foreground">
-          Kamida 8 ta belgi
+          {t("passwordHint")}
         </p>
       </div>
       <div className="grid gap-2">
-        <Label htmlFor="confirm-password">Yangi parolni takrorlang</Label>
+        <Label htmlFor="confirm-password">{t("repeatPassword")}</Label>
         <PasswordInput
           id="confirm-password"
           value={confirm}
@@ -95,7 +93,7 @@ export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
       <div>
         <Button type="submit" disabled={isPending || !next}>
           {isPending && <Loader2 className="animate-spin" aria-hidden />}
-          {hasPassword ? "Parolni o'zgartirish" : "Parol o'rnatish"}
+          {hasPassword ? t("changePassword") : t("setPassword")}
         </Button>
       </div>
     </form>

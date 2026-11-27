@@ -35,6 +35,8 @@ import {
   type RegisterInput,
 } from "@/lib/validators/auth";
 import type { FormActionResult } from "@/types/actions";
+import { getLocale, getTranslations } from "next-intl/server";
+import { isLocale } from "@/i18n/config";
 
 type LoginResult = FormActionResult<keyof LoginInput>;
 type RegisterResult = FormActionResult<keyof RegisterInput>;
@@ -144,7 +146,10 @@ export async function requestPasswordReset(
   // Over the per-address limit: silently skip sending, the reply stays the same.
   if (!byEmail.success) return { ok: true };
 
-  const user = await db.user.findUnique({ where: { email }, select: { id: true, name: true } });
+  const user = await db.user.findUnique({
+    where: { email },
+    select: { id: true, name: true, locale: true },
+  });
   if (!user) return { ok: true };
 
   const { token, tokenHash } = generateResetToken();
@@ -158,7 +163,20 @@ export async function requestPasswordReset(
 
   const link = `${await getAppUrl()}/reset-password/${token}`;
   try {
-    await sendEmail({ to: email, ...passwordResetEmail({ name: user.name, link }) });
+    // The email goes out in the language the user chose, or the one this page is shown in.
+    const locale = isLocale(user.locale) ? user.locale : await getLocale();
+    const t = await getTranslations({ locale, namespace: "email" });
+    const copy = {
+      lang: locale,
+      subject: t("resetSubject"),
+      greeting: user.name ? t("greetingName", { name: user.name }) : t("greeting"),
+      introText: t("resetIntroText"),
+      introHtml: t("resetIntroHtml"),
+      button: t("resetButton"),
+      validity: t("resetValidity"),
+      ignore: t("resetIgnore"),
+    };
+    await sendEmail({ to: email, ...passwordResetEmail({ link, copy }) });
   } catch (error) {
     console.error("Password reset email failed", error);
   }
@@ -197,7 +215,7 @@ export async function resetPassword(
     return true;
   });
   if (!done) {
-    return { ok: false, formError: "Havola yaroqsiz yoki muddati o'tgan. Yangi havola so'rang." };
+    return { ok: false, formError: "errors.resetLinkInvalid" };
   }
   return { ok: true };
 }

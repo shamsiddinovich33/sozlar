@@ -1,16 +1,17 @@
 import type { GroupRole } from "@prisma/client";
+import { msg } from "@/i18n/message";
 
 export const MAX_GROUP_MEMBERS = 15;
 export const GROUP_NAME_MAX = 60;
 
 export const GROUP_ERRORS = {
-  notFound: "Guruh topilmadi",
-  ownerOnly: "Bu amalni faqat guruh egasi bajara oladi",
-  full: `Guruh to'lgan (ko'pi bilan ${MAX_GROUP_MEMBERS} a'zo)`,
-  ownerCannotLeave: "Guruh egasi guruhdan chiqa olmaydi. Guruhni o'chirishingiz mumkin",
-  cannotRemoveSelf: "O'zingizni guruhdan chiqara olmaysiz",
-  notYourSet: "Faqat o'zingizning to'plamlaringizni qo'sha olasiz",
-  cannotRemoveSet: "Bu to'plamni faqat uni qo'shgan a'zo yoki guruh egasi olib tashlay oladi",
+  notFound: "errors.group.notFound",
+  ownerOnly: "errors.group.ownerOnly",
+  full: msg("errors.group.full", { max: MAX_GROUP_MEMBERS }),
+  ownerCannotLeave: "errors.group.ownerCannotLeave",
+  cannotRemoveSelf: "errors.group.cannotRemoveSelf",
+  notYourSet: "errors.group.notYourSet",
+  cannotRemoveSet: "errors.group.cannotRemoveSet",
 } as const;
 
 /** The owner can remove any set; a member only the sets they added. */

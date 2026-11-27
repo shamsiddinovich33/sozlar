@@ -1,20 +1,20 @@
 # Lexa
 
-A Quizlet-style vocabulary app for Uzbek speakers: build word sets, study them with
-flashcards, and master them with an adaptive **Learn** mode that shows the words you get wrong
-more often. The interface is in Uzbek; code and comments are in English.
+A Quizlet-style vocabulary app: build word sets, study them with flashcards, and master them
+with an adaptive **Learn** mode that shows the words you get wrong more often. The interface
+is available in Uzbek, Russian and English; code and comments are in English.
 
 **Features:** email/username + password and Google sign-in · set editor with autosave,
 drag-to-reorder and bulk import (paste or CSV) · public / password-protected / private sets · save other people's sets and copy them into your library · "Kashf etish" search of public sets ·
 flashcards with 3D flip, swipe and keyboard shortcuts · adaptive Learn mode (multiple choice and
 typed answers, typo tolerance, check-ins, summary) · profile with stats, weekly chart, streak
 heatmap and hardest words · signed-in devices with remote sign-out · password reset by email · study groups with invite links, shared sets and member progress ·
-dark and light themes.
+dark and light themes · interface in O'zbek, Русский and English.
 
 ## Tech stack
 
 Next.js 15 (App Router, Server Components, Server Actions) · React 19 · TypeScript (strict) ·
-Tailwind CSS v4 + shadcn/ui (Radix) · Framer Motion · Prisma + PostgreSQL · Auth.js v5 ·
+Tailwind CSS v4 + shadcn/ui (Radix) · next-intl · Framer Motion · Prisma + PostgreSQL · Auth.js v5 ·
 Zod + React Hook Form · TanStack Query · Zustand (Learn session only) · dnd-kit · recharts ·
 sonner · next-themes · Vitest · pnpm.
 
@@ -85,7 +85,9 @@ src/
   app/(app)/             dashboard, library, explore, groups, profile, sets/{new,[id],[id]/edit,flashcards,learn}
   components/            ui (shadcn), flashcard, learn, set-editor, import-dialog, charts, …
   lib/learning/          adaptive learning algorithm (framework-independent, fully tested)
-  lib/validators/        Zod schemas (Uzbek error messages)
+  lib/validators/        Zod schemas (error messages are message keys)
+  messages/              interface texts: uz.json, ru.json, en.json
+  i18n/                  language detection, switcher action, message helpers
   lib/queries/           server-only data access with authorization checks
   lib/import-parser.ts   paste / CSV import parser
   stores/learn-store.ts  Zustand store for a Learn session
@@ -117,6 +119,12 @@ session can be resumed at any time.
   default when a set becomes public, off for sets that were public before the feature) and that
   have at least 4 cards. It searches titles, descriptions and cards, sorted by saves and copies
   or by date. Password-protected and private sets are never listed.
+- Languages: interface texts live in `src/messages/{uz,ru,en}.json` (next-intl, ICU plurals for
+  Russian). The language comes from the `NEXT_LOCALE` cookie, then the profile setting, then the
+  browser's Accept-Language, then Uzbek. The header and the profile have a language switcher;
+  the choice is saved in the cookie and the profile. Validation and action errors travel as
+  message keys and are translated where they are shown. A test checks that all three files have
+  the same keys and placeholders and that every message formats.
 - Saving and copying: anyone who can open someone else's set can save it ("Saqlanganlar" in the
   library, always showing the current content). Public sets can be copied by anyone; password-
   protected or group-shared sets only when the owner ticks "Nusxa olishga ruxsat berish". A copy

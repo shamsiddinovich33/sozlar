@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useTheme } from "next-themes";
+import { useTranslations } from "next-intl";
 import { LogOut, Moon, Sun, UserRound } from "lucide-react";
 
 import { signOutAction } from "@/app/(app)/actions";
@@ -22,13 +23,14 @@ type UserMenuProps = {
 };
 
 export function UserMenu({ name, username, image }: UserMenuProps) {
+  const t = useTranslations("nav");
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme !== "light";
 
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger
-        aria-label={`${getInitials(name ?? username)} — foydalanuvchi menyusi`}
+        aria-label={t("userMenu", { initials: getInitials(name ?? username) })}
         className="cursor-pointer rounded-full focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none"
       >
         <UserAvatar name={name} image={image} />
@@ -44,7 +46,7 @@ export function UserMenu({ name, username, image }: UserMenuProps) {
         <DropdownMenuItem asChild>
           <Link href="/profile">
             <UserRound aria-hidden />
-            Profil
+            {t("profile")}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem
@@ -54,12 +56,12 @@ export function UserMenu({ name, username, image }: UserMenuProps) {
           }}
         >
           {isDark ? <Sun aria-hidden /> : <Moon aria-hidden />}
-          {isDark ? "Yorug' rejim" : "Qorong'i rejim"}
+          {isDark ? t("lightMode") : t("darkMode")}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onSelect={() => void signOutAction()}>
           <LogOut aria-hidden />
-          Chiqish
+          {t("signOut")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

@@ -2,6 +2,28 @@
 
 import { useEffect } from "react";
 
+/** No translations are loaded here (the root layout failed), so the text is inline. */
+const TEXT = {
+  uz: {
+    title: "Nimadir xato ketdi",
+    text: "Iltimos, sahifani qayta yuklang.",
+    retry: "Qayta urinish",
+  },
+  ru: {
+    title: "Что-то пошло не так",
+    text: "Пожалуйста, перезагрузите страницу.",
+    retry: "Повторить",
+  },
+  en: { title: "Something went wrong", text: "Please reload the page.", retry: "Try again" },
+} as const;
+
+function browserLanguage(): keyof typeof TEXT {
+  if (typeof document === "undefined") return "uz";
+  const fromCookie = document.cookie.match(/(?:^|; )NEXT_LOCALE=(uz|ru|en)/)?.[1];
+  const lang = (fromCookie ?? navigator.language.slice(0, 2)) as string;
+  return lang === "ru" || lang === "en" ? lang : "uz";
+}
+
 /** Last-resort boundary when the root layout itself fails; must render its own <html>. */
 export default function GlobalError({
   error,
@@ -13,9 +35,11 @@ export default function GlobalError({
   useEffect(() => {
     console.error(error);
   }, [error]);
+  const lang = browserLanguage();
+  const text = TEXT[lang];
 
   return (
-    <html lang="uz">
+    <html lang={lang}>
       <body
         style={{
           margin: 0,
@@ -30,8 +54,8 @@ export default function GlobalError({
         }}
       >
         <div role="alert">
-          <h1 style={{ fontSize: 24 }}>Nimadir xato ketdi</h1>
-          <p style={{ color: "#A8B1CF" }}>Iltimos, sahifani qayta yuklang.</p>
+          <h1 style={{ fontSize: 24 }}>{text.title}</h1>
+          <p style={{ color: "#A8B1CF" }}>{text.text}</p>
           <button
             type="button"
             onClick={reset}
@@ -46,7 +70,7 @@ export default function GlobalError({
               cursor: "pointer",
             }}
           >
-            Qayta urinish
+            {text.retry}
           </button>
         </div>
       </body>

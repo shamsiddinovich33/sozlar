@@ -17,6 +17,8 @@ import { getAddableSets, getGroupForMember, type GroupDetail } from "@/lib/queri
 import { requireUser } from "@/lib/session";
 import { cn } from "@/lib/utils";
 import { groupIdSchema } from "@/lib/validators/groups";
+import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -38,16 +40,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return { title: group.name };
 }
 
-const TABS = [
-  { id: "materials", label: "Materiallar" },
-  { id: "members", label: "A'zolar" },
-] as const;
+const TABS = ["materials", "members"] as const;
 
 export default async function GroupPage({ params, searchParams }: PageProps) {
   const { user, group } = await loadGroup(params);
   const tabParam = (await searchParams).tab;
   const tab = tabParam === "members" ? "members" : "materials";
   const addable = await getAddableSets(group.id, user.id);
+  const t = await getTranslations("groups");
 
   return (
     <div className="grid grid-cols-1 gap-6">
@@ -59,21 +59,22 @@ export default async function GroupPage({ params, searchParams }: PageProps) {
         </div>
       </header>
 
-      <nav aria-label="Guruh bo'limlari" className="flex gap-6 border-b border-border">
-        {TABS.map((t) => (
+      <nav aria-label={t("tabs")} className="flex gap-6 border-b border-border">
+        {TABS.map((id) => (
           <Link
-            key={t.id}
-            href={`/groups/${group.id}${t.id === "members" ? "?tab=members" : ""}`}
-            aria-current={tab === t.id ? "page" : undefined}
+            key={id}
+            href={`/groups/${group.id}${id === "members" ? "?tab=members" : ""}`}
+            aria-current={tab === id ? "page" : undefined}
             className={cn(
               "-mb-px border-b-2 pb-2.5 text-sm font-semibold transition-colors",
-              tab === t.id
+              tab === id
                 ? "border-brand text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
-            {t.label}
-            {t.id === "materials" ? ` (${group.sets.length})` : ` (${group.members.length})`}
+            {id === "materials"
+              ? t("materials", { count: group.sets.length })
+              : t("members", { count: group.members.length })}
           </Link>
         ))}
       </nav>
@@ -96,12 +97,13 @@ function Materials({
   userId: string;
   addable: Awaited<ReturnType<typeof getAddableSets>>;
 }) {
+  const t = useTranslations("groups");
   if (group.sets.length === 0) {
     return (
       <EmptyState
         icon={Layers}
-        title="Guruhga to'plam qo'shing"
-        description="Guruh a'zolari qo'shilgan to'plamlarni ko'rishi va o'rganishi mumkin bo'ladi."
+        title={t("emptySetsTitle")}
+        description={t("emptySetsText")}
         action={<AddSetsDialog groupId={group.id} sets={addable} variant="default" />}
       />
     );
@@ -123,8 +125,12 @@ function Materials({
               <VisibilityIcon visibility={set.visibility} />
             </span>
             <span className="text-xs text-muted-foreground">
-              Qo&apos;shdi:{" "}
-              {set.addedById === userId ? "siz" : (set.addedBy.username ?? set.addedBy.name)}
+              {t("addedBy", {
+                name:
+                  set.addedById === userId
+                    ? t("you")
+                    : (set.addedBy.username ?? set.addedBy.name ?? "—"),
+              })}
             </span>
           </Link>
           {canRemoveGroupSet(group.myRole, set.addedById, userId) && (
@@ -137,16 +143,16 @@ function Materials({
 }
 
 function Members({ group, userId }: { group: GroupDetail; userId: string }) {
+  const t = useTranslations("groups");
   return (
     <div className="grid gap-5">
       <InviteBox inviteToken={group.inviteToken} memberCount={group.members.length} />
       <section aria-labelledby="members-title" className="grid gap-3">
         <h2 id="members-title" className="font-bold">
-          {group.members.length} a&apos;zo
+          {t("memberCount", { count: group.members.length })}
           {group.totalCards > 0 && (
             <span className="font-normal text-muted-foreground">
-              {" "}
-              · guruhda {group.totalCards} ta so&apos;z
+              {t("wordCount", { count: group.totalCards })}
             </span>
           )}
         </h2>
@@ -164,13 +170,13 @@ function Members({ group, userId }: { group: GroupDetail; userId: string }) {
                     <span className="truncate font-semibold">
                       {displayName}
                       {m.userId === userId && (
-                        <span className="font-normal text-muted-foreground"> (siz)</span>
+                        <span className="font-normal text-muted-foreground">{t("youSuffix")}</span>
                       )}
                     </span>
                     {m.role === "OWNER" && (
                       <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-accent-yellow/15 px-2 py-0.5 text-xs font-semibold text-amber-700 dark:text-accent-yellow">
                         <Crown className="size-3" aria-hidden />
-                        Ega
+                        {t("owner")}
                       </span>
                     )}
                   </span>
@@ -178,12 +184,15 @@ function Members({ group, userId }: { group: GroupDetail; userId: string }) {
                     <span className="flex items-center gap-3">
                       <Progress
                         value={m.progressPercent}
-                        aria-label={`${displayName}: progress`}
+                        aria-label={t("progressLabel", { name: displayName })}
                         className="max-w-48"
                       />
                       <span className="text-xs whitespace-nowrap text-muted-foreground tabular-nums">
-                        {m.progressPercent}% · {m.masteredCount}/{group.totalCards}{" "}
-                        o&apos;zlashtirilgan
+                        {t("progress", {
+                          percent: m.progressPercent,
+                          mastered: m.masteredCount,
+                          total: group.totalCards,
+                        })}
                       </span>
                     </span>
                   )}

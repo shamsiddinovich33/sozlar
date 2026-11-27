@@ -2,11 +2,7 @@
 
 import { SearchToolbar } from "@/components/library/search-toolbar";
 import type { LibrarySort, LibraryTab } from "@/lib/validators/library";
-
-const SORTS = [
-  { value: "recent", label: "Oxirgi" },
-  { value: "az", label: "A–Z" },
-] as const;
+import { useTranslations } from "next-intl";
 
 export function LibraryToolbar({
   q,
@@ -17,13 +13,18 @@ export function LibraryToolbar({
   sort: LibrarySort;
   tab: LibraryTab;
 }) {
+  const t = useTranslations("library");
+  const sorts = [
+    { value: "recent", label: t("recent") },
+    { value: "az", label: t("az") },
+  ] as const;
   return (
     <SearchToolbar<LibrarySort>
       q={q}
       sort={sort}
       defaultSort="recent"
-      sorts={SORTS}
-      placeholder="To'plamlarni qidirish"
+      sorts={sorts}
+      placeholder={t("search")}
       keep={tab === "mine" ? {} : { tab }}
     />
   );

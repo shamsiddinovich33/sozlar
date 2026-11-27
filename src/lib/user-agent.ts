@@ -1,8 +1,9 @@
 export type DeviceKind = "mobile" | "tablet" | "desktop";
 
+/** `null` when the browser or system is not recognised (shown as "unknown" in the UI). */
 export type DeviceInfo = {
-  browser: string;
-  os: string;
+  browser: string | null;
+  os: string | null;
   kind: DeviceKind;
 };
 
@@ -29,8 +30,8 @@ const SYSTEMS: [RegExp, string][] = [
 /** Readable browser, OS and device kind from a User-Agent header (best effort, no dependencies). */
 export function describeUserAgent(userAgent: string | null | undefined): DeviceInfo {
   const ua = userAgent ?? "";
-  const browser = BROWSERS.find(([re]) => re.test(ua))?.[1] ?? "Noma'lum brauzer";
-  const os = SYSTEMS.find(([re]) => re.test(ua))?.[1] ?? "Noma'lum tizim";
+  const browser = BROWSERS.find(([re]) => re.test(ua))?.[1] ?? null;
+  const os = SYSTEMS.find(([re]) => re.test(ua))?.[1] ?? null;
   const kind: DeviceKind =
     /iPad|Tablet/.test(ua) || (/Android/.test(ua) && !/Mobile/.test(ua))
       ? "tablet"

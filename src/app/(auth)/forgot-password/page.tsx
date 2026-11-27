@@ -4,25 +4,26 @@ import { notFound } from "next/navigation";
 
 import { ForgotPasswordForm } from "@/components/auth/forgot-password-form";
 import { isPasswordResetAvailable } from "@/lib/email";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = { title: "Parolni tiklash" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("auth"))("metaForgot") };
+}
 
-export default function ForgotPasswordPage() {
+export default async function ForgotPasswordPage() {
   if (!isPasswordResetAvailable()) notFound();
+  const t = await getTranslations("auth");
   return (
     <div className="grid gap-6">
       <div className="grid gap-1.5">
-        <h1 className="text-2xl font-bold">Parolni tiklash</h1>
-        <p className="text-sm text-muted-foreground">
-          Hisobingizga bog&apos;langan emailni kiriting — yangi parol o&apos;rnatish havolasini
-          yuboramiz.
-        </p>
+        <h1 className="text-2xl font-bold">{t("forgotTitle")}</h1>
+        <p className="text-sm text-muted-foreground">{t("forgotSubtitle")}</p>
       </div>
       <ForgotPasswordForm />
       <p className="text-center text-sm text-muted-foreground">
-        Parol esingizga tushdimi?{" "}
+        {t("rememberedPassword")}{" "}
         <Link href="/login" className="font-semibold text-brand-text hover:underline">
-          Kirish
+          {t("signIn")}
         </Link>
       </p>
     </div>

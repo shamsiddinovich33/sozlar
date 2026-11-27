@@ -19,6 +19,7 @@ import {
 import { Input } from "@/components/ui/input";
 import type { AddableSet } from "@/lib/queries/groups";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 type AddSetsDialogProps = {
   groupId: string;
@@ -28,12 +29,9 @@ type AddSetsDialogProps = {
   label?: string;
 };
 
-export function AddSetsDialog({
-  groupId,
-  sets,
-  variant = "secondary",
-  label = "To'plam qo'shish",
-}: AddSetsDialogProps) {
+export function AddSetsDialog({ groupId, sets, variant = "secondary", label }: AddSetsDialogProps) {
+  const t = useTranslations("groups");
+  const tc = useTranslations("common");
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -67,7 +65,7 @@ export function AddSetsDialog({
         toast.error(result.error);
         return;
       }
-      toast.success(`${result.data.added} ta to'plam qo'shildi`);
+      toast.success(t("setsAdded", { count: result.data.added }));
       close();
       router.refresh();
     });
@@ -76,16 +74,13 @@ export function AddSetsDialog({
   return (
     <>
       <Button variant={variant} onClick={() => setOpen(true)}>
-        {label}
+        {label ?? t("addSet")}
       </Button>
       <Dialog open={open} onOpenChange={(next) => !isPending && (next ? setOpen(true) : close())}>
         <DialogContent className="max-h-[calc(100dvh-2rem)] grid-rows-[auto_auto_minmax(0,1fr)_auto] sm:max-w-2xl">
           <DialogHeader>
-            <DialogTitle>To&apos;plam qo&apos;shish</DialogTitle>
-            <DialogDescription>
-              O&apos;zingizning to&apos;plamlaringizdan guruhga qo&apos;shmoqchi bo&apos;lganlarini
-              tanlang.
-            </DialogDescription>
+            <DialogTitle>{t("addSet")}</DialogTitle>
+            <DialogDescription>{t("addSetText")}</DialogDescription>
           </DialogHeader>
 
           <div className="relative">
@@ -97,23 +92,23 @@ export function AddSetsDialog({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="To'plamlaringizni qidiring"
-              aria-label="To'plamlaringizni qidiring"
+              placeholder={t("searchSets")}
+              aria-label={t("searchSets")}
               className="pl-9"
             />
           </div>
 
-          <ul aria-label="To'plamlaringiz" className="grid content-start gap-1 overflow-y-auto">
+          <ul aria-label={t("yourSets")} className="grid content-start gap-1 overflow-y-auto">
             {sets.length === 0 ? (
               <li className="grid justify-items-center gap-3 py-8 text-center text-sm text-muted-foreground">
-                Sizda hali to&apos;plam yo&apos;q.
+                {t("noSets")}
                 <Button asChild size="sm">
-                  <Link href="/sets/new">To&apos;plam yaratish</Link>
+                  <Link href="/sets/new">{t("createSet")}</Link>
                 </Button>
               </li>
             ) : visible.length === 0 ? (
               <li className="py-8 text-center text-sm text-muted-foreground">
-                Hech narsa topilmadi
+                {tc("nothingFound")}
               </li>
             ) : (
               visible.map((set) => {
@@ -136,8 +131,8 @@ export function AddSetsDialog({
                       <span className="grid min-w-0 flex-1 gap-0.5">
                         <span className="truncate font-semibold">{set.title}</span>
                         <span className="text-xs text-muted-foreground">
-                          {set.cardCount} ta atama
-                          {set.inGroup && " · guruhda bor"}
+                          {tc("terms", { count: set.cardCount })}
+                          {set.inGroup && t("inGroup")}
                         </span>
                       </span>
                       {set.inGroup ? (
@@ -156,11 +151,11 @@ export function AddSetsDialog({
 
           <DialogFooter>
             <Button variant="outline" onClick={close} disabled={isPending}>
-              Bekor qilish
+              {tc("cancel")}
             </Button>
             <Button onClick={save} disabled={selected.size === 0 || isPending}>
               {isPending && <Loader2 className="animate-spin" aria-hidden />}
-              Saqlash{selected.size > 0 ? ` (${selected.size})` : ""}
+              {selected.size > 0 ? t("saveCount", { count: selected.size }) : tc("save")}
             </Button>
           </DialogFooter>
         </DialogContent>

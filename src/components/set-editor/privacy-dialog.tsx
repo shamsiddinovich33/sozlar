@@ -19,21 +19,15 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { LIMITS } from "@/lib/limits";
 import type { VisibilityInput } from "@/lib/validators/set";
+import { useTranslations } from "next-intl";
+import { useMessage } from "@/i18n/use-message";
+import { msg } from "@/i18n/message";
 
-export const VISIBILITY_OPTIONS: {
-  value: Visibility;
-  label: string;
-  description: string;
-  icon: LucideIcon;
-}[] = [
-  { value: "PUBLIC", label: "Hamma", description: "Havolaga ega har kim ko'ra oladi", icon: Globe },
-  {
-    value: "PASSWORD",
-    label: "Parol bilan",
-    description: "Faqat parolni biladiganlar ko'ra oladi",
-    icon: KeyRound,
-  },
-  { value: "PRIVATE", label: "Faqat men", description: "Faqat siz ko'ra olasiz", icon: Lock },
+/** Labels come from the "editor.options" messages. */
+export const VISIBILITY_OPTIONS: { value: Visibility; icon: LucideIcon }[] = [
+  { value: "PUBLIC", icon: Globe },
+  { value: "PASSWORD", icon: KeyRound },
+  { value: "PRIVATE", icon: Lock },
 ];
 
 type PrivacyDialogProps = {
@@ -64,6 +58,9 @@ function PrivacyForm({
   discoverable: savedDiscoverable,
   onSave,
 }: PrivacyDialogProps) {
+  const t = useTranslations("editor");
+  const tc = useTranslations("common");
+  const message = useMessage();
   const [value, setValue] = useState<Visibility>(visibility);
   const [allowCopy, setAllowCopy] = useState(savedAllowCopy);
   // A set that becomes public is listed by default; an already public one keeps its setting.
@@ -78,7 +75,7 @@ function PrivacyForm({
     setError(null);
     const needsPassword = value === "PASSWORD" && (!hasPassword || password !== "");
     if (needsPassword && password.length < LIMITS.setPasswordMin) {
-      setError(`Parol kamida ${LIMITS.setPasswordMin} ta belgi bo'lishi kerak`);
+      setError(msg("validation.setPasswordMin", { min: LIMITS.setPasswordMin }));
       return;
     }
     setSaving(true);
@@ -97,8 +94,8 @@ function PrivacyForm({
   return (
     <DialogContent>
       <DialogHeader>
-        <DialogTitle>Kimga ko&apos;rinadi</DialogTitle>
-        <DialogDescription>To&apos;plamingizni kim ko&apos;ra olishini tanlang.</DialogDescription>
+        <DialogTitle>{t("privacyTitle")}</DialogTitle>
+        <DialogDescription>{t("privacyText")}</DialogDescription>
       </DialogHeader>
       <form
         onSubmit={(e) => {
@@ -112,7 +109,7 @@ function PrivacyForm({
           onValueChange={(v) => setValue(v as Visibility)}
           className="gap-2"
         >
-          {VISIBILITY_OPTIONS.map(({ value: optionValue, label, description, icon: Icon }) => (
+          {VISIBILITY_OPTIONS.map(({ value: optionValue, icon: Icon }) => (
             <Label
               key={optionValue}
               htmlFor={`visibility-${optionValue}`}
@@ -121,8 +118,10 @@ function PrivacyForm({
               <RadioGroupItem value={optionValue} id={`visibility-${optionValue}`} />
               <Icon className="size-5 text-muted-foreground" aria-hidden />
               <span className="grid gap-0.5">
-                <span className="font-semibold">{label}</span>
-                <span className="text-xs text-muted-foreground">{description}</span>
+                <span className="font-semibold">{t(`options.${optionValue}.label`)}</span>
+                <span className="text-xs text-muted-foreground">
+                  {t(`options.${optionValue}.description`)}
+                </span>
               </span>
             </Label>
           ))}
@@ -131,7 +130,7 @@ function PrivacyForm({
         {value === "PASSWORD" && (
           <div className="grid gap-2">
             <Label htmlFor="set-password">
-              {hasPassword ? "Yangi parol (ixtiyoriy)" : "To'plam paroli"}
+              {hasPassword ? t("newPasswordOptional") : t("setPassword")}
             </Label>
             <PasswordInput
               id="set-password"
@@ -144,8 +143,8 @@ function PrivacyForm({
             />
             <p id="set-password-hint" className="text-xs text-muted-foreground">
               {hasPassword
-                ? "Parol o'rnatilgan. O'zgartirish uchun yangisini kiriting."
-                : `Kamida ${LIMITS.setPasswordMin} ta belgi`}
+                ? t("passwordSet")
+                : t("passwordMinHint", { min: LIMITS.setPasswordMin })}
             </p>
           </div>
         )}
@@ -159,11 +158,8 @@ function PrivacyForm({
               className="mt-0.5"
             />
             <Label htmlFor="set-discoverable" className="grid cursor-pointer gap-0.5 font-normal">
-              <span className="font-semibold">Kashf etish bo&apos;limida ko&apos;rsatish</span>
-              <span className="text-xs text-muted-foreground">
-                Har kim to&apos;plamingizni qidiruv orqali topa oladi. Ochiq to&apos;plamni
-                boshqalar o&apos;z kutubxonasiga nusxalay oladi.
-              </span>
+              <span className="font-semibold">{t("discoverable")}</span>
+              <span className="text-xs text-muted-foreground">{t("discoverableHint")}</span>
             </Label>
           </div>
         ) : (
@@ -175,11 +171,9 @@ function PrivacyForm({
               className="mt-0.5"
             />
             <Label htmlFor="set-allow-copy" className="grid cursor-pointer gap-0.5 font-normal">
-              <span className="font-semibold">Nusxa olishga ruxsat berish</span>
+              <span className="font-semibold">{t("allowCopy")}</span>
               <span className="text-xs text-muted-foreground">
-                {value === "PASSWORD"
-                  ? "Parolni biladiganlar va guruhingiz a'zolari to'plamni o'z kutubxonasiga nusxalay oladi"
-                  : "To'plam guruhingizga qo'shilgan bo'lsa, guruh a'zolari uni o'z kutubxonasiga nusxalay oladi"}
+                {value === "PASSWORD" ? t("allowCopyPassword") : t("allowCopyPrivate")}
               </span>
             </Label>
           </div>
@@ -187,17 +181,17 @@ function PrivacyForm({
 
         {error && (
           <p role="alert" className="text-sm text-error-text">
-            {error}
+            {message(error)}
           </p>
         )}
 
         <DialogFooter>
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-            Bekor qilish
+            {tc("cancel")}
           </Button>
           <Button type="submit" disabled={saving}>
             {saving && <Loader2 className="animate-spin" aria-hidden />}
-            Saqlash
+            {tc("save")}
           </Button>
         </DialogFooter>
       </form>

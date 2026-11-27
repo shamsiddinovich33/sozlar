@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { isQuestionMode, type QuestionMode } from "@/lib/learning";
 import type { PromptSide } from "@/stores/learn-store";
+import { useTranslations } from "next-intl";
 
 type Props = {
   open: boolean;
@@ -23,15 +24,7 @@ type Props = {
   onQuestionModeChange: (mode: QuestionMode) => void;
 };
 
-const QUESTION_MODE_OPTIONS: { value: QuestionMode; label: string; hint: string }[] = [
-  {
-    value: "mixed",
-    label: "Aralash",
-    hint: "Yangi so'zlarda variant tanlaysiz, tanish so'zlarni yozasiz",
-  },
-  { value: "choice", label: "Faqat variant tanlash", hint: "Har doim 4 ta variantdan tanlaysiz" },
-  { value: "typed", label: "Faqat yozish", hint: "Har doim javobni o'zingiz yozasiz" },
-];
+const QUESTION_MODE_OPTIONS: readonly QuestionMode[] = ["mixed", "choice", "typed"];
 
 function Option({
   id,
@@ -63,27 +56,34 @@ export function LearnSettingsDialog({
   questionMode,
   onQuestionModeChange,
 }: Props) {
+  const t = useTranslations("learn");
   const sideId = useId();
   const modeId = useId();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Sozlamalar</DialogTitle>
-          <DialogDescription>Savollar qanday ko&apos;rinishini tanlang.</DialogDescription>
+          <DialogTitle>{t("settings")}</DialogTitle>
+          <DialogDescription>{t("settingsText")}</DialogDescription>
         </DialogHeader>
 
         <fieldset className="grid gap-3">
           <legend id={modeId} className="mb-3 text-sm font-semibold">
-            Savol turi
+            {t("questionType")}
           </legend>
           <RadioGroup
             aria-labelledby={modeId}
             value={questionMode}
             onValueChange={(v) => isQuestionMode(v) && onQuestionModeChange(v)}
           >
-            {QUESTION_MODE_OPTIONS.map((o) => (
-              <Option key={o.value} id={modeId} {...o} />
+            {QUESTION_MODE_OPTIONS.map((mode) => (
+              <Option
+                key={mode}
+                id={modeId}
+                value={mode}
+                label={t(`modes.${mode}.label`)}
+                hint={t(`modes.${mode}.hint`)}
+              />
             ))}
           </RadioGroup>
         </fieldset>
@@ -92,15 +92,15 @@ export function LearnSettingsDialog({
 
         <fieldset className="grid gap-3">
           <legend id={sideId} className="mb-3 text-sm font-semibold">
-            Savolda ko&apos;rsatiladi
+            {t("promptShows")}
           </legend>
           <RadioGroup
             aria-labelledby={sideId}
             value={promptSide}
             onValueChange={(v) => onPromptSideChange(v === "term" ? "term" : "definition")}
           >
-            <Option id={sideId} value="definition" label="Tarjima — javob sifatida atama" />
-            <Option id={sideId} value="term" label="Atama — javob sifatida tarjima" />
+            <Option id={sideId} value="definition" label={t("promptDefinition")} />
+            <Option id={sideId} value="term" label={t("promptTerm")} />
           </RadioGroup>
         </fieldset>
       </DialogContent>

@@ -87,6 +87,9 @@ export const { handlers, auth, signIn, signOut, unstable_update } = NextAuth({
       if (user?.id) {
         token.id = user.id;
         token.username = user.username ?? null;
+        token.locale =
+          (await db.user.findUnique({ where: { id: user.id }, select: { locale: true } }))
+            ?.locale ?? null;
         // A new sign-in: register this device so it can be listed and signed out remotely.
         token.sid = await startDeviceSession(user.id);
         token.sidCheckedAt = Date.now();
@@ -103,9 +106,10 @@ export const { handlers, auth, signIn, signOut, unstable_update } = NextAuth({
       if (trigger === "update" && token.id) {
         const fresh = await db.user.findUnique({
           where: { id: token.id },
-          select: { name: true, email: true, image: true, username: true },
+          select: { name: true, email: true, image: true, username: true, locale: true },
         });
         if (fresh) {
+          token.locale = fresh.locale;
           token.name = fresh.name;
           token.email = fresh.email;
           token.picture = fresh.image;

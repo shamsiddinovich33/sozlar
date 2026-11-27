@@ -8,9 +8,9 @@ describe("getAuthErrorMessage", () => {
     expect(getAuthErrorMessage("")).toBeNull();
   });
 
-  it("maps known codes to Uzbek messages", () => {
+  it("maps known codes to message keys", () => {
     expect(getAuthErrorMessage("CredentialsSignin")).toBe(AUTH_MESSAGES.invalidCredentials);
-    expect(getAuthErrorMessage("OAuthAccountNotLinked")).toContain("boshqa usul");
+    expect(getAuthErrorMessage("OAuthAccountNotLinked")).toBe("errors.oauthNotLinked");
   });
 
   it("falls back to a generic message", () => {

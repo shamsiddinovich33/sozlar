@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { formatRelativeUz, getRecencyBucket, groupByRecency } from "./dates";
+import {
+  formatDay,
+  formatRelative,
+  formatRelativeUz,
+  getRecencyBucket,
+  groupByRecency,
+  shortMonth,
+  weekdayShort,
+  weekdayShortByIndex,
+} from "./dates";
 
 // Wednesday 2026-10-21, 10:00 in Tashkent (UTC+5)
 const now = new Date("2026-10-21T05:00:00Z");
@@ -55,5 +64,26 @@ describe("formatRelativeUz", () => {
     expect(formatRelativeUz(new Date("2026-10-22T09:00:00+05:00"), now)).toBe("kecha");
     expect(formatRelativeUz(new Date("2026-10-19T09:00:00+05:00"), now)).toBe("4 kun oldin");
     expect(formatRelativeUz(new Date("2026-10-01T09:00:00+05:00"), now)).toBe("1-oktabr");
+  });
+});
+
+describe("locale-aware formatting", () => {
+  it("formats days, weekdays and months per language", () => {
+    expect(formatDay("2026-10-22", "uz")).toBe("22-oktabr");
+    expect(formatDay("2026-10-22", "ru")).toBe("22 октября");
+    expect(formatDay("2026-10-22", "en")).toBe("October 22");
+    expect(weekdayShort("2026-10-19", "en")).toBe("Mon");
+    expect(weekdayShortByIndex(0, "uz")).toBe("Du");
+    expect(weekdayShortByIndex(6, "en")).toBe("Sun");
+    expect(shortMonth("2026-10-22", "en")).toBe("Oct");
+  });
+
+  it("formats relative times per language", () => {
+    const now = new Date("2026-10-23T12:00:00+05:00");
+    const fiveMin = new Date(now.getTime() - 5 * 60_000);
+    expect(formatRelative(fiveMin, "uz", now)).toBe("5 daqiqa oldin");
+    expect(formatRelative(fiveMin, "ru", now)).toBe("5 минут назад");
+    expect(formatRelative(fiveMin, "en", now)).toBe("5 minutes ago");
+    expect(formatRelative(new Date("2026-10-22T09:00:00+05:00"), "en", now)).toBe("yesterday");
   });
 });

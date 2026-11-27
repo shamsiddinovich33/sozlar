@@ -4,6 +4,7 @@ import { Check, X } from "lucide-react";
 
 import type { Choice } from "@/lib/learning";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 type ChoiceOptionsProps = {
   options: Choice[];
@@ -14,9 +15,10 @@ type ChoiceOptionsProps = {
 };
 
 export function ChoiceOptions({ options, correctIndex, feedback, onChoose }: ChoiceOptionsProps) {
+  const t = useTranslations("learn");
   const answered = feedback !== null;
   return (
-    <div role="group" aria-label="Javob variantlari" className="grid gap-3 sm:grid-cols-2">
+    <div role="group" aria-label={t("options")} className="grid gap-3 sm:grid-cols-2">
       {options.map((option, index) => {
         const isCorrect = index === correctIndex;
         const isChosen = feedback?.chosenIndex === index;
@@ -62,11 +64,9 @@ export function ChoiceOptions({ options, correctIndex, feedback, onChoose }: Cho
             </span>
             <span className="break-words">{option.text}</span>
             {(state === "correct" || state === "reveal") && (
-              <span className="sr-only"> — to&apos;g&apos;ri javob</span>
+              <span className="sr-only">{t("srCorrect")}</span>
             )}
-            {state === "wrong" && (
-              <span className="sr-only"> — sizning javobingiz, noto&apos;g&apos;ri</span>
-            )}
+            {state === "wrong" && <span className="sr-only">{t("srWrongChoice")}</span>}
           </button>
         );
       })}

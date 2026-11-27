@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Loader2, Search } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
+import { useTranslations } from "next-intl";
 
 const SEARCH_DEBOUNCE_MS = 300;
 
@@ -27,6 +28,7 @@ export function SearchToolbar<S extends string>({
   placeholder,
   keep,
 }: SearchToolbarProps<S>) {
+  const t = useTranslations("common");
   const router = useRouter();
   const pathname = usePathname();
   const [query, setQuery] = useState(q);
@@ -73,12 +75,12 @@ export function SearchToolbar<S extends string>({
         {isPending && (
           <Loader2
             className="absolute top-1/2 right-3 size-4 -translate-y-1/2 animate-spin text-muted-foreground"
-            aria-label="Yuklanmoqda"
+            aria-label={t("loading")}
           />
         )}
       </div>
       <label className="flex items-center gap-2 text-sm text-muted-foreground">
-        Saralash:
+        {t("sortBy")}
         <select
           value={sort}
           onChange={(e) => {

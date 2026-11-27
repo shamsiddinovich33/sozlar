@@ -39,6 +39,8 @@ model User {
   emailVerified DateTime?
   passwordHash  String?
   image         String?
+  /// Interface language chosen by the user ("uz" | "ru" | "en"); null = follow the browser
+  locale        String?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 

@@ -5,8 +5,11 @@ import { SetEditor } from "@/components/set-editor/set-editor";
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { setIdSchema } from "@/lib/validators/set";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = { title: "To'plamni tahrirlash" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("editor"))("metaEditShort") };
+}
 
 export default async function EditSetPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireUser();

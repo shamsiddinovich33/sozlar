@@ -10,9 +10,12 @@ import { Button } from "@/components/ui/button";
 import { useFavorites } from "@/hooks/use-favorites";
 import { useSpeech } from "@/hooks/use-speech";
 import type { ViewerCard } from "@/lib/queries/set-view";
+import { useTranslations } from "next-intl";
 
 /** Set page body: flip-card preview plus the full term list with mastery. */
 export function SetStudyView({ cards }: { cards: ViewerCard[] }) {
+  const t = useTranslations("set");
+  const tc = useTranslations("common");
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const { starred, toggle } = useFavorites(cards.filter((c) => c.starred).map((c) => c.id));
@@ -27,20 +30,20 @@ export function SetStudyView({ cards }: { cards: ViewerCard[] }) {
   return (
     <div className="grid grid-cols-1 gap-10">
       {card && (
-        <section aria-label="Kartalarni ko'rib chiqish" className="grid gap-4">
+        <section aria-label={t("review")} className="grid gap-4">
           <FlipCard
             className="aspect-[4/3] w-full sm:aspect-[16/9]"
             flipped={flipped}
             onFlip={() => setFlipped((f) => !f)}
-            frontLabel="Atama"
-            backLabel="Tarjima"
+            frontLabel={tc("term")}
+            backLabel={tc("definition")}
             front={<CardFaceText text={card.term} />}
             back={<CardFaceText text={card.definition} />}
             toolbar={
               <>
                 {canSpeak(flipped ? "uz" : "en") && (
                   <SpeakButton
-                    label="Talaffuzni eshitish"
+                    label={tc("listen")}
                     onClick={() =>
                       flipped ? speak(card.definition, "uz") : speak(card.term, "en")
                     }
@@ -56,7 +59,7 @@ export function SetStudyView({ cards }: { cards: ViewerCard[] }) {
               size="icon"
               onClick={() => go(-1)}
               disabled={index === 0}
-              aria-label="Oldingi karta"
+              aria-label={tc("prevCard")}
             >
               <ChevronLeft />
             </Button>
@@ -68,7 +71,7 @@ export function SetStudyView({ cards }: { cards: ViewerCard[] }) {
               size="icon"
               onClick={() => go(1)}
               disabled={index === cards.length - 1}
-              aria-label="Keyingi karta"
+              aria-label={tc("nextCard")}
             >
               <ChevronRight />
             </Button>
@@ -78,12 +81,10 @@ export function SetStudyView({ cards }: { cards: ViewerCard[] }) {
 
       <section aria-labelledby="terms-title" className="grid gap-4">
         <h2 id="terms-title" className="text-lg font-bold">
-          Ushbu to&apos;plamdagi atamalar ({cards.length})
+          {t("termsTitle", { count: cards.length })}
         </h2>
         {cards.length === 0 ? (
-          <p className="rounded-xl bg-card p-6 text-center text-muted-foreground">
-            Bu to&apos;plamda hali kartalar yo&apos;q.
-          </p>
+          <p className="rounded-xl bg-card p-6 text-center text-muted-foreground">{t("noCards")}</p>
         ) : (
           <ul className="grid gap-3">
             {cards.map((c) => (
@@ -100,14 +101,14 @@ export function SetStudyView({ cards }: { cards: ViewerCard[] }) {
                     <MasteryBadge mastery={c.mastery} />
                     {c.wrongCount > 0 && (
                       <span className="text-xs whitespace-nowrap text-error-text">
-                        {c.wrongCount} ta xato
+                        {t("mistakes", { count: c.wrongCount })}
                       </span>
                     )}
                   </div>
                   <div className="flex">
                     {canSpeak("en") && (
                       <SpeakButton
-                        label={`"${c.term}" talaffuzini eshitish`}
+                        label={tc("listenTo", { text: c.term })}
                         onClick={() => speak(c.term, "en")}
                       />
                     )}

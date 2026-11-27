@@ -15,8 +15,12 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { GROUP_NAME_MAX } from "@/lib/groups";
+import { useTranslations } from "next-intl";
+import { useMessage } from "@/i18n/use-message";
 
 export function CreateGroupDialog({ size = "default" }: { size?: "default" | "lg" }) {
+  const t = useTranslations("groups");
+  const message = useMessage();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
@@ -27,7 +31,7 @@ export function CreateGroupDialog({ size = "default" }: { size?: "default" | "lg
     <>
       <Button size={size} onClick={() => setOpen(true)}>
         <Plus aria-hidden />
-        Guruh yaratish
+        {t("create")}
       </Button>
       <Dialog
         open={open}
@@ -42,11 +46,8 @@ export function CreateGroupDialog({ size = "default" }: { size?: "default" | "lg
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>O&apos;quv guruhi yaratish</DialogTitle>
-            <DialogDescription>
-              Kartochkalarni guruh bo&apos;lib o&apos;rganing va bir-biringizning natijalarini
-              kuzating.
-            </DialogDescription>
+            <DialogTitle>{t("createTitle")}</DialogTitle>
+            <DialogDescription>{t("createText")}</DialogDescription>
           </DialogHeader>
           <form
             className="grid gap-4"
@@ -67,21 +68,21 @@ export function CreateGroupDialog({ size = "default" }: { size?: "default" | "lg
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Masalan: Ingliz tili to'garagi"
-              aria-label="Guruh nomi"
+              placeholder={t("namePlaceholder")}
+              aria-label={t("name")}
               aria-invalid={!!error}
               maxLength={GROUP_NAME_MAX}
               autoFocus
             />
             {error && (
               <p role="alert" className="text-sm text-error-text">
-                {error}
+                {message(error)}
               </p>
             )}
             <div className="flex justify-end">
               <Button type="submit" disabled={!name.trim() || isPending}>
                 {isPending && <Loader2 className="animate-spin" aria-hidden />}
-                Guruh yaratish
+                {t("create")}
               </Button>
             </div>
           </form>

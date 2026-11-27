@@ -38,9 +38,10 @@ import {
 } from "@/lib/learning";
 import { cn } from "@/lib/utils";
 import { useLearnStore, type AnswerEvent, type LearnCard } from "@/stores/learn-store";
+import { useTranslations } from "next-intl";
 
-const CORRECT_MESSAGES = ["Ajoyib!", "Zo'r!", "To'g'ri!", "Barakalla!", "Davom eting!"];
-const WRONG_MESSAGE = "Xafa bo'lmang, hali o'rganyapsiz!";
+/** Keys of the "learn.correct" messages, picked at random after a correct answer. */
+const CORRECT_MESSAGES = ["great", "awesome", "right", "wellDone", "keepGoing"] as const;
 const AUTO_ADVANCE_MS = 1000;
 
 type LearnPlayerProps = {
@@ -62,6 +63,8 @@ function isTypingTarget(target: EventTarget | null): boolean {
 const QUESTION_MODE_KEY = "lexa:learn-question-mode";
 
 export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayerProps) {
+  const t = useTranslations("learn");
+  const tc = useTranslations("common");
   const store = useLearnStore();
   const { session, question, phase, feedback, pendingTyped, promptSide, questionMode } = store;
   const { canSpeak, speak } = useSpeech();
@@ -71,7 +74,7 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
   const [confirmRestart, setConfirmRestart] = useState(false);
   const sessionIdRef = useRef<string | null>(null);
   const finishedRef = useRef(false);
-  const [correctMessage, setCorrectMessage] = useState(CORRECT_MESSAGES[0]!);
+  const [correctMessage, setCorrectMessage] = useState<(typeof CORRECT_MESSAGES)[number]>("great");
 
   // Restore the remembered question type (a per-browser convenience; storage may be blocked).
   useEffect(() => {
@@ -118,7 +121,7 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
     },
     retry: 2,
     onSuccess: (progress) => useLearnStore.getState().syncProgress(progress),
-    onError: () => toast.error("Javob saqlanmadi. Internet aloqasini tekshiring"),
+    onError: () => toast.error(t("saveFailed")),
   });
 
   const persist = useCallback(
@@ -126,7 +129,7 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
       if (!event) return;
       if (event.correct) {
         setCorrectMessage(
-          CORRECT_MESSAGES[Math.floor(Math.random() * CORRECT_MESSAGES.length)] ?? "To'g'ri!",
+          CORRECT_MESSAGES[Math.floor(Math.random() * CORRECT_MESSAGES.length)] ?? "right",
         );
       }
       submit.mutate(event);
@@ -197,7 +200,7 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
       return false;
     }
     begin(allIds, [], "mastery");
-    toast.success("Progress tiklandi. Boshidan boshlaymiz!");
+    toast.success(t("restarted"));
     return true;
   }
 
@@ -218,7 +221,7 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
         variant="ghost"
         size="icon"
         onClick={() => setSettingsOpen(true)}
-        aria-label="Sozlamalar"
+        aria-label={t("settings")}
       >
         <Settings2 />
       </Button>
@@ -238,9 +241,9 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
       <ConfirmDialog
         open={confirmRestart}
         onOpenChange={setConfirmRestart}
-        title="Qayta boshlash"
-        description="Bu to'plam bo'yicha barcha natijalaringiz o'chiriladi va o'rganish boshidan boshlanadi."
-        confirmLabel="Qayta boshlash"
+        title={t("restart")}
+        description={t("restartText")}
+        confirmLabel={t("restart")}
         onConfirm={restartFromScratch}
       />
     </>
@@ -255,32 +258,31 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
         <section className="grid justify-items-center gap-5 rounded-2xl bg-card p-8 text-center sm:p-10">
           {allMasteredOnLoad ? (
             <>
-              <h2 className="text-2xl font-bold">Barcha so&apos;zlar o&apos;zlashtirilgan!</h2>
-              <p className="text-muted-foreground">
-                Qiyin so&apos;zlarni takrorlashingiz yoki boshidan o&apos;rganishingiz mumkin.
-              </p>
+              <h2 className="text-2xl font-bold">{t("allMastered")}</h2>
+              <p className="text-muted-foreground">{t("allMasteredText")}</p>
               <div className="flex flex-col gap-3 sm:flex-row">
                 {hardSaved.length > 0 && (
                   <Button variant="cta" size="lg" onClick={() => startHardOnly(saved, hardSaved)}>
-                    Faqat qiyin so&apos;zlar
+                    {t("hardOnly")}
                   </Button>
                 )}
                 <Button variant="outline" size="lg" onClick={() => setConfirmRestart(true)}>
-                  Qayta o&apos;rganish
+                  {t("relearn")}
                 </Button>
               </div>
             </>
           ) : (
             <>
-              <h2 className="text-2xl font-bold">Xush kelibsiz!</h2>
+              <h2 className="text-2xl font-bold">{t("welcome")}</h2>
               <p className="text-lg">
-                Siz bu to&apos;plamning{" "}
-                <span className="font-bold text-success-text">{savedPercent}%</span> qismini
-                o&apos;zlashtirgansiz.
+                {t.rich("welcomeText", {
+                  percent: savedPercent,
+                  b: (chunks) => <span className="font-bold text-success-text">{chunks}</span>,
+                })}
               </p>
               {savedInProgress > 0 && (
                 <p className="text-muted-foreground">
-                  Yana {savedInProgress} ta so&apos;z ustida ishlayapsiz.
+                  {t("inProgress", { count: savedInProgress })}
                 </p>
               )}
               <div className="flex flex-col gap-3 sm:flex-row">
@@ -290,10 +292,10 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
                   onClick={() => begin(allIds, saved, "mastery")}
                   autoFocus
                 >
-                  Davom etish
+                  {t("continue")}
                 </Button>
                 <Button variant="outline" size="lg" onClick={() => setConfirmRestart(true)}>
-                  Qayta boshlash
+                  {t("restart")}
                 </Button>
               </div>
             </>
@@ -337,8 +339,8 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
   }
 
   const answered = phase === "feedback";
-  const promptLabel = question?.promptSide === "definition" ? "Tarjima" : "Atama";
-  const answerLabel = question?.promptSide === "definition" ? "atamani" : "tarjimani";
+  const promptIsDefinition = question?.promptSide === "definition";
+  const promptLabel = promptIsDefinition ? tc("definition") : tc("term");
 
   return (
     <div className="mx-auto grid w-full max-w-3xl grid-cols-1 gap-6">
@@ -348,7 +350,7 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
       {question && (
         <motion.section
           key={question.seq}
-          aria-label="Savol"
+          aria-label={t("question")}
           initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
@@ -361,7 +363,7 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
               </span>
               {canSpeak(question.promptSide === "definition" ? "uz" : "en") && (
                 <SpeakButton
-                  label="Savolni eshitish"
+                  label={t("listenQuestion")}
                   onClick={() =>
                     speak(question.prompt, question.promptSide === "definition" ? "uz" : "en")
                   }
@@ -371,8 +373,8 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
             {isOwner && (
               <Link
                 href={`/sets/${setId}/edit#card-${question.cardId}`}
-                aria-label="Kartani tahrirlash (xato topsangiz)"
-                title="Kartani tahrirlash"
+                aria-label={t("editCard")}
+                title={t("editCardTitle")}
                 className="grid size-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none"
               >
                 <Flag className="size-4" aria-hidden />
@@ -385,8 +387,8 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
 
           <p className="text-sm font-semibold text-muted-foreground">
             {question.type === "multiple_choice"
-              ? `To'g'ri ${answerLabel} tanlang`
-              : `${answerLabel.charAt(0).toUpperCase()}${answerLabel.slice(1)} yozing`}
+              ? t(promptIsDefinition ? "chooseTerm" : "chooseDefinition")
+              : t(promptIsDefinition ? "typeTerm" : "typeDefinition")}
           </p>
 
           {question.type === "multiple_choice" ? (
@@ -412,23 +414,23 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
               role="alert"
               className="grid gap-4 rounded-xl border-2 border-accent-yellow/70 p-4"
             >
-              <p className="text-lg font-bold">Deyarli to&apos;g&apos;ri!</p>
+              <p className="text-lg font-bold">{t("almost")}</p>
               <dl className="grid gap-1 text-sm">
                 <div className="flex gap-2">
-                  <dt className="text-muted-foreground">Siz yozdingiz:</dt>
+                  <dt className="text-muted-foreground">{t("youTyped")}</dt>
                   <dd className="font-semibold">{pendingTyped}</dd>
                 </div>
                 <div className="flex gap-2">
-                  <dt className="text-muted-foreground">To&apos;g&apos;ri javob:</dt>
+                  <dt className="text-muted-foreground">{t("correctAnswer")}</dt>
                   <dd className="font-semibold text-success-text">{question.answer}</dd>
                 </div>
               </dl>
               <div className="flex flex-col gap-2 sm:flex-row">
                 <Button onClick={() => persist(store.confirmAlmost(true))} autoFocus>
-                  To&apos;g&apos;ri deb hisoblash
+                  {t("acceptAnswer")}
                 </Button>
                 <Button variant="outline" onClick={() => persist(store.confirmAlmost(false))}>
-                  Xato deb hisoblash
+                  {t("rejectAnswer")}
                 </Button>
               </div>
             </div>
@@ -438,7 +440,7 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
             (phase === "question" && question.type === "multiple_choice")) && (
             <div className="flex justify-end">
               <Button variant="ghost" onClick={() => persist(store.dontKnow())}>
-                Bilmayman?
+                {t("dontKnow")}
               </Button>
             </div>
           )}
@@ -469,26 +471,24 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
                   ) : (
                     <XCircle className="size-6" aria-hidden />
                   )}
-                  {feedback.correct ? correctMessage : WRONG_MESSAGE}
+                  {feedback.correct ? t(`correct.${correctMessage}`) : t("wrong")}
                 </p>
                 {feedback.correct && feedback.hinted && (
-                  <p className="text-sm text-muted-foreground">
-                    Ko&apos;rsatma bilan topdingiz — bu so&apos;z tez orada yana so&apos;raladi.
-                  </p>
+                  <p className="text-sm text-muted-foreground">{t("hintedNote")}</p>
                 )}
                 {!feedback.correct &&
                   (feedback.typed !== null || feedback.dontKnow || question.type === "typed") && (
                     <dl className="grid gap-1 text-sm">
                       {feedback.typed && (
                         <div className="flex gap-2">
-                          <dt className="text-muted-foreground">Sizning javobingiz:</dt>
+                          <dt className="text-muted-foreground">{t("yourAnswer")}</dt>
                           <dd className="font-semibold text-error-text line-through">
                             {feedback.typed}
                           </dd>
                         </div>
                       )}
                       <div className="flex gap-2">
-                        <dt className="text-muted-foreground">To&apos;g&apos;ri javob:</dt>
+                        <dt className="text-muted-foreground">{t("correctAnswer")}</dt>
                         <dd className="font-semibold text-success-text">{question.answer}</dd>
                       </div>
                     </dl>
@@ -496,7 +496,7 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved }: LearnPlayer
                 {!feedback.correct && (
                   <div className="flex justify-end">
                     <Button variant="cta" onClick={() => store.next()} autoFocus>
-                      Davom etish
+                      {t("continue")}
                     </Button>
                   </div>
                 )}

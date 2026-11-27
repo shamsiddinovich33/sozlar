@@ -2,20 +2,21 @@
 
 import { SearchToolbar } from "@/components/library/search-toolbar";
 import type { ExploreSort } from "@/lib/validators/explore";
-
-const SORTS = [
-  { value: "popular", label: "Ommabop" },
-  { value: "new", label: "Yangi" },
-] as const;
+import { useTranslations } from "next-intl";
 
 export function ExploreToolbar({ q, sort }: { q: string; sort: ExploreSort }) {
+  const t = useTranslations("explore");
+  const sorts = [
+    { value: "popular", label: t("popular") },
+    { value: "new", label: t("new") },
+  ] as const;
   return (
     <SearchToolbar<ExploreSort>
       q={q}
       sort={sort}
       defaultSort="popular"
-      sorts={SORTS}
-      placeholder="To'plam yoki so'z qidirish"
+      sorts={sorts}
+      placeholder={t("search")}
     />
   );
 }

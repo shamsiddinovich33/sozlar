@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { AlertTriangle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { useTranslations } from "next-intl";
 
 export function ErrorContent({
   error,
@@ -12,6 +13,7 @@ export function ErrorContent({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useTranslations("feedback");
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -24,12 +26,14 @@ export function ErrorContent({
       <span className="grid size-16 place-items-center rounded-full bg-error/15 text-error-text">
         <AlertTriangle className="size-8" aria-hidden />
       </span>
-      <h1 className="text-2xl font-bold">Nimadir xato ketdi</h1>
+      <h1 className="text-2xl font-bold">{t("error")}</h1>
       <p className="text-muted-foreground">
-        Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko&apos;ring.
-        {error.digest && <span className="mt-2 block font-mono text-xs">Kod: {error.digest}</span>}
+        {t("errorText")}
+        {error.digest && (
+          <span className="mt-2 block font-mono text-xs">{t("code", { code: error.digest })}</span>
+        )}
       </p>
-      <Button onClick={reset}>Qayta urinish</Button>
+      <Button onClick={reset}>{t("retry")}</Button>
     </div>
   );
 }

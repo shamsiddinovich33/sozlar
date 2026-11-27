@@ -5,6 +5,7 @@ import { useId } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { useTranslations } from "next-intl";
 
 type SeparatorFieldProps<T extends string> = {
   legend: string;
@@ -24,6 +25,7 @@ export function SeparatorField<T extends string>({
   onCustomChange,
 }: SeparatorFieldProps<T>) {
   const id = useId();
+  const t = useTranslations("import");
   return (
     <fieldset className="grid gap-3">
       <legend className="mb-3 text-sm font-semibold">{legend}</legend>
@@ -44,8 +46,8 @@ export function SeparatorField<T extends string>({
           <Input
             value={custom}
             onChange={(e) => onCustomChange(e.target.value)}
-            placeholder="Masalan: -"
-            aria-label={`${legend}: o'zingizniki`}
+            placeholder={t("customPlaceholder")}
+            aria-label={t("customLabel", { legend })}
             maxLength={10}
             className="h-9 w-28"
             autoFocus

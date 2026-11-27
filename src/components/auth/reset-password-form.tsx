@@ -10,8 +10,10 @@ import { PasswordInput } from "@/components/auth/password-input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { resetPasswordSchema } from "@/lib/validators/auth";
+import { useTranslations } from "next-intl";
 
 export function ResetPasswordForm({ token }: { token: string }) {
+  const t = useTranslations("auth");
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -22,11 +24,11 @@ export function ResetPasswordForm({ token }: { token: string }) {
     setError(null);
     const parsed = resetPasswordSchema.safeParse({ token, password });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Ma'lumotlar noto'g'ri");
+      setError(parsed.error.issues[0]?.message ?? "errors.invalid");
       return;
     }
     if (password !== confirm) {
-      setError("Parollar mos kelmadi");
+      setError("validation.passwordsDontMatch");
       return;
     }
     startTransition(async () => {
@@ -50,17 +52,17 @@ export function ResetPasswordForm({ token }: { token: string }) {
     >
       <FormAlert message={error} />
       <div className="grid gap-2">
-        <Label htmlFor="reset-password">Yangi parol</Label>
+        <Label htmlFor="reset-password">{t("newPassword")}</Label>
         <PasswordInput
           id="reset-password"
           autoComplete="new-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <p className="text-xs text-muted-foreground">Kamida 8 ta belgi</p>
+        <p className="text-xs text-muted-foreground">{t("passwordHint")}</p>
       </div>
       <div className="grid gap-2">
-        <Label htmlFor="reset-confirm">Yangi parolni takrorlang</Label>
+        <Label htmlFor="reset-confirm">{t("repeatPassword")}</Label>
         <PasswordInput
           id="reset-confirm"
           autoComplete="new-password"
@@ -70,7 +72,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
       </div>
       <Button type="submit" size="lg" className="mt-2 w-full" disabled={isPending || !password}>
         {isPending && <Loader2 className="animate-spin" aria-hidden />}
-        Parolni saqlash
+        {t("savePassword")}
       </Button>
     </form>
   );

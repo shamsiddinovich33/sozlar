@@ -1,5 +1,6 @@
 import { cardCredit, type LearnSession } from "@/lib/learning";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 const MAX_SEGMENTS = 6;
 
@@ -21,16 +22,16 @@ export function LearnProgress({ session }: { session: LearnSession }) {
   const fraction = total === 0 ? 0 : done / total;
   const partial = total === 0 ? 0 : Math.max(fraction, credit / total);
   const segments = Math.max(1, Math.min(MAX_SEGMENTS, total));
-  const label = isReview ? "takrorlandi" : "o'zlashtirildi";
+  const t = useTranslations("learn");
 
   return (
     <div
       role="progressbar"
-      aria-label={isReview ? "Takrorlangan so'zlar" : "O'zlashtirilgan so'zlar"}
+      aria-label={isReview ? t("reviewedWords") : t("masteredWords")}
       aria-valuemin={0}
       aria-valuemax={total}
       aria-valuenow={done}
-      aria-valuetext={`${total} tadan ${done} tasi ${label}`}
+      aria-valuetext={t(isReview ? "reviewText" : "progressText", { total, done })}
       className="flex items-center gap-3"
     >
       <div className="relative flex flex-1 items-center gap-1.5">
@@ -68,7 +69,7 @@ export function LearnProgress({ session }: { session: LearnSession }) {
       <span
         aria-hidden
         className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-sm font-bold text-foreground tabular-nums ring-2 ring-border"
-        title={`Jami ${total} ta so'z`}
+        title={t("totalWords", { count: total })}
       >
         {total}
       </span>

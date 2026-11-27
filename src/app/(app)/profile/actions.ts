@@ -79,7 +79,7 @@ export async function changePassword(input: unknown): Promise<ActionResult<null>
     });
     if (!user) throw new ActionError(ACTION_ERRORS.unauthenticated);
     if (user.passwordHash && !(await verifyPassword(currentPassword, user.passwordHash))) {
-      throw new ActionError("Joriy parol noto'g'ri");
+      throw new ActionError("errors.currentPasswordWrong");
     }
     await db.user.update({
       where: { id: userId },
@@ -102,13 +102,10 @@ export async function revokeDevice(input: unknown): Promise<ActionResult<null>> 
     const userId = await requireUserId();
     const { id } = deviceSessionIdSchema.parse(input);
     if (id === (await currentDeviceId())) {
-      throw new ActionError(
-        'Bu qurilmadan chiqish uchun menyudagi "Chiqish" tugmasidan foydalaning',
-      );
+      throw new ActionError("errors.useMenuSignOut");
     }
     const { count } = await db.deviceSession.deleteMany({ where: { id, userId } });
-    if (count === 0)
-      throw new ActionError("Qurilma topilmadi — u allaqachon chiqarilgan bo'lishi mumkin");
+    if (count === 0) throw new ActionError("errors.deviceNotFound");
     revalidatePath("/profile");
     return null;
   });
@@ -121,7 +118,7 @@ export async function revokeOtherDevices(): Promise<ActionResult<number>> {
     const sessionId = await currentDeviceId();
     // Without a device id (signed in before devices were tracked) we cannot tell which row is
     // ours, so refuse instead of signing this device out too.
-    if (!sessionId) throw new ActionError("Iltimos, avval chiqib, qaytadan kiring");
+    if (!sessionId) throw new ActionError("errors.signInAgain");
     const count = await endOtherDeviceSessions(userId, sessionId);
     revalidatePath("/profile");
     return count;
@@ -141,10 +138,10 @@ export async function deleteAccount(input: unknown): Promise<ActionResult<null>>
     });
     if (!user) throw new ActionError(ACTION_ERRORS.unauthenticated);
     if (confirmUsername !== user.username) {
-      throw new ActionError("Foydalanuvchi nomi mos kelmadi");
+      throw new ActionError("errors.usernameMismatch");
     }
     if (user.passwordHash && !(await verifyPassword(password, user.passwordHash))) {
-      throw new ActionError("Parol noto'g'ri");
+      throw new ActionError("errors.passwordWrong");
     }
     await db.user.delete({ where: { id: userId } });
     return null;
@@ -164,7 +161,7 @@ export async function getAvatarUploadParams(): Promise<ActionResult<AvatarUpload
   return runAction(async () => {
     const userId = await requireUserId();
     const config = getCloudinaryConfig();
-    if (!config) throw new ActionError("Rasm yuklash hozircha sozlanmagan");
+    if (!config) throw new ActionError("errors.avatarNotConfigured");
     const params = avatarUploadParams(userId, Math.floor(Date.now() / 1000));
     const signature = signCloudinaryParams(params, config.apiSecret);
     return {

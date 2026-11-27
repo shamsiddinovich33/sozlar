@@ -1,27 +1,28 @@
 /** Custom `code` values thrown from the Credentials `authorize` callback. */
 export const RATE_LIMITED_CODE = "rate_limited";
 
+/** Message keys (see src/messages). */
 export const AUTH_MESSAGES = {
-  invalidCredentials: "Login yoki parol noto'g'ri",
-  rateLimited: "Juda ko'p urinish. Iltimos, birozdan so'ng qayta urinib ko'ring",
-  generic: "Nimadir xato ketdi. Iltimos, qayta urinib ko'ring",
-  emailTaken: "Bu email allaqachon ro'yxatdan o'tgan",
-  usernameTaken: "Bu foydalanuvchi nomi band",
-  invalidInput: "Ma'lumotlarni to'g'ri kiriting",
+  invalidCredentials: "errors.invalidCredentials",
+  rateLimited: "errors.rateLimited",
+  generic: "errors.generic",
+  emailTaken: "errors.emailTaken",
+  usernameTaken: "errors.usernameTaken",
+  invalidInput: "errors.invalidInput",
 } as const;
 
-/** Maps an Auth.js `?error=` query value to a user-facing Uzbek message. */
+/** Maps an Auth.js `?error=` query value to a message key. */
 export function getAuthErrorMessage(code: string | null | undefined): string | null {
   if (!code) return null;
   switch (code) {
     case "CredentialsSignin":
       return AUTH_MESSAGES.invalidCredentials;
     case "OAuthAccountNotLinked":
-      return "Bu email boshqa usul bilan ro'yxatdan o'tgan. Iltimos, avval o'sha usul bilan kiring";
+      return "errors.oauthNotLinked";
     case "AccessDenied":
-      return "Kirishga ruxsat berilmadi";
+      return "errors.accessDenied";
     case "Configuration":
-      return "Google orqali kirish hozircha sozlanmagan";
+      return "errors.googleNotConfigured";
     default:
       return AUTH_MESSAGES.generic;
   }

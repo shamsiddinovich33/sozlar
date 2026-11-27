@@ -1,37 +1,39 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { Providers } from "@/components/layout/providers";
 import "./globals.css";
 
 const inter = Inter({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   variable: "--font-inter",
   display: "swap",
 });
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
-const description =
-  "Lexa — kartochkalar va aqlli o'rganish rejimi yordamida xorijiy so'zlarni tez va samarali yodlash platformasi.";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(appUrl),
-  applicationName: "Lexa",
-  title: {
-    default: "Lexa — so'zlarni oson yodlang",
-    template: "%s | Lexa",
-  },
-  description,
-  openGraph: {
-    type: "website",
-    locale: "uz_UZ",
-    siteName: "Lexa",
-    title: "Lexa — so'zlarni oson yodlang",
-    description,
-  },
-  twitter: { card: "summary_large_image" },
-};
+const OG_LOCALES = { uz: "uz_UZ", ru: "ru_RU", en: "en_US" } as const;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [t, locale] = await Promise.all([getTranslations("meta"), getLocale()]);
+  return {
+    metadataBase: new URL(appUrl),
+    applicationName: "Lexa",
+    title: { default: t("title"), template: "%s | Lexa" },
+    description: t("description"),
+    openGraph: {
+      type: "website",
+      locale: OG_LOCALES[locale],
+      siteName: "Lexa",
+      title: t("title"),
+      description: t("description"),
+    },
+    twitter: { card: "summary_large_image" },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [
@@ -40,11 +42,14 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+  const locale = await getLocale();
   return (
-    <html lang="uz" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <body className={inter.variable}>
-        <Providers>{children}</Providers>
+        <NextIntlClientProvider>
+          <Providers>{children}</Providers>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

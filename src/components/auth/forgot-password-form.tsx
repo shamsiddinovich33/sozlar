@@ -18,8 +18,10 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { forgotPasswordSchema, type ForgotPasswordInput } from "@/lib/validators/auth";
+import { useTranslations } from "next-intl";
 
 export function ForgotPasswordForm() {
+  const t = useTranslations("auth");
   const [formError, setFormError] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -43,14 +45,15 @@ export function ForgotPasswordForm() {
         <span className="grid size-14 place-items-center rounded-2xl bg-success/15 text-success-text">
           <MailCheck className="size-7" aria-hidden />
         </span>
-        <p className="font-semibold">Emailingizni tekshiring</p>
+        <p className="font-semibold">{t("checkEmail")}</p>
         <p className="text-sm text-muted-foreground">
-          Agar <span className="font-semibold text-foreground">{sentTo}</span> manzili bilan hisob
-          bo&apos;lsa, unga parolni tiklash havolasi yuborildi. Havola 1 soat ishlaydi. Xat kelmasa,
-          &quot;Spam&quot; papkasini ham ko&apos;ring.
+          {t.rich("sentText", {
+            email: sentTo,
+            b: (chunks) => <span className="font-semibold text-foreground">{chunks}</span>,
+          })}
         </p>
         <Button variant="outline" onClick={() => setSentTo(null)}>
-          Boshqa email kiritish
+          {t("otherEmail")}
         </Button>
       </div>
     );
@@ -65,13 +68,13 @@ export function ForgotPasswordForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{t("email")}</FormLabel>
               <FormControl>
                 <Input
                   type="email"
                   autoComplete="email"
                   autoCapitalize="none"
-                  placeholder="ali@example.com"
+                  placeholder={t("emailPlaceholder")}
                   {...field}
                 />
               </FormControl>
@@ -81,7 +84,7 @@ export function ForgotPasswordForm() {
         />
         <Button type="submit" size="lg" className="mt-2 w-full" disabled={isPending}>
           {isPending && <Loader2 className="animate-spin" aria-hidden />}
-          Havola yuborish
+          {t("sendLink")}
         </Button>
       </form>
     </Form>

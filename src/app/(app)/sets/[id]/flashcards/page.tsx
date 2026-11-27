@@ -6,13 +6,18 @@ import { UnlockForm } from "@/components/sets/unlock-form";
 import { Button } from "@/components/ui/button";
 import { LIMITS } from "@/lib/limits";
 import { loadSetPage } from "@/lib/queries/viewer-page";
+import { getTranslations } from "next-intl/server";
 
 type PageProps = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const result = await loadSetPage(params);
+  const t = await getTranslations("set");
   return {
-    title: result.status === "ok" ? `Flashcards: ${result.set.title}` : "Himoyalangan to'plam",
+    title:
+      result.status === "ok"
+        ? t("metaFlashcards", { title: result.set.title })
+        : t("protectedMeta"),
   };
 }
 
@@ -24,23 +29,24 @@ export default async function FlashcardsPage({ params }: PageProps) {
   const { set } = result;
 
   if (set.cards.length < LIMITS.minCardsToStudy) {
+    const t = await getTranslations("set");
     return (
       <div className="mx-auto grid max-w-md justify-items-center gap-4 rounded-2xl bg-card p-8 text-center">
-        <h1 className="text-xl font-bold">Kartalar yetarli emas</h1>
+        <h1 className="text-xl font-bold">{t("notEnoughCards")}</h1>
         <p className="text-muted-foreground">
-          O&apos;rganish uchun to&apos;plamda kamida {LIMITS.minCardsToStudy} ta karta bo&apos;lishi
-          kerak.
+          {t("notEnoughCardsText", { min: LIMITS.minCardsToStudy })}
         </p>
         <Button asChild>
-          <Link href={`/sets/${set.id}`}>To&apos;plamga qaytish</Link>
+          <Link href={`/sets/${set.id}`}>{t("backToSet")}</Link>
         </Button>
       </div>
     );
   }
 
+  const t = await getTranslations("set");
   return (
     <>
-      <h1 className="sr-only">Flashcards: {set.title}</h1>
+      <h1 className="sr-only">{t("metaFlashcards", { title: set.title })}</h1>
       <FlashcardsPlayer
         setId={set.id}
         title={set.title}

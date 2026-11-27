@@ -12,6 +12,7 @@ import {
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Switch } from "@/components/ui/switch";
+import { useTranslations } from "next-intl";
 
 export type FlashcardsOptions = {
   shuffle: boolean;
@@ -61,28 +62,30 @@ export function FlashcardsOptionsDialog({
   starredCount,
 }: Props) {
   const sideId = useId();
+  const t = useTranslations("flashcards");
+  const tc = useTranslations("common");
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Sozlamalar</DialogTitle>
-          <DialogDescription>Kartalarni qanday o&apos;rganishni tanlang.</DialogDescription>
+          <DialogTitle>{t("settings")}</DialogTitle>
+          <DialogDescription>{t("settingsText")}</DialogDescription>
         </DialogHeader>
         <div className="grid gap-5">
           <SwitchRow
-            label="Aralashtirish"
+            label={t("shuffle")}
             checked={options.shuffle}
             onCheckedChange={(shuffle) => onChange({ ...options, shuffle })}
           />
           <SwitchRow
-            label="Faqat yulduzchali kartalar"
-            description={`${starredCount} ta karta belgilangan`}
+            label={t("starredOnly")}
+            description={t("starredCount", { count: starredCount })}
             checked={options.starredOnly}
             onCheckedChange={(starredOnly) => onChange({ ...options, starredOnly })}
           />
           <SwitchRow
-            label="Avtomatik o'ynatish"
-            description="Kartalar o'zi aylanadi va almashadi"
+            label={t("autoplay")}
+            description={t("autoplayText")}
             checked={options.autoplay}
             onCheckedChange={(autoplay) => {
               onChange({ ...options, autoplay });
@@ -91,7 +94,7 @@ export function FlashcardsOptionsDialog({
           />
           <fieldset className="grid gap-3">
             <legend id={sideId} className="mb-3 text-sm font-semibold">
-              Avval ko&apos;rsatish
+              {t("showFirst")}
             </legend>
             <RadioGroup
               aria-labelledby={sideId}
@@ -102,13 +105,13 @@ export function FlashcardsOptionsDialog({
               <div className="flex items-center gap-2">
                 <RadioGroupItem value="term" id={`${sideId}-term`} />
                 <Label htmlFor={`${sideId}-term`} className="cursor-pointer font-normal">
-                  Atama
+                  {tc("term")}
                 </Label>
               </div>
               <div className="flex items-center gap-2">
                 <RadioGroupItem value="definition" id={`${sideId}-definition`} />
                 <Label htmlFor={`${sideId}-definition`} className="cursor-pointer font-normal">
-                  Tarjima
+                  {tc("definition")}
                 </Label>
               </div>
             </RadioGroup>

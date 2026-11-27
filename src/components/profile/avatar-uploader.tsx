@@ -9,11 +9,13 @@ import { getAvatarUploadParams, removeAvatar, setAvatar } from "@/app/(app)/prof
 import { UserAvatar } from "@/components/layout/user-avatar";
 import { Button } from "@/components/ui/button";
 import { cloudinaryErrorMessage } from "@/lib/cloudinary-errors";
+import { useTranslations } from "next-intl";
+import { useMessage } from "@/i18n/use-message";
 
 const MAX_BYTES = 2 * 1024 * 1024;
-const UPLOAD_FAILED = "Rasm yuklanmadi. Internet aloqasini tekshirib, qayta urinib ko'ring";
+const UPLOAD_FAILED = "profile.avatarFailed";
 
-/** An error whose message is already user-facing (Uzbek). */
+/** An error whose message is a message reference (see src/i18n/message.ts). */
 class UploadError extends Error {}
 const TYPES = ["image/jpeg", "image/png", "image/webp"];
 
@@ -26,17 +28,19 @@ export function AvatarUploader({
   image: string | null;
   uploadEnabled: boolean;
 }) {
+  const t = useTranslations("profile");
+  const message = useMessage();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
 
   async function upload(file: File) {
     if (!TYPES.includes(file.type)) {
-      toast.error("Faqat JPG, PNG yoki WEBP rasm yuklash mumkin");
+      toast.error(t("avatarType"));
       return;
     }
     if (file.size > MAX_BYTES) {
-      toast.error("Rasm hajmi 2 MB dan oshmasligi kerak");
+      toast.error(t("avatarSize"));
       return;
     }
     setBusy(true);
@@ -67,11 +71,11 @@ export function AvatarUploader({
       }
       const saved = await setAvatar({ url });
       if (!saved.ok) throw new UploadError(saved.error);
-      toast.success("Rasm yangilandi");
+      toast.success(t("avatarUpdated"));
       router.refresh();
     } catch (error) {
       // Network and parsing errors come in English from the browser; show our own message.
-      toast.error(error instanceof UploadError ? error.message : UPLOAD_FAILED);
+      toast.error(message(error instanceof UploadError ? error.message : UPLOAD_FAILED));
     } finally {
       setBusy(false);
     }
@@ -85,7 +89,7 @@ export function AvatarUploader({
       toast.error(result.error);
       return;
     }
-    toast.success("Rasm olib tashlandi");
+    toast.success(t("avatarRemoved"));
     router.refresh();
   }
 
@@ -101,12 +105,12 @@ export function AvatarUploader({
             disabled={busy}
           >
             {busy ? <Loader2 className="animate-spin" aria-hidden /> : <Camera aria-hidden />}
-            Rasm yuklash
+            {t("uploadAvatar")}
           </Button>
           {image && (
             <Button variant="ghost" size="sm" onClick={() => void remove()} disabled={busy}>
               <Trash2 aria-hidden />
-              Olib tashlash
+              {t("removeAvatar")}
             </Button>
           )}
           <input

@@ -6,8 +6,10 @@ import { Loader2 } from "lucide-react";
 
 import { joinGroup } from "@/app/(app)/groups/actions";
 import { Button } from "@/components/ui/button";
+import { useTranslations } from "next-intl";
 
 export function JoinGroupButton({ token }: { token: string }) {
+  const t = useTranslations("groups");
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -31,7 +33,7 @@ export function JoinGroupButton({ token }: { token: string }) {
         }
       >
         {isPending && <Loader2 className="animate-spin" aria-hidden />}
-        Guruhga qo&apos;shilish
+        {t("join")}
       </Button>
       {error && (
         <p role="alert" className="text-sm text-error-text">

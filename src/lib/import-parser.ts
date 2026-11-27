@@ -1,4 +1,5 @@
 import { LIMITS } from "@/lib/limits";
+import { msg } from "@/i18n/message";
 
 export type TermSeparator = "tab" | "comma" | "custom";
 export type CardSeparator = "newline" | "semicolon" | "custom";
@@ -32,10 +33,10 @@ export type ParseResult = {
 };
 
 export const IMPORT_ERRORS = {
-  noSeparator: "Ajratuvchi topilmadi",
-  noTerm: "Atama yo'q",
-  noDefinition: "Tarjima yo'q",
-  tooLong: `Juda uzun (${LIMITS.fieldMax} belgidan oshmasin)`,
+  noSeparator: "validation.noSeparator",
+  noTerm: "validation.noTerm",
+  noDefinition: "validation.noDefinition",
+  tooLong: msg("validation.fieldTooLong", { max: LIMITS.fieldMax }),
 } as const;
 
 const NEWLINE = "\n";
@@ -56,9 +57,9 @@ function resolveCardSeparator(options: ImportOptions): string | null {
 export function validateImportOptions(options: ImportOptions): string | null {
   const termSep = resolveTermSeparator(options);
   const cardSep = resolveCardSeparator(options);
-  if (!termSep) return "Atama va tarjima orasidagi ajratuvchini kiriting";
-  if (!cardSep) return "Kartalar orasidagi ajratuvchini kiriting";
-  if (termSep === cardSep) return "Ajratuvchilar bir xil bo'lmasligi kerak";
+  if (!termSep) return "validation.termSeparatorRequired";
+  if (!cardSep) return "validation.cardSeparatorRequired";
+  if (termSep === cardSep) return "validation.separatorsEqual";
   return null;
 }
 

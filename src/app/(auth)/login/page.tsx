@@ -7,8 +7,11 @@ import { LoginForm } from "@/components/auth/login-form";
 import { getAuthErrorMessage } from "@/lib/auth-errors";
 import { isPasswordResetAvailable } from "@/lib/email";
 import { withCallback } from "@/lib/redirect";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = { title: "Kirish" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("auth"))("metaLogin") };
+}
 
 type LoginPageProps = {
   searchParams: Promise<{
@@ -26,14 +29,13 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   const params = await searchParams;
   const callbackUrl = first(params.callbackUrl);
   const initialError = getAuthErrorMessage(first(params.error));
+  const t = await getTranslations("auth");
 
   return (
     <div className="grid gap-6">
       <div className="grid gap-1.5">
-        <h1 className="text-2xl font-bold">Xush kelibsiz!</h1>
-        <p className="text-sm text-muted-foreground">
-          Hisobingizga kiring va o&apos;rganishni davom ettiring
-        </p>
+        <h1 className="text-2xl font-bold">{t("loginTitle")}</h1>
+        <p className="text-sm text-muted-foreground">{t("loginSubtitle")}</p>
       </div>
       <GoogleButton callbackUrl={callbackUrl} />
       <AuthDivider />
@@ -41,15 +43,15 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         callbackUrl={callbackUrl}
         initialError={initialError}
         canResetPassword={isPasswordResetAvailable()}
-        notice={first(params.reset) === "1" ? "Parol yangilandi. Yangi parol bilan kiring." : null}
+        notice={first(params.reset) === "1" ? t("resetDone") : null}
       />
       <p className="text-center text-sm text-muted-foreground">
-        Hisobingiz yo&apos;qmi?{" "}
+        {t("noAccount")}{" "}
         <Link
           href={withCallback("/register", callbackUrl)}
           className="font-semibold text-brand-text hover:underline"
         >
-          Ro&apos;yxatdan o&apos;ting
+          {t("registerLink")}
         </Link>
       </p>
     </div>

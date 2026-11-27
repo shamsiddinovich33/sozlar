@@ -28,6 +28,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useTranslations } from "next-intl";
 
 type SetActionsProps = {
   setId: string;
@@ -48,6 +49,7 @@ export function SetActions({
   saved: initiallySaved,
   canCopy,
 }: SetActionsProps) {
+  const t = useTranslations("set");
   const router = useRouter();
   const [confirm, setConfirm] = useState<"delete" | "reset" | null>(null);
   const [saved, setSavedState] = useState(initiallySaved);
@@ -64,9 +66,7 @@ export function SetActions({
         toast.error(result.error);
         return;
       }
-      toast.success(
-        next ? 'Kutubxonadagi "Saqlanganlar"ga qo\'shildi' : "Saqlanganlardan olib tashlandi",
-      );
+      toast.success(next ? t("savedToast") : t("unsavedToast"));
     });
   }
 
@@ -77,7 +77,7 @@ export function SetActions({
         toast.error(result.error);
         return;
       }
-      toast.success("Nusxa kutubxonangizga qo'shildi. Uni xohlagancha tahrirlashingiz mumkin");
+      toast.success(t("copyToast"));
       router.push(`/sets/${result.data.id}`);
     });
   }
@@ -86,13 +86,9 @@ export function SetActions({
     const url = `${window.location.origin}/sets/${setId}`;
     try {
       await navigator.clipboard.writeText(url);
-      toast.success(
-        visibility === "PRIVATE"
-          ? "Havola nusxalandi. Eslatma: to'plam hozir faqat sizga ko'rinadi"
-          : "Havola nusxalandi",
-      );
+      toast.success(visibility === "PRIVATE" ? t("linkCopiedPrivate") : t("linkCopied"));
     } catch {
-      toast.error("Havolani nusxalab bo'lmadi");
+      toast.error(t("linkCopyFailed"));
     }
   }
 
@@ -106,22 +102,22 @@ export function SetActions({
           aria-pressed={saved}
         >
           {saved ? <BookmarkCheck aria-hidden /> : <Bookmark aria-hidden />}
-          {saved ? "Saqlangan" : "Saqlash"}
+          {saved ? t("saved") : t("save")}
         </Button>
       )}
       {canCopy && !isOwner && (
         <Button variant="outline" onClick={copy} disabled={copying}>
           {copying ? <Loader2 className="animate-spin" aria-hidden /> : <Copy aria-hidden />}
-          O&apos;zimga nusxalash
+          {t("copy")}
         </Button>
       )}
       <Button variant="outline" onClick={() => void share()}>
         <Share2 aria-hidden />
-        Ulashish
+        {t("share")}
       </Button>
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" size="icon" aria-label="Boshqa amallar">
+          <Button variant="outline" size="icon" aria-label={t("moreActions")}>
             <Ellipsis />
           </Button>
         </DropdownMenuTrigger>
@@ -130,32 +126,32 @@ export function SetActions({
             <DropdownMenuItem asChild>
               <Link href={`/sets/${setId}/edit`}>
                 <Pencil aria-hidden />
-                Tahrirlash
+                {t("edit")}
               </Link>
             </DropdownMenuItem>
           )}
           {isOwner && (
             <DropdownMenuItem onSelect={copy} disabled={copying}>
               <Copy aria-hidden />
-              Nusxa yaratish
+              {t("duplicate")}
             </DropdownMenuItem>
           )}
           {!isOwner && !canCopy && (
             <DropdownMenuItem disabled>
               <Copy aria-hidden />
-              Nusxa olish yopiq (muallif ruxsat bermagan)
+              {t("copyClosed")}
             </DropdownMenuItem>
           )}
           <DropdownMenuItem onSelect={() => setConfirm("reset")}>
             <RotateCcw aria-hidden />
-            Progressni tiklash
+            {t("resetProgress")}
           </DropdownMenuItem>
           {isOwner && (
             <>
               <DropdownMenuSeparator />
               <DropdownMenuItem variant="destructive" onSelect={() => setConfirm("delete")}>
                 <Trash2 aria-hidden />
-                O&apos;chirish
+                {t("deleteTitle")}
               </DropdownMenuItem>
             </>
           )}
@@ -165,16 +161,16 @@ export function SetActions({
       <ConfirmDialog
         open={confirm === "reset"}
         onOpenChange={(open) => !open && setConfirm(null)}
-        title="Progressni tiklash"
-        description="Bu to'plamdagi barcha so'zlar bo'yicha natijalaringiz o'chiriladi. Davom etasizmi?"
-        confirmLabel="Tiklash"
+        title={t("resetProgress")}
+        description={t("resetText")}
+        confirmLabel={t("resetConfirm")}
         onConfirm={async () => {
           const result = await resetProgress(setId);
           if (!result.ok) {
             toast.error(result.error);
             return false;
           }
-          toast.success("Progress tiklandi");
+          toast.success(t("resetDone"));
           router.refresh();
           return true;
         }}
@@ -182,16 +178,16 @@ export function SetActions({
       <ConfirmDialog
         open={confirm === "delete"}
         onOpenChange={(open) => !open && setConfirm(null)}
-        title="To'plamni o'chirish"
-        description={`"${title}" va undagi barcha kartalar butunlay o'chiriladi. Bu amalni ortga qaytarib bo'lmaydi.`}
-        confirmLabel="O'chirish"
+        title={t("deleteTitle")}
+        description={t("deleteText", { title })}
+        confirmLabel={t("deleteTitle")}
         onConfirm={async () => {
           const result = await deleteSet(setId);
           if (!result.ok) {
             toast.error(result.error);
             return false;
           }
-          toast.success("To'plam o'chirildi");
+          toast.success(t("deleted"));
           router.replace("/library");
           return true;
         }}

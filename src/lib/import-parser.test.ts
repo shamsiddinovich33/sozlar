@@ -108,7 +108,7 @@ describe("validateImportOptions", () => {
         customTermSeparator: ";",
         cardSeparator: "semicolon",
       }),
-    ).toBe("Ajratuvchilar bir xil bo'lmasligi kerak");
+    ).toBe("validation.separatorsEqual");
   });
 });
 

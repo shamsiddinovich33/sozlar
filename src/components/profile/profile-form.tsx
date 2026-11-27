@@ -21,8 +21,12 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { profileSchema, type ProfileInput } from "@/lib/validators/profile";
+import { useTranslations } from "next-intl";
 
 export function ProfileForm({ defaults }: { defaults: ProfileInput }) {
+  const t = useTranslations("profile");
+  const ta = useTranslations("auth");
+  const tc = useTranslations("common");
   const router = useRouter();
   const [formError, setFormError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -36,7 +40,7 @@ export function ProfileForm({ defaults }: { defaults: ProfileInput }) {
     startTransition(async () => {
       const result = await updateProfile(values);
       if (result.ok) {
-        toast.success("Profil saqlandi");
+        toast.success(t("saved"));
         form.reset(values);
         router.refresh();
         return;
@@ -57,7 +61,7 @@ export function ProfileForm({ defaults }: { defaults: ProfileInput }) {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Ism</FormLabel>
+              <FormLabel>{ta("name")}</FormLabel>
               <FormControl>
                 <Input autoComplete="name" {...field} />
               </FormControl>
@@ -70,11 +74,11 @@ export function ProfileForm({ defaults }: { defaults: ProfileInput }) {
           name="username"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Foydalanuvchi nomi</FormLabel>
+              <FormLabel>{ta("username")}</FormLabel>
               <FormControl>
                 <Input autoComplete="username" autoCapitalize="none" {...field} />
               </FormControl>
-              <FormDescription>Lotin harflari, raqamlar va _ belgisi</FormDescription>
+              <FormDescription>{ta("usernameHint")}</FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -84,7 +88,7 @@ export function ProfileForm({ defaults }: { defaults: ProfileInput }) {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{ta("email")}</FormLabel>
               <FormControl>
                 <Input type="email" autoComplete="email" {...field} />
               </FormControl>
@@ -95,7 +99,7 @@ export function ProfileForm({ defaults }: { defaults: ProfileInput }) {
         <div>
           <Button type="submit" disabled={isPending || !form.formState.isDirty}>
             {isPending && <Loader2 className="animate-spin" aria-hidden />}
-            Saqlash
+            {tc("save")}
           </Button>
         </div>
       </form>

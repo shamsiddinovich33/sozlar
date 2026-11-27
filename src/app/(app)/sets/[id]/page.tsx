@@ -10,17 +10,19 @@ import { VisibilityIcon } from "@/components/sets/visibility-icon";
 import { LIMITS } from "@/lib/limits";
 import { loadSetPage } from "@/lib/queries/viewer-page";
 import { cn } from "@/lib/utils";
+import { getTranslations } from "next-intl/server";
 
 type SetPageProps = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: SetPageProps): Promise<Metadata> {
   const result = await loadSetPage(params);
-  return { title: result.status === "ok" ? result.set.title : "Himoyalangan to'plam" };
+  const t = await getTranslations("set");
+  return { title: result.status === "ok" ? result.set.title : t("protectedMeta") };
 }
 
 const MODES = [
-  { slug: "flashcards", label: "Flashcards", icon: Layers },
-  { slug: "learn", label: "O'rganish", icon: BrainCircuit },
+  { slug: "flashcards", icon: Layers },
+  { slug: "learn", icon: BrainCircuit },
 ] as const;
 
 export default async function SetPage({ params }: SetPageProps) {
@@ -30,6 +32,8 @@ export default async function SetPage({ params }: SetPageProps) {
   }
 
   const { set } = result;
+  const t = await getTranslations("set");
+  const tc = await getTranslations("common");
   const canStudy = set.cards.length >= LIMITS.minCardsToStudy;
 
   return (
@@ -53,19 +57,23 @@ export default async function SetPage({ params }: SetPageProps) {
               />
               <span>{set.owner.username ?? set.owner.name}</span>
               <span aria-hidden>·</span>
-              <span>{set.cards.length} ta atama</span>
+              <span>{tc("terms", { count: set.cards.length })}</span>
             </p>
             {set.copiedFrom && (
               <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
                 <Copy className="size-4" aria-hidden />
                 <span>
-                  Asl to&apos;plam:{" "}
-                  <Link
-                    href={`/sets/${set.copiedFrom.id}`}
-                    className="font-semibold text-brand-text hover:underline"
-                  >
-                    {set.copiedFrom.title}
-                  </Link>
+                  {t.rich("source", {
+                    title: set.copiedFrom.title,
+                    link: (chunks) => (
+                      <Link
+                        href={`/sets/${set.copiedFrom?.id}`}
+                        className="font-semibold text-brand-text hover:underline"
+                      >
+                        {chunks}
+                      </Link>
+                    ),
+                  })}
                   {set.copiedFrom.ownerName && <> · {set.copiedFrom.ownerName}</>}
                 </span>
               </p>
@@ -82,8 +90,8 @@ export default async function SetPage({ params }: SetPageProps) {
           />
         </div>
 
-        <nav aria-label="O'qish rejimlari" className="grid grid-cols-2 gap-3 sm:max-w-md">
-          {MODES.map(({ slug, label, icon: Icon }) => {
+        <nav aria-label={t("studyModes")} className="grid grid-cols-2 gap-3 sm:max-w-md">
+          {MODES.map(({ slug, icon: Icon }) => {
             const className = cn(
               "flex items-center justify-center gap-2 rounded-xl bg-card px-4 py-4 font-semibold shadow-sm ring-2 ring-transparent transition-all",
               canStudy
@@ -93,7 +101,7 @@ export default async function SetPage({ params }: SetPageProps) {
             const content = (
               <>
                 <Icon className="size-5 text-brand-text" aria-hidden />
-                {label}
+                {t(slug)}
               </>
             );
             return canStudy ? (
@@ -109,8 +117,7 @@ export default async function SetPage({ params }: SetPageProps) {
         </nav>
         {!canStudy && (
           <p className="text-sm text-muted-foreground">
-            O&apos;rganishni boshlash uchun to&apos;plamda kamida {LIMITS.minCardsToStudy} ta karta
-            bo&apos;lishi kerak.
+            {t("minCards", { min: LIMITS.minCardsToStudy })}
             {set.isOwner && (
               <>
                 {" "}
@@ -118,7 +125,7 @@ export default async function SetPage({ params }: SetPageProps) {
                   href={`/sets/${set.id}/edit`}
                   className="font-semibold text-brand-text hover:underline"
                 >
-                  Karta qo&apos;shish
+                  {t("addCards")}
                 </Link>
               </>
             )}

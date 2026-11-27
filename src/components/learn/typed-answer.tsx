@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { hintMask, maxHintLevel } from "@/lib/learning";
 import { LIMITS } from "@/lib/limits";
+import { useTranslations } from "next-intl";
 
 type TypedAnswerProps = {
   /** Expected answer (used only to build the hint mask) */
@@ -19,6 +20,7 @@ type TypedAnswerProps = {
 
 /** "Javobingiz" field with Ko'rsatma (hint), Bilmayman? and Javob berish, Quizlet-style. */
 export function TypedAnswer({ answer, hintLevel, onHint, onSubmit, onDontKnow }: TypedAnswerProps) {
+  const t = useTranslations("learn");
   const [value, setValue] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const inputId = useId();
@@ -48,7 +50,7 @@ export function TypedAnswer({ answer, hintLevel, onHint, onSubmit, onDontKnow }:
       {mask && (
         <p id={hintId} className="grid gap-1" aria-live="polite">
           <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-            Ko&apos;rsatma
+            {t("hint")}
           </span>
           <span aria-hidden className="flex flex-wrap gap-x-1.5 font-mono text-xl font-semibold">
             {mask.map((ch, i) =>
@@ -61,22 +63,20 @@ export function TypedAnswer({ answer, hintLevel, onHint, onSubmit, onDontKnow }:
               ),
             )}
           </span>
-          <span className="sr-only">
-            Javob {letters} ta harfdan iborat, boshlanishi: {revealed}
-          </span>
+          <span className="sr-only">{t("hintSr", { count: letters, start: revealed })}</span>
         </p>
       )}
 
       <div className="grid gap-2">
         <label htmlFor={inputId} className="text-sm font-semibold">
-          Javobingiz
+          {t("yourAnswerLabel")}
         </label>
         <Input
           id={inputId}
           ref={inputRef}
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="Javobni yozing"
+          placeholder={t("answerPlaceholder")}
           maxLength={LIMITS.fieldMax}
           autoComplete="off"
           autoCapitalize="none"
@@ -98,14 +98,14 @@ export function TypedAnswer({ answer, hintLevel, onHint, onSubmit, onDontKnow }:
           className="-ml-3"
         >
           <Lightbulb aria-hidden />
-          Ko&apos;rsatma
+          {t("hint")}
         </Button>
         <div className="ml-auto flex items-center gap-2">
           <Button type="button" variant="ghost" onClick={onDontKnow} className="text-brand-text">
-            Bilmayman?
+            {t("dontKnow")}
           </Button>
           <Button type="submit" disabled={!value.trim()}>
-            Javob berish
+            {t("submit")}
           </Button>
         </div>
       </div>

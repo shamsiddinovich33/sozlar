@@ -6,8 +6,10 @@ import { Moon, Sun } from "lucide-react";
 
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { useTranslations } from "next-intl";
 
 export function ThemeSetting() {
+  const t = useTranslations("profile");
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -15,14 +17,14 @@ export function ThemeSetting() {
 
   return (
     <RadioGroup
-      aria-label="Mavzu"
+      aria-label={t("theme")}
       value={value}
       onValueChange={setTheme}
       className="grid grid-cols-2 gap-3 sm:max-w-sm"
     >
       {[
-        { id: "dark", label: "Qorong'i", icon: Moon },
-        { id: "light", label: "Yorug'", icon: Sun },
+        { id: "dark", label: t("themeDark"), icon: Moon },
+        { id: "light", label: t("themeLight"), icon: Sun },
       ].map(({ id, label, icon: Icon }) => (
         <Label
           key={id}

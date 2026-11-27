@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 
 import { SetEditor } from "@/components/set-editor/set-editor";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = { title: "Yangi to'plam" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("editor"))("metaNew") };
+}
 
 export default function NewSetPage() {
   return (

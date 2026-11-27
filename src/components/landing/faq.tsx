@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 import {
   Accordion,
   AccordionContent,
@@ -5,36 +7,16 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const FAQ_ITEMS = [
-  {
-    q: "Lexa bepulmi?",
-    a: "Ha. Ro'yxatdan o'ting va cheklovsiz to'plamlar yarating, kartochkalar hamda aqlli o'rganish rejimidan foydalaning.",
-  },
-  {
-    q: "Aqlli o'rganish rejimi qanday ishlaydi?",
-    a: "Tizim har bir so'z bo'yicha javoblaringizni kuzatadi. Xato qilgan so'zlaringiz tez-tez, yaxshi bilgan so'zlaringiz esa kamroq takrorlanadi. So'zlar kichik guruhlarda asta-sekin qo'shiladi.",
-  },
-  {
-    q: "So'zlarni Excel yoki Google Docs'dan ko'chirsam bo'ladimi?",
-    a: "Albatta. Ommaviy import oynasiga matnni joylashtiring, ajratuvchini tanlang (Tab, vergul yoki o'zingizniki) va natijani darhol ko'ring. CSV fayl yuklash ham mumkin.",
-  },
-  {
-    q: "To'plamlarimni boshqalar ko'ra oladimi?",
-    a: "Buni o'zingiz hal qilasiz: to'plam hammaga ochiq, parol bilan himoyalangan yoki faqat siz uchun bo'lishi mumkin.",
-  },
-  {
-    q: "Telefonda ishlaydimi?",
-    a: "Ha. Lexa barcha qurilmalarga moslashgan: telefonda kartochkalarni surib (swipe) o'rganishingiz mumkin.",
-  },
-] as const;
+const FAQ_KEYS = ["free", "learn", "import", "privacy", "mobile"] as const;
 
 export function Faq() {
+  const t = useTranslations("landing.faq");
   return (
     <Accordion type="single" collapsible className="w-full">
-      {FAQ_ITEMS.map((item, i) => (
-        <AccordionItem key={item.q} value={`item-${i}`}>
-          <AccordionTrigger>{item.q}</AccordionTrigger>
-          <AccordionContent>{item.a}</AccordionContent>
+      {FAQ_KEYS.map((key) => (
+        <AccordionItem key={key} value={key}>
+          <AccordionTrigger>{t(`${key}.q`)}</AccordionTrigger>
+          <AccordionContent>{t(`${key}.a`)}</AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>

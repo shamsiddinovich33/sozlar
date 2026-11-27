@@ -8,19 +8,23 @@ import { AvatarUploader } from "@/components/profile/avatar-uploader";
 import { DeleteAccount } from "@/components/profile/delete-account";
 import { DevicesList, type DeviceItem } from "@/components/profile/devices-list";
 import { HardestWords } from "@/components/profile/hardest-words";
+import { LanguageSetting } from "@/components/profile/language-setting";
 import { PasswordForm } from "@/components/profile/password-form";
 import { ProfileForm } from "@/components/profile/profile-form";
 import { StatTiles } from "@/components/profile/stat-tiles";
 import { ThemeSetting } from "@/components/profile/theme-setting";
 import { auth } from "@/lib/auth";
 import { getCloudinaryConfig } from "@/lib/cloudinary";
-import { formatRelativeUz } from "@/lib/dates";
+import { formatRelative } from "@/lib/dates";
 import { listDeviceSessions } from "@/lib/device-sessions";
 import { getProfileAccount, getProfileStats } from "@/lib/queries/profile";
 import { requireUser } from "@/lib/session";
 import { describeUserAgent, formatLocation } from "@/lib/user-agent";
+import { getLocale, getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = { title: "Profil" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("profile"))("meta") };
+}
 
 function SettingsSection({
   id,
@@ -55,6 +59,11 @@ export default async function ProfilePage() {
     auth(),
   ]);
   if (!account) redirect("/login");
+  const [t, td, locale] = await Promise.all([
+    getTranslations("profile"),
+    getTranslations("profile.device"),
+    getLocale(),
+  ]);
 
   const currentId = session?.sessionId;
   const now = new Date();
@@ -63,11 +72,11 @@ export default async function ProfilePage() {
       const { browser, os, kind } = describeUserAgent(row.userAgent);
       return {
         id: row.id,
-        title: `${browser} · ${os}`,
+        title: `${browser ?? td("unknownBrowser")} · ${os ?? td("unknownOs")}`,
         kind,
         location: formatLocation(row.city, row.country),
-        signedIn: formatRelativeUz(row.createdAt, now),
-        lastSeen: formatRelativeUz(row.lastSeenAt, now),
+        signedIn: formatRelative(row.createdAt, locale, now),
+        lastSeen: formatRelative(row.lastSeenAt, locale, now),
         current: row.id === currentId,
       };
     })
@@ -90,7 +99,7 @@ export default async function ProfilePage() {
         </div>
       </header>
 
-      <section aria-label="Statistika" className="grid gap-4">
+      <section aria-label={t("stats")} className="grid gap-4">
         <StatTiles stats={stats} />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="min-w-0 rounded-xl bg-card p-5 shadow-sm">
@@ -110,9 +119,9 @@ export default async function ProfilePage() {
 
       <section aria-labelledby="settings-title" className="grid gap-4">
         <h2 id="settings-title" className="text-lg font-bold">
-          Sozlamalar
+          {t("settings")}
         </h2>
-        <SettingsSection id="settings-profile" title="Profil ma'lumotlari">
+        <SettingsSection id="settings-profile" title={t("profileInfo")}>
           <ProfileForm
             defaults={{
               name: account.name ?? "",
@@ -121,23 +130,26 @@ export default async function ProfilePage() {
             }}
           />
         </SettingsSection>
-        <SettingsSection id="settings-password" title="Parol">
+        <SettingsSection id="settings-password" title={t("password")}>
           <PasswordForm hasPassword={account.hasPassword} />
         </SettingsSection>
-        <SettingsSection
-          id="settings-devices"
-          title="Qurilmalar"
-          description="Akkauntingizga kirilgan qurilmalar. Tanimagan qurilmangizni chiqarib yuboring va parolingizni o'zgartiring."
-        >
+        <SettingsSection id="settings-devices" title={t("devices")} description={t("devicesText")}>
           <DevicesList devices={devices} currentTracked={!!currentId} />
         </SettingsSection>
-        <SettingsSection id="settings-theme" title="Mavzu">
+        <SettingsSection
+          id="settings-language"
+          title={t("language")}
+          description={t("languageText")}
+        >
+          <LanguageSetting />
+        </SettingsSection>
+        <SettingsSection id="settings-theme" title={t("theme")}>
           <ThemeSetting />
         </SettingsSection>
         <SettingsSection
           id="settings-danger"
-          title="Hisobni o'chirish"
-          description="Hisobingiz va undagi barcha ma'lumotlar butunlay o'chiriladi."
+          title={t("deleteAccount")}
+          description={t("deleteAccountText")}
         >
           <div>
             <DeleteAccount username={account.username ?? ""} hasPassword={account.hasPassword} />

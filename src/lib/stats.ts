@@ -96,9 +96,16 @@ export function hardestWords<T extends WordStat>(
 }
 
 /** "2 soat 5 daqiqa" / "12 daqiqa" / "0 daqiqa". */
-export function formatStudyTime(ms: number): string {
+const STUDY_TIME_UNITS = {
+  uz: { h: "soat", min: "daqiqa" },
+  ru: { h: "ч", min: "мин" },
+  en: { h: "h", min: "min" },
+} as const;
+
+export function formatStudyTime(ms: number, locale: keyof typeof STUDY_TIME_UNITS = "uz"): string {
   const totalMinutes = Math.floor(Math.max(0, ms) / 60_000);
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
-  return hours > 0 ? `${hours} soat ${minutes} daqiqa` : `${minutes} daqiqa`;
+  const unit = STUDY_TIME_UNITS[locale];
+  return hours > 0 ? `${hours} ${unit.h} ${minutes} ${unit.min}` : `${minutes} ${unit.min}`;
 }

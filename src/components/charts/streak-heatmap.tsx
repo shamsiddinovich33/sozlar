@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { UZ_WEEKDAYS_SHORT, formatDayUz, shortMonthUz } from "@/lib/dates";
+import { formatDay, shortMonth, weekdayShortByIndex } from "@/lib/dates";
 import { heatLevel, type HeatmapCell } from "@/lib/stats";
 import { cn } from "@/lib/utils";
+import { useLocale, useTranslations } from "next-intl";
 
 const LEVEL_CLASS = ["bg-heat-0", "bg-heat-1", "bg-heat-2", "bg-heat-3", "bg-heat-4"] as const;
 const CELL = 12;
@@ -22,6 +23,8 @@ export function StreakHeatmap({
   streak: number;
   activeDays: number;
 }) {
+  const t = useTranslations("charts");
+  const locale = useLocale();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<HoverState>(null);
   const cells = weeks.flat().filter((c): c is NonNullable<HeatmapCell> => c !== null);
@@ -35,7 +38,7 @@ export function StreakHeatmap({
   }, []);
 
   // Label a column where a new month starts; skip a label that would collide with the next one.
-  const months = weeks.map((week) => (week[0] ? shortMonthUz(week[0].day) : ""));
+  const months = weeks.map((week) => (week[0] ? shortMonth(week[0].day, locale) : ""));
   const starts = months.flatMap((m, i) => (i === 0 || m !== months[i - 1] ? [i] : []));
   const monthLabels = months.map((m, i) => {
     const at = starts.indexOf(i);
@@ -47,9 +50,9 @@ export function StreakHeatmap({
   return (
     <figure className="grid gap-3">
       <figcaption className="flex items-baseline justify-between gap-2">
-        <span className="font-bold">Faollik xaritasi</span>
+        <span className="font-bold">{t("heatmap")}</span>
         <span className="text-sm text-muted-foreground">
-          {activeDays} faol kun · seriya {streak} kun
+          {t("heatmapSummary", { active: activeDays, streak })}
         </span>
       </figcaption>
 
@@ -57,12 +60,12 @@ export function StreakHeatmap({
         ref={scrollerRef}
         tabIndex={0}
         role="region"
-        aria-label="Faollik xaritasi (gorizontal aylantiriladi)"
+        aria-label={t("heatmapScroll")}
         className="relative overflow-x-auto rounded-md pb-1 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
       >
         <div
           role="img"
-          aria-label={`So'nggi ${weeks.length} hafta: ${activeDays} kun faol bo'lgansiz, joriy seriya ${streak} kun`}
+          aria-label={t("heatmapLabel", { weeks: weeks.length, active: activeDays, streak })}
           className="inline-grid gap-y-1"
           style={{
             gridTemplateColumns: `1.75rem repeat(${weeks.length}, ${CELL}px)`,
@@ -83,7 +86,7 @@ export function StreakHeatmap({
           {Array.from({ length: 7 }, (_, row) => (
             <div key={row} className="contents">
               <span aria-hidden className="text-[10px] leading-3 text-muted-foreground">
-                {row % 2 === 0 ? UZ_WEEKDAYS_SHORT[row] : ""}
+                {row % 2 === 0 ? weekdayShortByIndex(row, locale) : ""}
               </span>
               {weeks.map((week, col) => {
                 const cell = week[row];
@@ -129,7 +132,8 @@ export function StreakHeatmap({
             )}
             style={{ left: hover.x, top: hover.y - 6 }}
           >
-            <span className="font-semibold">{hover.count} ta javob</span> · {formatDayUz(hover.day)}
+            <span className="font-semibold">{t("answers", { count: hover.count })}</span> ·{" "}
+            {formatDay(hover.day, locale)}
           </div>
         )}
       </div>
@@ -138,20 +142,20 @@ export function StreakHeatmap({
         aria-hidden
         className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground"
       >
-        Kam
+        {t("less")}
         {LEVEL_CLASS.map((cls) => (
           <span key={cls} className={cn("size-3 rounded-[3px]", cls)} />
         ))}
-        Ko&apos;p
+        {t("more")}
       </div>
 
       <table className="sr-only">
-        <caption>Faol kunlar va javoblar soni</caption>
+        <caption>{t("heatmapCaption")}</caption>
         <tbody>
           {active.map((c) => (
             <tr key={c.day}>
-              <td>{formatDayUz(c.day)}</td>
-              <td>{c.count} ta javob</td>
+              <td>{formatDay(c.day, locale)}</td>
+              <td>{t("answers", { count: c.count })}</td>
             </tr>
           ))}
         </tbody>

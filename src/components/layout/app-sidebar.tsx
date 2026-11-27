@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 import { LexaMark } from "@/components/brand/lexa-mark";
@@ -13,6 +14,7 @@ import { cn } from "@/lib/utils";
 
 export function AppSidebar({ defaultCollapsed }: { defaultCollapsed: boolean }) {
   const pathname = usePathname();
+  const t = useTranslations("nav");
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
 
   function toggle() {
@@ -32,7 +34,7 @@ export function AppSidebar({ defaultCollapsed }: { defaultCollapsed: boolean }) 
         {collapsed ? (
           <Link
             href="/dashboard"
-            aria-label="Lexa — bosh sahifa"
+            aria-label={t("homeLink")}
             className="grid size-10 place-items-center rounded-lg"
           >
             <LexaMark className="size-8 text-logo" />
@@ -42,7 +44,7 @@ export function AppSidebar({ defaultCollapsed }: { defaultCollapsed: boolean }) 
         )}
       </div>
 
-      <nav aria-label="Asosiy menyu" className="flex-1 px-3 py-2">
+      <nav aria-label={t("main")} className="flex-1 px-3 py-2">
         <ul className="grid gap-1">
           {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
             const active = isNavActive(pathname, href);
@@ -51,7 +53,7 @@ export function AppSidebar({ defaultCollapsed }: { defaultCollapsed: boolean }) 
                 <Link
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  title={collapsed ? label : undefined}
+                  title={collapsed ? t(label) : undefined}
                   className={cn(
                     "flex h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold transition-colors duration-150",
                     collapsed && "justify-center px-0",
@@ -64,7 +66,7 @@ export function AppSidebar({ defaultCollapsed }: { defaultCollapsed: boolean }) 
                     className={cn("size-5 shrink-0", active && "text-brand-text")}
                     aria-hidden
                   />
-                  <span className={cn(collapsed && "sr-only")}>{label}</span>
+                  <span className={cn(collapsed && "sr-only")}>{t(label)}</span>
                 </Link>
               </li>
             );
@@ -76,7 +78,7 @@ export function AppSidebar({ defaultCollapsed }: { defaultCollapsed: boolean }) 
         <button
           type="button"
           onClick={toggle}
-          aria-label={collapsed ? "Menyuni kengaytirish" : "Menyuni yig'ish"}
+          aria-label={collapsed ? t("expand") : t("collapse")}
           aria-expanded={!collapsed}
           className={cn(
             "flex h-10 w-full cursor-pointer items-center gap-3 rounded-lg px-3 text-sm text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground",
@@ -88,7 +90,7 @@ export function AppSidebar({ defaultCollapsed }: { defaultCollapsed: boolean }) 
           ) : (
             <>
               <PanelLeftClose className="size-5" aria-hidden />
-              Yig&apos;ish
+              {t("collapseShort")}
             </>
           )}
         </button>

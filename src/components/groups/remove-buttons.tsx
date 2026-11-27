@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { removeMember, removeSetFromGroup } from "@/app/(app)/groups/actions";
 import { ConfirmDialog } from "@/components/sets/confirm-dialog";
 import type { ActionResult } from "@/types/actions";
+import { useTranslations } from "next-intl";
 
 const ICON_BUTTON =
   "grid size-9 shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-error-text focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none";
@@ -27,6 +28,7 @@ function RemoveButton({
   action: () => Promise<ActionResult<null>>;
   success: string;
 }) {
+  const t = useTranslations("groups");
   const router = useRouter();
   const [open, setOpen] = useState(false);
   return (
@@ -45,7 +47,7 @@ function RemoveButton({
         onOpenChange={setOpen}
         title={title}
         description={description}
-        confirmLabel="Olib tashlash"
+        confirmLabel={t("remove")}
         onConfirm={async () => {
           const result = await action();
           if (!result.ok) {
@@ -70,14 +72,15 @@ export function RemoveGroupSetButton({
   setId: string;
   title: string;
 }) {
+  const t = useTranslations("groups");
   return (
     <RemoveButton
-      label={`"${title}" to'plamini guruhdan olib tashlash`}
+      label={t("removeSetLabel", { title })}
       icon={<X className="size-4" aria-hidden />}
-      title="To'plamni guruhdan olib tashlash"
-      description={`"${title}" guruhdan olib tashlanadi. To'plamning o'zi o'chmaydi.`}
+      title={t("removeSetTitle")}
+      description={t("removeSetText", { title })}
       action={() => removeSetFromGroup({ groupId, setId })}
-      success="To'plam guruhdan olib tashlandi"
+      success={t("setRemoved")}
     />
   );
 }
@@ -91,14 +94,15 @@ export function RemoveMemberButton({
   userId: string;
   name: string;
 }) {
+  const t = useTranslations("groups");
   return (
     <RemoveButton
-      label={`${name}ni guruhdan chiqarish`}
+      label={t("removeMemberLabel", { name })}
       icon={<UserMinus className="size-4" aria-hidden />}
-      title="A'zoni guruhdan chiqarish"
-      description={`${name} guruhdan chiqariladi va u qo'shgan to'plamlar ham olib tashlanadi.`}
+      title={t("removeMemberTitle")}
+      description={t("removeMemberText", { name })}
       action={() => removeMember({ groupId, userId })}
-      success="A'zo guruhdan chiqarildi"
+      success={t("memberRemoved")}
     />
   );
 }

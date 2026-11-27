@@ -36,7 +36,7 @@ export async function unlockSet(setId: unknown, input: unknown): Promise<ActionR
     const { password } = unlockSetSchema.parse(input);
 
     const { success } = await setUnlockLimiter.limit(`${userId}:${id}`);
-    if (!success) throw new ActionError("Juda ko'p urinish. Birozdan so'ng qayta urinib ko'ring");
+    if (!success) throw new ActionError("errors.tooManyAttempts");
 
     const set = await db.set.findUnique({
       where: { id },
@@ -46,7 +46,7 @@ export async function unlockSet(setId: unknown, input: unknown): Promise<ActionR
       throw new ActionError(ACTION_ERRORS.notFound);
     }
     if (!(await verifyPassword(password, set.passwordHash))) {
-      throw new ActionError("Parol noto'g'ri");
+      throw new ActionError("errors.passwordWrong");
     }
 
     (await cookies()).set(unlockCookieName(id), signUnlockToken(getAuthSecret(), id, userId), {

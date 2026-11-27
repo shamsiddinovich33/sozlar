@@ -5,6 +5,7 @@ import { Loader2 } from "lucide-react";
 
 import { googleSignInAction } from "@/app/(auth)/actions";
 import { Button } from "@/components/ui/button";
+import { useTranslations } from "next-intl";
 
 function GoogleIcon() {
   return (
@@ -45,16 +46,11 @@ function SubmitButton({ label }: { label: string }) {
   );
 }
 
-export function GoogleButton({
-  callbackUrl,
-  label = "Google orqali davom etish",
-}: {
-  callbackUrl?: string;
-  label?: string;
-}) {
+export function GoogleButton({ callbackUrl, label }: { callbackUrl?: string; label?: string }) {
+  const t = useTranslations("auth");
   return (
     <form action={googleSignInAction.bind(null, callbackUrl)}>
-      <SubmitButton label={label} />
+      <SubmitButton label={label ?? t("google")} />
     </form>
   );
 }

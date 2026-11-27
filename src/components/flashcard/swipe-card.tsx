@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { motion, useMotionValue, useTransform, type PanInfo } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 const SWIPE_THRESHOLD = 110;
 
@@ -15,6 +16,7 @@ type SwipeCardProps = {
 
 /** Horizontal swipe wrapper with "Bilaman" / "Bilmayman" hints. Each card gets its own offset. */
 export function SwipeCard({ disabled, onSwipe, onDragStart, children }: SwipeCardProps) {
+  const t = useTranslations("flashcards");
   const x = useMotionValue(0);
   const knownOpacity = useTransform(x, [20, SWIPE_THRESHOLD], [0, 1]);
   const unknownOpacity = useTransform(x, [-SWIPE_THRESHOLD, -20], [1, 0]);
@@ -46,14 +48,14 @@ export function SwipeCard({ disabled, onSwipe, onDragStart, children }: SwipeCar
         style={{ opacity: knownOpacity }}
         className="pointer-events-none absolute top-4 left-4 rounded-lg border-2 border-success px-3 py-1 font-bold text-success-text"
       >
-        Bilaman
+        {t("know")}
       </motion.span>
       <motion.span
         aria-hidden
         style={{ opacity: unknownOpacity }}
         className="pointer-events-none absolute top-4 right-28 rounded-lg border-2 border-error px-3 py-1 font-bold text-error-text"
       >
-        Bilmayman
+        {t("dontKnow")}
       </motion.span>
     </motion.div>
   );

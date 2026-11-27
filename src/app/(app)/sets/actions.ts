@@ -6,7 +6,7 @@ import { Prisma, Visibility } from "@prisma/client";
 import { ActionError, requireUserId, runAction } from "@/lib/action";
 import { db } from "@/lib/db";
 import { parseImport, validateImportOptions } from "@/lib/import-parser";
-import { LIMITS } from "@/lib/limits";
+import { DEFAULT_SET_TITLE, LIMITS } from "@/lib/limits";
 import { hashPassword } from "@/lib/password";
 import { getOwnedSetOrThrow } from "@/lib/queries/owned-set";
 import type { SavedCard } from "@/lib/set-sync";
@@ -18,8 +18,15 @@ import {
   type CardInput,
 } from "@/lib/validators/set";
 import type { ActionResult } from "@/types/actions";
+import { msg } from "@/i18n/message";
+import { translate } from "@/i18n/server";
 
-const TOO_MANY_CARDS = `Bitta to'plamda ${LIMITS.cardsPerSet} tadan ortiq karta bo'lishi mumkin emas`;
+/** The validator fills an empty title with the Uzbek default; use the viewer's language. */
+async function localTitle(title: string): Promise<string> {
+  return title === DEFAULT_SET_TITLE ? translate("editor.untitled") : title;
+}
+
+const TOO_MANY_CARDS = msg("errors.tooManyCards", { max: LIMITS.cardsPerSet });
 
 async function assertCardLimit(tx: Prisma.TransactionClient, setId: string): Promise<void> {
   const count = await tx.card.count({ where: { setId } });
@@ -50,7 +57,11 @@ export async function createSet(input: unknown): Promise<ActionResult<{ id: stri
     const data = saveSetSchema.parse(input);
     return db.$transaction(async (tx) => {
       const set = await tx.set.create({
-        data: { ownerId: userId, title: data.title, description: data.description },
+        data: {
+          ownerId: userId,
+          title: await localTitle(data.title),
+          description: data.description,
+        },
         select: { id: true },
       });
       await tx.card.createMany({
@@ -74,7 +85,7 @@ export async function saveSet(setId: unknown, input: unknown): Promise<ActionRes
       await getOwnedSetOrThrow(id, userId, { id: true }, tx);
       await tx.set.update({
         where: { id },
-        data: { title: data.title, description: data.description },
+        data: { title: await localTitle(data.title), description: data.description },
       });
       if (data.deleteIds.length > 0) {
         await tx.card.deleteMany({ where: { setId: id, id: { in: data.deleteIds } } });
@@ -106,7 +117,7 @@ export async function importCards(
     const optionsError = validateImportOptions(options);
     if (optionsError) throw new ActionError(optionsError);
     const parsed = parseImport(text, options);
-    if (parsed.cards.length === 0) throw new ActionError("Import qilish uchun to'g'ri qator yo'q");
+    if (parsed.cards.length === 0) throw new ActionError("errors.nothingToImport");
 
     const cards = await db.$transaction(async (tx) => {
       await getOwnedSetOrThrow(id, userId, { id: true }, tx);
@@ -152,7 +163,7 @@ export async function updateVisibility(
     if (data.visibility === Visibility.PASSWORD) {
       if (data.password) passwordHash = await hashPassword(data.password);
       else if (set.passwordHash) passwordHash = set.passwordHash;
-      else throw new ActionError(`Parol kamida ${LIMITS.setPasswordMin} ta belgi bo'lishi kerak`);
+      else throw new ActionError(msg("validation.setPasswordMin", { min: LIMITS.setPasswordMin }));
     }
 
     const allowCopy = data.allowCopy ?? false;

@@ -125,3 +125,61 @@ export function formatRelativeUz(date: Date, now: Date = new Date()): string {
   if (days < 7) return `${days} kun oldin`;
   return formatDayUz(toDayKey(date));
 }
+
+/** Interface languages these helpers format for (kept in sync with src/i18n/config.ts). */
+export type DateLocale = "uz" | "ru" | "en";
+
+const INTL_TAGS: Record<Exclude<DateLocale, "uz">, string> = { ru: "ru-RU", en: "en-US" };
+
+/** Noon UTC on the given day, so time zones never shift the calendar date. */
+function dayDate(dayKey: string): Date {
+  return new Date(`${dayKey}T12:00:00Z`);
+}
+
+/** "22-oktabr" / "22 октября" / "October 22" for a "YYYY-MM-DD" day key. */
+export function formatDay(dayKey: string, locale: DateLocale): string {
+  if (locale === "uz") return formatDayUz(dayKey);
+  return new Intl.DateTimeFormat(INTL_TAGS[locale], {
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  }).format(dayDate(dayKey));
+}
+
+/** Short weekday ("Du" / "пн" / "Mon") for a day key. */
+export function weekdayShort(dayKey: string, locale: DateLocale): string {
+  if (locale === "uz") return UZ_WEEKDAYS_SHORT[weekdayOf(dayKey)] ?? "";
+  return new Intl.DateTimeFormat(INTL_TAGS[locale], { weekday: "short", timeZone: "UTC" }).format(
+    dayDate(dayKey),
+  );
+}
+
+/** Short weekday by index, Monday first (heatmap row labels). */
+export function weekdayShortByIndex(index: number, locale: DateLocale): string {
+  // 2024-01-01 was a Monday.
+  return weekdayShort(addDays("2024-01-01", index), locale);
+}
+
+/** Short month ("okt" / "окт." / "Oct") for heatmap labels. */
+export function shortMonth(dayKey: string, locale: DateLocale): string {
+  if (locale === "uz") return shortMonthUz(dayKey);
+  return new Intl.DateTimeFormat(INTL_TAGS[locale], { month: "short", timeZone: "UTC" }).format(
+    dayDate(dayKey),
+  );
+}
+
+/** Relative time ("5 daqiqa oldin" / "5 минут назад" / "5 minutes ago"), a date for old ones. */
+export function formatRelative(date: Date, locale: DateLocale, now: Date = new Date()): string {
+  if (locale === "uz") return formatRelativeUz(date, now);
+  const rtf = new Intl.RelativeTimeFormat(INTL_TAGS[locale], { numeric: "auto" });
+  const minutes = Math.floor((now.getTime() - date.getTime()) / 60_000);
+  if (minutes < 1) return rtf.format(0, "second");
+  if (minutes < 60) return rtf.format(-minutes, "minute");
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return rtf.format(-hours, "hour");
+  const days = Math.round(
+    (Date.parse(toDayKey(now)) - Date.parse(toDayKey(date))) / (24 * 60 * 60 * 1000),
+  );
+  if (days < 7) return rtf.format(-Math.max(1, days), "day");
+  return formatDay(toDayKey(date), locale);
+}

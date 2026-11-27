@@ -50,11 +50,11 @@ export async function copySet(setId: unknown): Promise<ActionResult<{ id: string
     const { decision, set: access } = await getSetAccess(id, userId);
     if (!access || decision === "not_found") throw new ActionError(ACTION_ERRORS.notFound);
     if (!canCopySet(access, userId, decision)) {
-      throw new ActionError("Muallif bu to'plamdan nusxa olishga ruxsat bermagan");
+      throw new ActionError("errors.copyNotAllowed");
     }
 
     const { success } = await setCopyLimiter.limit(userId);
-    if (!success) throw new ActionError("Juda ko'p nusxa. Birozdan so'ng qayta urinib ko'ring");
+    if (!success) throw new ActionError("errors.tooManyCopies");
 
     const source = await db.set.findUnique({
       where: { id },

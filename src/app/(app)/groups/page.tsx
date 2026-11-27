@@ -5,28 +5,27 @@ import { Crown, UsersRound } from "lucide-react";
 import { CreateGroupDialog } from "@/components/groups/create-group-dialog";
 import { getUserGroups } from "@/lib/queries/groups";
 import { requireUser } from "@/lib/session";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = { title: "O'quv guruhlari" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("groups"))("meta") };
+}
 
 export default async function GroupsPage() {
   const user = await requireUser();
   const groups = await getUserGroups(user.id);
+  const t = await getTranslations("groups");
 
   if (groups.length === 0) {
     return (
       <div className="grid grid-cols-1 gap-6">
-        <h1 className="text-2xl font-bold sm:text-3xl">O&apos;quv guruhlari</h1>
+        <h1 className="text-2xl font-bold sm:text-3xl">{t("title")}</h1>
         <section className="mx-auto grid max-w-md justify-items-center gap-5 py-12 text-center">
           <span className="grid size-24 place-items-center rounded-3xl bg-brand/15 text-brand-text">
             <UsersRound className="size-12" aria-hidden />
           </span>
-          <h2 className="text-xl font-bold text-balance sm:text-2xl">
-            O&apos;quv guruhingizni yarating va kartochkalarni birga o&apos;rganing
-          </h2>
-          <p className="text-muted-foreground">
-            To&apos;plamlarni guruhga qo&apos;shing, do&apos;stlaringizni havola orqali taklif
-            qiling va bir-biringizning natijalarini kuzating.
-          </p>
+          <h2 className="text-xl font-bold text-balance sm:text-2xl">{t("emptyTitle")}</h2>
+          <p className="text-muted-foreground">{t("emptyText")}</p>
           <CreateGroupDialog size="lg" />
         </section>
       </div>
@@ -36,7 +35,7 @@ export default async function GroupsPage() {
   return (
     <div className="grid grid-cols-1 gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold sm:text-3xl">O&apos;quv guruhlari</h1>
+        <h1 className="text-2xl font-bold sm:text-3xl">{t("title")}</h1>
         <CreateGroupDialog />
       </div>
       <ul className="grid gap-3 sm:grid-cols-2">
@@ -51,12 +50,12 @@ export default async function GroupsPage() {
                 {group.role === "OWNER" && (
                   <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-accent-yellow/15 px-2 py-0.5 text-xs font-semibold text-amber-700 dark:text-accent-yellow">
                     <Crown className="size-3" aria-hidden />
-                    Ega
+                    {t("owner")}
                   </span>
                 )}
               </span>
               <span className="text-sm text-muted-foreground">
-                {group.memberCount} a&apos;zo · {group.setCount} ta to&apos;plam
+                {t("counts", { members: group.memberCount, sets: group.setCount })}
               </span>
             </Link>
           </li>

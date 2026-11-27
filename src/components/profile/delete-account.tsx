@@ -16,6 +16,8 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useTranslations } from "next-intl";
+import { useMessage } from "@/i18n/use-message";
 
 export function DeleteAccount({
   username,
@@ -24,6 +26,9 @@ export function DeleteAccount({
   username: string;
   hasPassword: boolean;
 }) {
+  const t = useTranslations("profile");
+  const tc = useTranslations("common");
+  const message = useMessage();
   const [open, setOpen] = useState(false);
   const [confirmUsername, setConfirmUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -35,16 +40,13 @@ export function DeleteAccount({
     <>
       <Button variant="destructive" onClick={() => setOpen(true)}>
         <Trash2 aria-hidden />
-        Hisobni o&apos;chirish
+        {t("deleteAccount")}
       </Button>
       <Dialog open={open} onOpenChange={(next) => !isPending && setOpen(next)}>
         <DialogContent role="alertdialog">
           <DialogHeader>
-            <DialogTitle>Hisobni o&apos;chirish</DialogTitle>
-            <DialogDescription>
-              Barcha to&apos;plamlaringiz, kartalaringiz va natijalaringiz butunlay
-              o&apos;chiriladi. Bu amalni ortga qaytarib bo&apos;lmaydi.
-            </DialogDescription>
+            <DialogTitle>{t("deleteAccount")}</DialogTitle>
+            <DialogDescription>{t("deleteDialogText")}</DialogDescription>
           </DialogHeader>
           <form
             className="grid gap-4"
@@ -60,7 +62,10 @@ export function DeleteAccount({
           >
             <div className="grid gap-2">
               <Label htmlFor="confirm-username">
-                Tasdiqlash uchun <span className="font-mono font-bold">{username}</span> deb yozing
+                {t.rich("confirmUsername", {
+                  username,
+                  b: (chunks) => <span className="font-mono font-bold">{chunks}</span>,
+                })}
               </Label>
               <Input
                 id="confirm-username"
@@ -72,7 +77,7 @@ export function DeleteAccount({
             </div>
             {hasPassword && (
               <div className="grid gap-2">
-                <Label htmlFor="delete-password">Parol</Label>
+                <Label htmlFor="delete-password">{t("password")}</Label>
                 <PasswordInput
                   id="delete-password"
                   value={password}
@@ -83,7 +88,7 @@ export function DeleteAccount({
             )}
             {error && (
               <p role="alert" className="text-sm text-error-text">
-                {error}
+                {message(error)}
               </p>
             )}
             <DialogFooter>
@@ -93,11 +98,11 @@ export function DeleteAccount({
                 onClick={() => setOpen(false)}
                 disabled={isPending}
               >
-                Bekor qilish
+                {tc("cancel")}
               </Button>
               <Button type="submit" variant="destructive" disabled={!ready || isPending}>
                 {isPending && <Loader2 className="animate-spin" aria-hidden />}
-                Butunlay o&apos;chirish
+                {t("deleteForever")}
               </Button>
             </DialogFooter>
           </form>

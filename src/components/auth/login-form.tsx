@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { loginSchema, type LoginInput } from "@/lib/validators/auth";
+import { useTranslations } from "next-intl";
 
 type LoginFormProps = {
   callbackUrl?: string;
@@ -36,6 +37,7 @@ export function LoginForm({
   canResetPassword = false,
   notice,
 }: LoginFormProps) {
+  const t = useTranslations("auth");
   const [formError, setFormError] = useState<string | null>(initialError ?? null);
   const [isPending, startTransition] = useTransition();
 
@@ -73,12 +75,12 @@ export function LoginForm({
           name="identifier"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email yoki foydalanuvchi nomi</FormLabel>
+              <FormLabel>{t("identifier")}</FormLabel>
               <FormControl>
                 <Input
                   autoComplete="username"
                   autoCapitalize="none"
-                  placeholder="ali@example.com"
+                  placeholder={t("emailPlaceholder")}
                   {...field}
                 />
               </FormControl>
@@ -92,13 +94,13 @@ export function LoginForm({
           render={({ field }) => (
             <FormItem>
               <div className="flex items-center justify-between gap-2">
-                <FormLabel>Parol</FormLabel>
+                <FormLabel>{t("password")}</FormLabel>
                 {canResetPassword && (
                   <Link
                     href="/forgot-password"
                     className="text-sm font-semibold text-brand-text hover:underline"
                   >
-                    Parolni unutdingizmi?
+                    {t("forgot")}
                   </Link>
                 )}
               </div>
@@ -111,7 +113,7 @@ export function LoginForm({
         />
         <Button type="submit" size="lg" className="mt-2 w-full" disabled={isPending}>
           {isPending && <Loader2 className="animate-spin" aria-hidden />}
-          Kirish
+          {t("signIn")}
         </Button>
       </form>
     </Form>
