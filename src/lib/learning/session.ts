@@ -204,6 +204,27 @@ export function progressPercent(
   return Math.round((credit / cards.length) * 100);
 }
 
+/**
+ * Progress over `total` cards from the saved progress rows (cards without a row count as 0):
+ * how many are mastered and the overall percentage with partial credit.
+ */
+export function summarizeProgress(
+  rows: readonly Pick<CardProgressState, "box" | "streak" | "mastery">[],
+  total: number,
+): { mastered: number; percent: number } {
+  if (total <= 0) return { mastered: 0, percent: 0 };
+  let credit = 0;
+  let mastered = 0;
+  for (const row of rows) {
+    credit += cardCredit(row);
+    if (row.mastery === "MASTERED") mastered += 1;
+  }
+  return {
+    mastered: Math.min(mastered, total),
+    percent: Math.round((Math.min(credit, total) / total) * 100),
+  };
+}
+
 /** Session progress, 0–100: partial mastery credit, or cards finished in a review round. */
 export function sessionPercent(session: LearnSession): number {
   if (session.cardIds.length === 0) return 100;

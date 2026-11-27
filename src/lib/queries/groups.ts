@@ -1,10 +1,10 @@
 import "server-only";
 
 import { cache } from "react";
-import { Mastery, type GroupRole } from "@prisma/client";
+import type { GroupRole } from "@prisma/client";
 
 import { db } from "@/lib/db";
-import { groupProgressPercent } from "@/lib/groups";
+import { summarizeProgress } from "@/lib/learning";
 import type { SetOwner, SetSummary } from "@/types/sets";
 
 export type GroupListItem = {
@@ -44,7 +44,8 @@ export type GroupMemberItem = {
   image: string | null;
   role: GroupRole;
   masteredCount: number;
-  masteredPercent: number;
+  /** Overall progress with partial credit, 0–100 */
+  progressPercent: number;
 };
 
 export type GroupDetail = {
@@ -103,19 +104,15 @@ export const getGroupForMember = cache(
     const setIds = group.sets.map((s) => s.set.id);
     const memberIds = group.members.map((m) => m.user.id);
     const totalCards = group.sets.reduce((sum, s) => sum + s.set._count.cards, 0);
-    const mastered =
+    // At most 15 members, so reading their progress rows for the group's sets stays small.
+    const progressRows =
       setIds.length === 0
         ? []
-        : await db.cardProgress.groupBy({
-            by: ["userId"],
-            where: {
-              userId: { in: memberIds },
-              mastery: Mastery.MASTERED,
-              card: { setId: { in: setIds } },
-            },
-            _count: { _all: true },
+        : await db.cardProgress.findMany({
+            where: { userId: { in: memberIds }, card: { setId: { in: setIds } } },
+            select: { userId: true, box: true, streak: true, mastery: true },
           });
-    const masteredByUser = new Map(mastered.map((m) => [m.userId, m._count._all]));
+    const byUser = Map.groupBy(progressRows, (r) => r.userId);
 
     return {
       id: group.id,
@@ -135,15 +132,15 @@ export const getGroupForMember = cache(
         addedBy: { name: addedBy.name, username: addedBy.username, image: addedBy.image },
       })),
       members: group.members.map(({ role, user }) => {
-        const masteredCount = masteredByUser.get(user.id) ?? 0;
+        const { mastered, percent } = summarizeProgress(byUser.get(user.id) ?? [], totalCards);
         return {
           userId: user.id,
           name: user.name,
           username: user.username,
           image: user.image,
           role,
-          masteredCount,
-          masteredPercent: groupProgressPercent(masteredCount, totalCards),
+          masteredCount: mastered,
+          progressPercent: percent,
         };
       }),
     };

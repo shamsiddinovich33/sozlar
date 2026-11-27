@@ -1,11 +1,10 @@
 import "server-only";
 
 import type { Prisma } from "@prisma/client";
-import { Mastery } from "@prisma/client";
 
 import { db } from "@/lib/db";
 import { setVisibleTo } from "@/lib/queries/visibility";
-import { masteryPercent } from "@/lib/progress";
+import { summarizeProgress } from "@/lib/learning";
 import type { LibrarySearch } from "@/lib/validators/library";
 import type { ContinueSet, SetSummary } from "@/types/sets";
 
@@ -56,31 +55,26 @@ async function getLastStudied(userId: string, take: number): Promise<Map<string,
   return map;
 }
 
-/** Recently studied sets with the share of cards the user has mastered. */
+/** Recently studied sets with the user's progress (mastered words and overall percent). */
 export async function getContinueSets(userId: string, take = 8): Promise<ContinueSet[]> {
   const lastStudied = await getLastStudied(userId, take);
   const ids = [...lastStudied.keys()];
   if (ids.length === 0) return [];
 
-  const [rows, masteredRows] = await Promise.all([
+  const [rows, progressRows] = await Promise.all([
     db.set.findMany({ where: { id: { in: ids }, ...visibleTo(userId) }, select: summarySelect }),
-    db.card.groupBy({
-      by: ["setId"],
-      where: { setId: { in: ids }, progress: { some: { userId, mastery: Mastery.MASTERED } } },
-      _count: { _all: true },
+    db.cardProgress.findMany({
+      where: { userId, card: { setId: { in: ids } } },
+      select: { box: true, streak: true, mastery: true, card: { select: { setId: true } } },
     }),
   ]);
-  const mastered = new Map(masteredRows.map((r) => [r.setId, r._count._all]));
+  const bySet = Map.groupBy(progressRows, (r) => r.card.setId);
 
   return rows
     .map((row) => {
       const summary = toSummary(row, userId, lastStudied.get(row.id));
-      const masteredCount = mastered.get(row.id) ?? 0;
-      return {
-        ...summary,
-        masteredCount,
-        masteredPercent: masteryPercent(masteredCount, summary.cardCount),
-      };
+      const { mastered, percent } = summarizeProgress(bySet.get(row.id) ?? [], summary.cardCount);
+      return { ...summary, masteredCount: mastered, progressPercent: percent };
     })
     .sort((a, b) => b.activityAt.getTime() - a.activityAt.getTime());
 }

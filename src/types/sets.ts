@@ -19,5 +19,6 @@ export type SetSummary = {
 
 export type ContinueSet = SetSummary & {
   masteredCount: number;
-  masteredPercent: number;
+  /** Overall progress with partial credit, 0–100 */
+  progressPercent: number;
 };

@@ -21,8 +21,3 @@ export function canRemoveGroupSet(role: GroupRole, addedById: string, userId: st
 export function canJoin(memberCount: number): boolean {
   return memberCount < MAX_GROUP_MEMBERS;
 }
-
-/** Share of mastered cards, 0–100 (0 when the group has no cards). */
-export function groupProgressPercent(mastered: number, total: number): number {
-  return total === 0 ? 0 : Math.round((Math.min(mastered, total) / total) * 100);
-}

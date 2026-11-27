@@ -49,9 +49,9 @@ export function ContinueCarousel({ sets }: { sets: ContinueSet[] }) {
               <SetMeta cardCount={set.cardCount} owner={set.owner} />
             </div>
             <div className="grid gap-1.5">
-              <Progress value={set.masteredPercent} aria-label={`${set.title}: o'zlashtirilgan`} />
+              <Progress value={set.progressPercent} aria-label={`${set.title}: progress`} />
               <span className="text-xs text-muted-foreground">
-                {set.masteredPercent}% o&apos;zlashtirildi · {set.masteredCount}/{set.cardCount}
+                {set.progressPercent}% · {set.masteredCount}/{set.cardCount} o&apos;zlashtirilgan
               </span>
             </div>
             <Button asChild className="mt-auto w-full">

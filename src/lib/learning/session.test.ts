@@ -14,6 +14,7 @@ import {
   progressPercent,
   recordAnswer,
   sessionPercent,
+  summarizeProgress,
   type LearnSession,
 } from "./session";
 import { ids, seededRng } from "./test-utils";
@@ -40,6 +41,15 @@ describe("progress credit", () => {
     expect(progressPercent([mastered, fresh])).toBe(50);
     expect(progressPercent([mastered, undefined, undefined, undefined])).toBe(25);
     expect(progressPercent([])).toBe(0);
+  });
+
+  it("summarizes saved rows against the whole set", () => {
+    const mastered = { box: 4, streak: 3, mastery: "MASTERED" as const };
+    const learning = { box: 1, streak: 2, mastery: "LEARNING" as const };
+    expect(summarizeProgress([], 18)).toEqual({ mastered: 0, percent: 0 });
+    expect(summarizeProgress([mastered, learning], 4)).toEqual({ mastered: 1, percent: 35 });
+    expect(summarizeProgress([mastered, mastered], 1)).toEqual({ mastered: 1, percent: 100 });
+    expect(summarizeProgress([learning], 0)).toEqual({ mastered: 0, percent: 0 });
   });
 
   it("is above zero in a mastery session after a few correct answers", () => {

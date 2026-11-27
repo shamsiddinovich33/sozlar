@@ -177,12 +177,13 @@ function Members({ group, userId }: { group: GroupDetail; userId: string }) {
                   {group.totalCards > 0 && (
                     <span className="flex items-center gap-3">
                       <Progress
-                        value={m.masteredPercent}
-                        aria-label={`${displayName}: o'zlashtirilgan so'zlar`}
+                        value={m.progressPercent}
+                        aria-label={`${displayName}: progress`}
                         className="max-w-48"
                       />
                       <span className="text-xs whitespace-nowrap text-muted-foreground tabular-nums">
-                        {m.masteredPercent}% · {m.masteredCount}/{group.totalCards}
+                        {m.progressPercent}% · {m.masteredCount}/{group.totalCards}{" "}
+                        o&apos;zlashtirilgan
                       </span>
                     </span>
                   )}
