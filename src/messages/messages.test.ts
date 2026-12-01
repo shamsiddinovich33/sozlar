@@ -79,6 +79,8 @@ describe("messages", () => {
         weeks: 4,
         start: "ab",
         minutes: 1,
+        word: "opportunity",
+        current: 1,
         seconds: 5,
         reason: "r",
         code: "c",

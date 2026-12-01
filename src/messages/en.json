@@ -43,8 +43,7 @@
       "title": "Learn words faster and for good",
       "text": "Learn new words easily with flashcards and smart repetition, remember them and make your knowledge stick.",
       "cta": "Get started free",
-      "how": "How it works",
-      "mockupLabel": "The Lingrow app: the word \"opportunity\" in flashcard mode"
+      "how": "How it works"
     },
     "mockup": {
       "sets": "Sets",
@@ -56,7 +55,27 @@
       "mastered": "Mastered",
       "streak": "Day streak",
       "progress": "Progress",
-      "dashboardLabel": "Lingrow statistics: 12 sets, 824 mastered words, a 24-day streak"
+      "region": "Lingrow app preview",
+      "tabs": "App sections",
+      "prev": "Previous word",
+      "next": "Next word",
+      "listen": "Listen to the pronunciation",
+      "flip": "Flip the card: {word}",
+      "flipBack": "Flip the card back: {word}",
+      "cardCount": "{current} / {total}",
+      "weekly": "Weekly activity",
+      "statsCaption": "Track how many words you've learned and keep your daily streak alive.",
+      "last7": "Last 7 days",
+      "last90": "Last 90 days",
+      "period": "Period",
+      "chart": "Progress chart",
+      "dailyGoal": "Daily goal",
+      "goalWords": "{count} words",
+      "smartReview": "Smart review",
+      "audio": "Pronunciation audio",
+      "reminder": "Daily reminder",
+      "language": "Interface language",
+      "settingsCaption": "Customize Lingrow to fit your learning style."
     },
     "featuresTitle": "Everything you need to learn words",
     "featureItems": {

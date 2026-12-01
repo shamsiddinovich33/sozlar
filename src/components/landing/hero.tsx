@@ -1,91 +1,9 @@
 import { useTranslations } from "next-intl";
-import {
-  ArrowRight,
-  BarChart3,
-  ChevronLeft,
-  ChevronRight,
-  Layers,
-  PlayCircle,
-  Plus,
-  Settings,
-  Sparkles,
-  Volume2,
-} from "lucide-react";
+import { ArrowRight, PlayCircle, Sparkles } from "lucide-react";
 
-import { LingrowMark } from "@/components/brand/lingrow-mark";
+import { AppMockup } from "@/components/landing/mockup/app-mockup";
 import { Reveal } from "@/components/landing/reveal";
 import { Badge, OutlineLink, PrimaryLink } from "@/components/landing/ui";
-
-/** The app window drawn in HTML/CSS (decorative; described by `label`). */
-function AppMockup({ label }: { label: string }) {
-  const t = useTranslations("landing.mockup");
-  return (
-    <div role="img" aria-label={label} className="relative w-full max-w-xl">
-      {/* Orange and navy glow behind the window */}
-      <div
-        aria-hidden
-        className="absolute -inset-8 rounded-[3rem] bg-[radial-gradient(60%_60%_at_70%_40%,rgb(255_106_19/0.35),transparent_70%),radial-gradient(60%_60%_at_25%_75%,rgb(30_58_138/0.7),transparent_70%)] blur-2xl"
-      />
-      <div
-        aria-hidden
-        className="relative overflow-hidden rounded-2xl border border-white/10 bg-lingrow-bg-alt shadow-2xl shadow-black/50 md:[transform:perspective(1400px)_rotateY(-10deg)_rotateX(5deg)_rotate(-2deg)]"
-      >
-        <div className="flex items-center gap-1.5 border-b border-lingrow-border px-4 py-3">
-          <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-          <span className="size-2.5 rounded-full bg-[#febc2e]" />
-          <span className="size-2.5 rounded-full bg-[#28c840]" />
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-[10rem_1fr]">
-          <div className="hidden content-start gap-1 border-r border-lingrow-border p-3 sm:grid">
-            <div className="mb-2 flex items-center gap-2 px-2 text-sm font-bold text-white">
-              <LingrowMark variant="dark" className="size-5" />
-              Lingrow
-            </div>
-            <div className="flex items-center gap-2 rounded-lg bg-lingrow-orange-soft px-2 py-2 text-xs font-semibold text-white">
-              <Layers className="size-3.5 text-lingrow-primary" /> {t("sets")}
-            </div>
-            <div className="flex items-center gap-2 px-2 py-2 text-xs text-lingrow-subtle">
-              <BarChart3 className="size-3.5" /> {t("stats")}
-            </div>
-            <div className="flex items-center gap-2 px-2 py-2 text-xs text-lingrow-subtle">
-              <Settings className="size-3.5" /> {t("settings")}
-            </div>
-          </div>
-          <div className="grid gap-4 p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-sm font-bold text-white">{t("sets")}</span>
-              <span className="inline-flex items-center gap-1 rounded-lg bg-lingrow-primary px-2.5 py-1.5 text-[11px] font-bold text-lingrow-on-primary">
-                <Plus className="size-3" /> {t("newSet")}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="grid size-7 shrink-0 place-items-center rounded-full border border-white/10 text-lingrow-text">
-                <ChevronLeft className="size-4" />
-              </span>
-              <div className="grid flex-1 justify-items-center gap-3 rounded-xl border border-white/10 bg-lingrow-card px-4 py-8 sm:py-10">
-                <span className="text-xl font-bold text-white sm:text-2xl">opportunity</span>
-                <span className="grid size-8 place-items-center rounded-full bg-white/5 text-lingrow-text">
-                  <Volume2 className="size-4" />
-                </span>
-              </div>
-              <span className="grid size-7 shrink-0 place-items-center rounded-full border border-white/10 text-lingrow-text">
-                <ChevronRight className="size-4" />
-              </span>
-            </div>
-            <div className="grid gap-2">
-              <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-                <div className="h-full w-[10%] rounded-full bg-lingrow-primary" />
-              </div>
-              <span className="text-center text-[11px] text-lingrow-subtle tabular-nums">
-                1 / 10
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export function Hero() {
   const t = useTranslations("landing.hero");
@@ -114,9 +32,12 @@ export function Hero() {
             </OutlineLink>
           </div>
         </Reveal>
-        <Reveal delay={0.15} className="flex min-w-0 justify-center px-2 lg:justify-end">
-          <AppMockup label={t("mockupLabel")} />
-        </Reveal>
+        {/* Rises in on load, then floats gently (both CSS, off with reduced motion) */}
+        <div className="flex min-w-0 justify-center px-2 motion-safe:animate-[lingrow-rise_0.8s_ease-out_0.1s_both] lg:justify-end">
+          <div className="w-full max-w-xl motion-safe:animate-[lingrow-float_6s_ease-in-out_1s_infinite]">
+            <AppMockup initialTab="sets" size="hero" />
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -43,8 +43,7 @@
       "title": "So'zlarni tezroq va mustahkam yodlang",
       "text": "Kartochkalar va aqlli takrorlash yordamida yangi so'zlarni oson o'rganing, eslab qoling va bilimlaringizni mustahkamlang.",
       "cta": "Bepul boshlash",
-      "how": "Qanday ishlaydi",
-      "mockupLabel": "Lingrow ilovasi: flashcard rejimida «opportunity» so'zi"
+      "how": "Qanday ishlaydi"
     },
     "mockup": {
       "sets": "To'plamlar",
@@ -56,7 +55,27 @@
       "mastered": "O'zlashtirilgan",
       "streak": "Kunlik seriya",
       "progress": "Progress",
-      "dashboardLabel": "Lingrow statistika paneli: 12 ta to'plam, 824 ta o'zlashtirilgan so'z, 24 kunlik seriya"
+      "region": "Lingrow ilovasi namunasi",
+      "tabs": "Ilova bo'limlari",
+      "prev": "Oldingi so'z",
+      "next": "Keyingi so'z",
+      "listen": "Talaffuzni eshitish",
+      "flip": "Kartani aylantirish: {word}",
+      "flipBack": "Kartani qaytarish: {word}",
+      "cardCount": "{current} / {total}",
+      "weekly": "Haftalik faollik",
+      "statsCaption": "Qancha so'z o'rganganingizni kuzating va kunlik seriyangizni uzmang.",
+      "last7": "So'nggi 7 kun",
+      "last90": "So'nggi 90 kun",
+      "period": "Davr",
+      "chart": "Progress grafigi",
+      "dailyGoal": "Kunlik maqsad",
+      "goalWords": "{count} so'z",
+      "smartReview": "Aqlli takrorlash",
+      "audio": "Talaffuz ovozi",
+      "reminder": "Kunlik eslatma",
+      "language": "Interfeys tili",
+      "settingsCaption": "Lingrow'ni o'rganish uslubingizga moslang."
     },
     "featuresTitle": "So'zlarni o'rganish uchun kerakli barcha imkoniyatlar",
     "featureItems": {
