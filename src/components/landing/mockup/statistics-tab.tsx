@@ -3,28 +3,19 @@
 import { useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { Check, CheckCircle2, ChevronDown, Flame, Layers, type LucideIcon } from "lucide-react";
+import { CheckCircle2, Flame, Layers, type LucideIcon } from "lucide-react";
 
 import {
   DEFAULT_STATS,
   PERIOD_STATS,
-  STATS_PERIODS,
   WEEKLY_ANSWERS,
   type StatsPeriod,
 } from "@/components/landing/mockup/mockup-data";
+import { PeriodMenu } from "@/components/landing/mockup/period-menu";
 import { ProgressChart } from "@/components/landing/mockup/progress-chart";
 import { useCountUp } from "@/components/landing/mockup/use-count-up";
-import { landingFocus } from "@/components/landing/ui";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { weekdayShortByIndex, type DateLocale } from "@/lib/dates";
 import { cn } from "@/lib/utils";
-
-const PERIOD_LABEL = { "7": "last7", "30": "last30", "90": "last90" } as const;
 
 function StatCard({
   icon: Icon,
@@ -166,39 +157,7 @@ function FullStatistics() {
     <div ref={ref} className="grid h-full content-start gap-4">
       <div className="flex items-center justify-between gap-2">
         <span className="text-sm font-bold text-white">{t("stats")}</span>
-        <DropdownMenu modal={false}>
-          <DropdownMenuTrigger
-            aria-label={`${t("period")}: ${t(PERIOD_LABEL[period])}`}
-            className={cn(
-              "group/trigger inline-flex cursor-pointer items-center gap-1 rounded-lg border border-white/10 px-2.5 py-1 text-[11px] text-lingrow-text transition-colors hover:border-white/25 hover:text-white data-[state=open]:border-lingrow-primary/50",
-              landingFocus,
-            )}
-          >
-            {t(PERIOD_LABEL[period])}
-            <ChevronDown
-              className="size-3 transition-transform group-data-[state=open]/trigger:rotate-180"
-              aria-hidden
-            />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            align="end"
-            className="min-w-40 border-white/10 bg-lingrow-card text-white"
-          >
-            {STATS_PERIODS.map((p) => (
-              <DropdownMenuItem
-                key={p}
-                onSelect={() => setPeriod(p)}
-                className="text-xs focus:bg-white/10 focus:text-white"
-              >
-                <Check
-                  className={cn("size-3.5", p === period ? "opacity-100" : "opacity-0")}
-                  aria-hidden
-                />
-                {t(PERIOD_LABEL[p])}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <PeriodMenu period={period} onChange={setPeriod} />
       </div>
       <StatCards sets={data.sets} mastered={data.mastered} streak={data.streak} play={inView} />
       <div className="grid gap-3 rounded-xl border border-white/10 bg-lingrow-card p-3 sm:p-4">

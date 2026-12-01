@@ -5,6 +5,7 @@ import { useLocale } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import { addDays, formatDay, toDayKey, type DateLocale } from "@/lib/dates";
+import { cn } from "@/lib/utils";
 
 const W = 360;
 const H = 110;
@@ -18,11 +19,19 @@ export function ProgressChart({
   stepDays,
   play,
   label,
+  live = false,
+  heightClass = "h-28",
+  drawSeconds = 1.1,
 }: {
   points: readonly number[];
   stepDays: number;
   play: boolean;
   label: string;
+  /** Pulsing "live" dot with a radar ring on the last point */
+  live?: boolean;
+  heightClass?: string;
+  /** Duration of the line drawing itself */
+  drawSeconds?: number;
 }) {
   const locale = useLocale() as DateLocale;
   const reduceMotion = useReducedMotion();
@@ -57,12 +66,12 @@ export function ProgressChart({
     });
   }
 
-  const drawDuration = reduceMotion ? 0 : 1.1;
+  const drawDuration = reduceMotion ? 0 : drawSeconds;
 
   return (
     <div
       ref={boxRef}
-      className="relative h-28 touch-pan-y"
+      className={cn("relative touch-pan-y", heightClass)}
       onPointerMove={onPointerMove}
       onPointerLeave={() => {
         cancelAnimationFrame(frameRef.current);
@@ -92,7 +101,7 @@ export function ProgressChart({
           fill="url(#lingrow-mock-area)"
           initial={{ opacity: 0 }}
           animate={{ opacity: play ? 1 : 0 }}
-          transition={{ duration: 0.6, delay: drawDuration * 0.6 }}
+          transition={{ duration: 0.6, delay: drawDuration * (live ? 0.85 : 0.6) }}
         />
         <motion.path
           key={`line-${line}`}
@@ -114,6 +123,22 @@ export function ProgressChart({
           className="pointer-events-none absolute top-0 bottom-0 w-px bg-white/25"
           style={{ left: `${(sx / W) * 100}%` }}
         />
+      )}
+      {live && play && (
+        <motion.span
+          aria-hidden
+          className="pointer-events-none absolute grid size-3 -translate-x-1/2 -translate-y-1/2 place-items-center"
+          style={{
+            left: `${(xy[xy.length - 1]![0] / W) * 100}%`,
+            top: `${(xy[xy.length - 1]![1] / H) * 100}%`,
+          }}
+          initial={reduceMotion ? false : { opacity: 0, scale: 0 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: reduceMotion ? 0 : drawDuration, duration: 0.3 }}
+        >
+          <span className="absolute inset-0 rounded-full bg-lingrow-primary/60 motion-safe:animate-[lingrow-radar_1.8s_ease-out_infinite]" />
+          <span className="relative size-2.5 rounded-full border-2 border-white bg-lingrow-primary shadow-[0_0_10px_rgb(255_106_19/0.8)]" />
+        </motion.span>
       )}
       <AnimatePresence>
         {play && (

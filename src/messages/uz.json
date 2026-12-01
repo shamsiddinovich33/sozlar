@@ -75,7 +75,12 @@
       "audio": "Talaffuz ovozi",
       "reminder": "Kunlik eslatma",
       "language": "Interfeys tili",
-      "settingsCaption": "Lingrow'ni o'rganish uslubingizga moslang."
+      "settingsCaption": "Lingrow'ni o'rganish uslubingizga moslang.",
+      "recentlyMastered": "Yaqinda yodlangan",
+      "live": "Jonli",
+      "setWords": "{count} so'z",
+      "setProgress": "{title}: {percent}% yodlangan",
+      "mySets": "Mening to'plamlarim"
     },
     "featuresTitle": "So'zlarni o'rganish uchun kerakli barcha imkoniyatlar",
     "featureItems": {

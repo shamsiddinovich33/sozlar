@@ -75,7 +75,12 @@
       "audio": "Озвучка слов",
       "reminder": "Ежедневное напоминание",
       "language": "Язык интерфейса",
-      "settingsCaption": "Настройте Lingrow под свой стиль обучения."
+      "settingsCaption": "Настройте Lingrow под свой стиль обучения.",
+      "recentlyMastered": "Недавно выучено",
+      "live": "Сейчас",
+      "setWords": "{count, plural, one {# слово} few {# слова} many {# слов} other {# слова}}",
+      "setProgress": "{title}: выучено {percent}%",
+      "mySets": "Мои наборы"
     },
     "featuresTitle": "Всё, что нужно для изучения слов",
     "featureItems": {

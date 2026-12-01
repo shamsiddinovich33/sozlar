@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const MAX_TILT_DEG = 8;
+const MAX_GLOW_PX = 60;
 
 /**
  * Wraps a mockup window: tilts it towards the cursor, moves the orange glow behind it and a soft
@@ -15,11 +16,14 @@ const MAX_TILT_DEG = 8;
 export function TiltFrame({
   children,
   tilted,
+  maxTilt = MAX_TILT_DEG,
   className,
 }: {
   children: ReactNode;
   /** Resting angle like the hero window (about -6deg); flat otherwise */
   tilted?: boolean;
+  /** Largest cursor tilt in degrees; the glow drift scales with it */
+  maxTilt?: number;
   className?: string;
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -48,10 +52,11 @@ export function TiltFrame({
       const rect = el.getBoundingClientRect();
       const px = (clientX - rect.left) / rect.width; // 0..1
       const py = (clientY - rect.top) / rect.height;
-      el.style.setProperty("--tilt-ry", `${((px - 0.5) * 2 * MAX_TILT_DEG).toFixed(2)}deg`);
-      el.style.setProperty("--tilt-rx", `${((0.5 - py) * 2 * MAX_TILT_DEG).toFixed(2)}deg`);
-      el.style.setProperty("--glow-x", `${((px - 0.5) * 60).toFixed(1)}px`);
-      el.style.setProperty("--glow-y", `${((py - 0.5) * 60).toFixed(1)}px`);
+      el.style.setProperty("--tilt-ry", `${((px - 0.5) * 2 * maxTilt).toFixed(2)}deg`);
+      el.style.setProperty("--tilt-rx", `${((0.5 - py) * 2 * maxTilt).toFixed(2)}deg`);
+      const glow = (MAX_GLOW_PX * maxTilt) / MAX_TILT_DEG;
+      el.style.setProperty("--glow-x", `${((px - 0.5) * glow).toFixed(1)}px`);
+      el.style.setProperty("--glow-y", `${((py - 0.5) * glow).toFixed(1)}px`);
       el.style.setProperty("--spot-x", `${(clientX - rect.left).toFixed(0)}px`);
       el.style.setProperty("--spot-y", `${(clientY - rect.top).toFixed(0)}px`);
       el.dataset.active = "true";

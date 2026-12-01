@@ -75,7 +75,12 @@
       "audio": "Pronunciation audio",
       "reminder": "Daily reminder",
       "language": "Interface language",
-      "settingsCaption": "Customize Lingrow to fit your learning style."
+      "settingsCaption": "Customize Lingrow to fit your learning style.",
+      "recentlyMastered": "Recently mastered",
+      "live": "Live",
+      "setWords": "{count, plural, one {# word} other {# words}}",
+      "setProgress": "{title}: {percent}% mastered",
+      "mySets": "My sets"
     },
     "featuresTitle": "Everything you need to learn words",
     "featureItems": {
