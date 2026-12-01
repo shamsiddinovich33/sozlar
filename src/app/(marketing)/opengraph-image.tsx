@@ -1,8 +1,13 @@
 import { ImageResponse } from "next/og";
 
-import { LEXA_MARK_PATHS, LEXA_MARK_VIEWBOX } from "@/components/brand/lexa-mark";
+import {
+  LINGROW_BUBBLE_PATH,
+  LINGROW_MARK_VIEWBOX,
+  LINGROW_ORANGE,
+  LINGROW_STAIRS_PATH,
+} from "@/components/brand/lingrow-mark";
 
-export const alt = "Lexa — xorijiy so'zlarni oson yodlang";
+export const alt = "Lingrow — So'zlarni tezroq yodlang";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,35 +21,22 @@ export default function OpengraphImage() {
         flexDirection: "column",
         justifyContent: "center",
         padding: 80,
-        background: "#0A0A2E",
-        color: "#F6F7FB",
+        background: "linear-gradient(135deg, #0A1230 0%, #0D1738 60%, #1E3A8A 140%)",
+        color: "#FFFFFF",
         fontFamily: "sans-serif",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-        <div
-          style={{
-            width: 80,
-            height: 80,
-            borderRadius: 18,
-            background: "#FFFFFF",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <svg width="60" height="60" viewBox={LEXA_MARK_VIEWBOX} fill="#4141D8">
-            {LEXA_MARK_PATHS.map((d) => (
-              <path key={d} d={d} />
-            ))}
-          </svg>
-        </div>
-        <div style={{ fontSize: 60, fontWeight: 800 }}>Lexa</div>
+        <svg width="84" height="84" viewBox={LINGROW_MARK_VIEWBOX}>
+          <path fill={LINGROW_ORANGE} d={LINGROW_BUBBLE_PATH} />
+          <path fill="#FFFFFF" d={LINGROW_STAIRS_PATH} />
+        </svg>
+        <div style={{ fontSize: 60, fontWeight: 800 }}>Lingrow</div>
       </div>
       <div style={{ marginTop: 48, fontSize: 72, fontWeight: 800, lineHeight: 1.1 }}>
         So&apos;zlarni tezroq va mustahkam yodlang
       </div>
-      <div style={{ marginTop: 28, fontSize: 32, color: "#A8B1CF" }}>
+      <div style={{ marginTop: 28, fontSize: 32, color: "#A9B4D0" }}>
         Flashcards · Aqlli o&apos;rganish · Ommaviy import
       </div>
       <div
@@ -54,7 +46,7 @@ export default function OpengraphImage() {
           height: 12,
           width: 360,
           borderRadius: 6,
-          background: "#FFCD1F",
+          background: LINGROW_ORANGE,
         }}
       />
     </div>,

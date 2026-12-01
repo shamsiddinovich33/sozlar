@@ -16,6 +16,29 @@
   --color-error: #ff7a1a;
   --color-accent-yellow: #ffcd1f;
   --color-accent-yellow-hover: #f5bf00;
+
+  /*
+   * Lingrow brand (landing page). Prefixed "lingrow-" because shadcn/ui already owns
+   * --color-primary, --color-background and --color-card for the app itself.
+   */
+  --color-lingrow-primary: #ff6a13;
+  --color-lingrow-primary-hover: #ff7f33;
+  --color-lingrow-primary-active: #e85a08;
+  /* Text on orange: navy keeps 6.6:1 contrast (white on #ff6a13 is only 2.9:1) */
+  --color-lingrow-on-primary: #0a1230;
+  --color-lingrow-bg: #0a1230;
+  --color-lingrow-bg-alt: #0d1738;
+  --color-lingrow-card: #121d45;
+  --color-lingrow-border: rgb(255 255 255 / 0.08);
+  --color-lingrow-navy: #1e3a8a;
+  --color-lingrow-orange-soft: rgb(255 106 19 / 0.15);
+  --color-lingrow-heading: #ffffff;
+  --color-lingrow-text: #a9b4d0;
+  /* Small text: #6e7a9e from the design gave only 4.2:1 on the navy background */
+  --color-lingrow-subtle: #7f8bb0;
+  /* CTA banner: darker oranges so white text keeps at least 4.7:1 */
+  --color-lingrow-cta-from: #cc4409;
+  --color-lingrow-cta-to: #a8360a;
 }
 
 @theme inline {
@@ -44,7 +67,6 @@
   --color-success-text: var(--success-text);
   --color-error-text: var(--error-text);
   --color-brand-text: var(--brand-text);
-  --color-logo: var(--logo);
 
   --color-heat-0: var(--heat-0);
   --color-heat-1: var(--heat-1);
@@ -83,8 +105,6 @@
   --success-text: #0e6a3b;
   --error-text: #9e3a06;
   --brand-text: #3346e6;
-  /* Logo mark: its own indigo; lighter on dark backgrounds for contrast */
-  --logo: #4141d8;
   /* Activity heatmap: one hue, light → dark for more activity */
   --heat-0: #e3e7ee;
   --heat-1: #c7cdff;
@@ -116,7 +136,6 @@
   --success-text: #5ee49b;
   --error-text: #ffbe96;
   --brand-text: #bcc2ff;
-  --logo: #7279ff;
   /* On the dark surface more activity is brighter */
   --heat-0: #1d2547;
   --heat-1: #28368f;
@@ -148,5 +167,12 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/* Smooth anchor scrolling (landing navigation), unless the user prefers less motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }

@@ -4,7 +4,7 @@ import { passwordResetEmail, type PasswordResetCopy } from "./password-reset";
 
 const copy: PasswordResetCopy = {
   lang: "en",
-  subject: "Lexa: reset your password",
+  subject: "Lingrow: reset your password",
   greeting: "Hi, <b>x</b>!",
   introText: "Open the link:",
   introHtml: "Press the button.",

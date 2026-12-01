@@ -62,7 +62,9 @@ function isTypingTarget(target: EventTarget | null): boolean {
   );
 }
 
-const QUESTION_MODE_KEY = "lexa:learn-question-mode";
+const QUESTION_MODE_KEY = "lingrow:learn-question-mode";
+/** Key used before the rename to Lingrow; still read so the saved choice is kept. */
+const OLD_QUESTION_MODE_KEY = "lexa:learn-question-mode";
 
 export function LearnPlayer({ setId, title, isOwner, cards, saved, langs }: LearnPlayerProps) {
   const t = useTranslations("learn");
@@ -81,7 +83,9 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved, langs }: Lear
   // Restore the remembered question type (a per-browser convenience; storage may be blocked).
   useEffect(() => {
     try {
-      const remembered = window.localStorage.getItem(QUESTION_MODE_KEY);
+      const remembered =
+        window.localStorage.getItem(QUESTION_MODE_KEY) ??
+        window.localStorage.getItem(OLD_QUESTION_MODE_KEY);
       if (isQuestionMode(remembered)) useLearnStore.getState().setQuestionMode(remembered);
     } catch {
       // Storage unavailable: keep the default.

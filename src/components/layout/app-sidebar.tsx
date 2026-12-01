@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
-import { LexaMark } from "@/components/brand/lexa-mark";
+import { LingrowMark } from "@/components/brand/lingrow-mark";
 import { Logo } from "@/components/layout/logo";
 import { NAV_ITEMS, isNavActive } from "@/components/layout/nav-items";
 import { SIDEBAR_COOKIE } from "@/components/layout/sidebar-cookie";
@@ -37,7 +37,7 @@ export function AppSidebar({ defaultCollapsed }: { defaultCollapsed: boolean }) 
             aria-label={t("homeLink")}
             className="grid size-10 place-items-center rounded-lg"
           >
-            <LexaMark className="size-8 text-logo" />
+            <LingrowMark title="Lingrow" className="size-8" />
           </Link>
         ) : (
           <Logo href="/dashboard" />

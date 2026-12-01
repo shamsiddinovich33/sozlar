@@ -20,10 +20,10 @@ export function passwordResetEmail({ link, copy }: { link: string; copy: Passwor
 <html lang="${escapeHtml(copy.lang)}"><body style="margin:0;background:#f4f5fb;font-family:Arial,Helvetica,sans-serif;color:#1a1d3a">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:16px;padding:32px">
-<tr><td style="font-size:20px;font-weight:bold;padding-bottom:16px">Lexa</td></tr>
+<tr><td style="font-size:20px;font-weight:bold;padding-bottom:16px">Lingrow</td></tr>
 <tr><td style="font-size:16px;padding-bottom:8px">${escapeHtml(copy.greeting)}</td></tr>
 <tr><td style="font-size:15px;line-height:1.5;padding-bottom:24px">${escapeHtml(copy.introHtml)}</td></tr>
-<tr><td style="padding-bottom:24px"><a href="${safeLink}" style="display:inline-block;background:#4255ff;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 24px;border-radius:10px">${escapeHtml(copy.button)}</a></td></tr>
+<tr><td style="padding-bottom:24px"><a href="${safeLink}" style="display:inline-block;background:#cc4409;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 24px;border-radius:10px">${escapeHtml(copy.button)}</a></td></tr>
 <tr><td style="font-size:13px;line-height:1.5;color:#586380">${escapeHtml(copy.validity)} ${escapeHtml(copy.ignore)}</td></tr>
 <tr><td style="font-size:12px;color:#586380;padding-top:16px;word-break:break-all">${safeLink}</td></tr>
 </table></td></tr></table></body></html>`;

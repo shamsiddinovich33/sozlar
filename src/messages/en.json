@@ -1,8 +1,8 @@
 {
   "meta": {
-    "description": "Lexa — learn foreign words quickly and effectively with flashcards and a smart learning mode.",
-    "title": "Lexa — learn words the easy way",
-    "homeTitle": "Lexa — learn foreign words the easy way"
+    "title": "Lingrow — Learn words faster",
+    "homeTitle": "Lingrow — Learn words faster",
+    "description": "Lingrow — learn foreign words faster and for good with flashcards and smart repetition."
   },
   "language": {
     "label": "Language: {language}. Change language",
@@ -15,7 +15,7 @@
     "explore": "Explore",
     "groups": "Groups",
     "profile": "Profile",
-    "homeLink": "Lexa — home",
+    "homeLink": "Lingrow — home",
     "homeSuffix": " — home",
     "expand": "Expand menu",
     "collapse": "Collapse menu",
@@ -31,60 +31,79 @@
   "landing": {
     "navLabel": "Main",
     "footerNav": "Footer",
+    "features": "Features",
+    "how": "How it works",
+    "faqLink": "FAQ",
     "signIn": "Sign in",
     "getStarted": "Get started free",
-    "heroTitle": "Learn words <brand>faster</brand> and <accent>for good</accent>",
-    "heroText": "Grow your vocabulary with flashcards and a smart learning mode that adapts to your mistakes.",
-    "featuresTitle": "Everything you need to learn",
-    "features": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "hero": {
+      "badge": "New features",
+      "title": "Learn words faster and for good",
+      "text": "Learn new words easily with flashcards and smart repetition, remember them and make your knowledge stick.",
+      "cta": "Get started free",
+      "how": "How it works",
+      "mockupLabel": "The Lingrow app: the word \"opportunity\" in flashcard mode"
+    },
+    "mockup": {
+      "sets": "Sets",
+      "stats": "Statistics",
+      "settings": "Settings",
+      "newSet": "New set",
+      "last30": "Last 30 days",
+      "setsCount": "Sets",
+      "mastered": "Mastered",
+      "streak": "Day streak",
+      "progress": "Progress",
+      "dashboardLabel": "Lingrow statistics: 12 sets, 824 mastered words, a 24-day streak"
+    },
+    "featuresTitle": "Everything you need to learn words",
+    "featureItems": {
       "flashcards": {
         "title": "Flashcards",
-        "text": "Flip cards, listen to the pronunciation and mark the words you know and don't know."
+        "text": "Flip cards, listen to the pronunciation and memorise words with ease."
       },
       "learn": {
         "title": "Smart learning",
-        "text": "Words you get wrong come back more often, words you know well less often."
+        "text": "Hard words come back more often, and words you know well less often."
       },
       "import": {
         "title": "Bulk import",
-        "text": "Bring in hundreds of words from Excel, Word or Google Docs in seconds."
+        "text": "Import words from Excel, Word or Google Docs quickly and easily."
       },
       "progress": {
         "title": "Progress tracking",
-        "text": "Follow your results for every word, your daily streak and your weekly activity."
+        "text": "Follow your results, your daily streak and how you grow."
       }
     },
-    "howTitle": "How it works",
+    "howTitle": "How does it work?",
     "steps": {
       "create": {
         "title": "Create a set",
-        "text": "Add words one by one or import a whole list at once."
+        "text": "Add words one by one or import a ready-made list."
       },
       "review": {
         "title": "Get to know the cards",
-        "text": "Flip through the cards, look at the new words and listen to their pronunciation."
+        "text": "Learn new words, flip the cards and listen to the pronunciation."
       },
       "learn": {
         "title": "Learn in smart mode",
-        "text": "Practise with multiple-choice and written questions until every word is \"mastered\"."
+        "text": "Master the words with quizzes and exercises."
       }
     },
-    "faqTitle": "Frequently asked questions",
-    "ctaTitle": "Start today",
-    "ctaText": "Create your first set in a minute — for free.",
-    "footerTagline": "The easy and effective way to learn words.",
-    "footerFeatures": "Features",
-    "footerHow": "How it works",
-    "footerFaq": "FAQ",
-    "rights": "© {year} Lexa. All rights reserved.",
+    "statsBadge": "Full control",
+    "statsTitle": "Take charge of your learning",
+    "statsText": "Follow your progress with personal statistics.",
+    "faqTitle": "FAQ",
     "faq": {
       "free": {
-        "q": "Is Lexa free?",
-        "a": "Yes. Sign up, create as many sets as you like and use flashcards and the smart learning mode."
+        "q": "Is Lingrow free?",
+        "a": "Yes. Sign up, create as many sets as you like and use flashcards and the smart learning mode for free."
       },
       "learn": {
         "q": "How does the smart learning mode work?",
-        "a": "Lexa tracks your answers for every word. Words you get wrong come back often, words you know well less often. New words are added in small batches."
+        "a": "Lingrow tracks your answers for every word: words you get wrong come back often, words you know well less often. New words are added in small batches."
       },
       "import": {
         "q": "Can I copy words from Excel or Google Docs?",
@@ -96,19 +115,14 @@
       },
       "mobile": {
         "q": "Does it work on phones?",
-        "a": "Yes. Lexa works on every device: on a phone you can swipe through the flashcards."
+        "a": "Yes. Lingrow works on every device: on a phone you can swipe through the flashcards."
       }
     },
-    "demo": {
-      "term": "Term",
-      "definition": "Definition",
-      "prev": "Previous card",
-      "next": "Next card",
-      "apple": "a round fruit",
-      "journey": "a trip from one place to another",
-      "brave": "ready to face danger",
-      "knowledge": "what you know"
-    }
+    "ctaTitle": "Start learning new words the easy way today",
+    "ctaText": "Create your first set and start learning.",
+    "footerTagline": "Your best helper for learning new words.",
+    "rights": "© {year} Lingrow. All rights reserved.",
+    "social": "Social media"
   },
   "errors": {
     "unauthenticated": "Please sign in first",
@@ -729,10 +743,10 @@
     "retry": "Try again"
   },
   "email": {
-    "resetSubject": "Lexa: reset your password",
+    "resetSubject": "Lingrow: reset your password",
     "greetingName": "Hi {name},",
     "greeting": "Hi,",
-    "resetIntroText": "Someone asked to reset the password of your Lexa account. Open this link to set a new password:",
+    "resetIntroText": "Someone asked to reset the password of your Lingrow account. Open this link to set a new password:",
     "resetIntroHtml": "Someone asked to reset the password of your account. Press the button to set a new password.",
     "resetButton": "Set a new password",
     "resetValidity": "The link works for 1 hour and only once.",

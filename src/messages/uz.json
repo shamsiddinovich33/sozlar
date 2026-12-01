@@ -1,8 +1,8 @@
 {
   "meta": {
-    "description": "Lexa — kartochkalar va aqlli o'rganish rejimi yordamida xorijiy so'zlarni tez va samarali yodlash platformasi.",
-    "title": "Lexa — so'zlarni oson yodlang",
-    "homeTitle": "Lexa — xorijiy so'zlarni oson yodlang"
+    "title": "Lingrow — So'zlarni tezroq yodlang",
+    "homeTitle": "Lingrow — So'zlarni tezroq yodlang",
+    "description": "Lingrow — kartochkalar va aqlli takrorlash yordamida xorijiy so'zlarni tez va mustahkam yodlash platformasi."
   },
   "language": {
     "label": "Til: {language}. Tilni o'zgartirish",
@@ -15,7 +15,7 @@
     "explore": "Kashf etish",
     "groups": "Guruhlar",
     "profile": "Profil",
-    "homeLink": "Lexa — bosh sahifa",
+    "homeLink": "Lingrow — bosh sahifa",
     "homeSuffix": " — bosh sahifa",
     "expand": "Menyuni kengaytirish",
     "collapse": "Menyuni yig'ish",
@@ -31,64 +31,83 @@
   "landing": {
     "navLabel": "Asosiy",
     "footerNav": "Pastki",
+    "features": "Imkoniyatlar",
+    "how": "Qanday ishlaydi",
+    "faqLink": "Savollar",
     "signIn": "Kirish",
     "getStarted": "Bepul boshlash",
-    "heroTitle": "So'zlarni <brand>tezroq</brand> va <accent>mustahkam</accent> yodlang",
-    "heroText": "Kartochkalar va xatolaringizga moslashadigan aqlli o'rganish rejimi bilan xorijiy tildagi so'z boyligingizni oshiring.",
-    "featuresTitle": "O'rganish uchun kerakli hamma narsa",
-    "features": {
+    "openMenu": "Menyuni ochish",
+    "closeMenu": "Menyuni yopish",
+    "hero": {
+      "badge": "Yangi imkoniyatlar",
+      "title": "So'zlarni tezroq va mustahkam yodlang",
+      "text": "Kartochkalar va aqlli takrorlash yordamida yangi so'zlarni oson o'rganing, eslab qoling va bilimlaringizni mustahkamlang.",
+      "cta": "Bepul boshlash",
+      "how": "Qanday ishlaydi",
+      "mockupLabel": "Lingrow ilovasi: flashcard rejimida «opportunity» so'zi"
+    },
+    "mockup": {
+      "sets": "To'plamlar",
+      "stats": "Statistika",
+      "settings": "Sozlamalar",
+      "newSet": "Yangi to'plam",
+      "last30": "So'nggi 30 kun",
+      "setsCount": "To'plamlar",
+      "mastered": "O'zlashtirilgan",
+      "streak": "Kunlik seriya",
+      "progress": "Progress",
+      "dashboardLabel": "Lingrow statistika paneli: 12 ta to'plam, 824 ta o'zlashtirilgan so'z, 24 kunlik seriya"
+    },
+    "featuresTitle": "So'zlarni o'rganish uchun kerakli barcha imkoniyatlar",
+    "featureItems": {
       "flashcards": {
         "title": "Flashcards",
-        "text": "Kartani aylantiring, talaffuzni tinglang va bilgan-bilmagan so'zlaringizni belgilang."
+        "text": "Kartalarni aylantiring, talaffuzni tinglang va so'zlarni oson yodlang."
       },
       "learn": {
         "title": "Aqlli o'rganish",
-        "text": "Xato qilgan so'zlaringiz ko'proq, yaxshi bilganlaringiz kamroq takrorlanadi."
+        "text": "Qiyin so'zlar ko'proq takrorlanadi. Yaxshi bilgan so'zlaringiz esa kamroq."
       },
       "import": {
         "title": "Ommaviy import",
-        "text": "Excel, Word yoki Google Docs'dan yuzlab so'zni bir zumda ko'chirib oling."
+        "text": "Excel, Word yoki Google Docs'dan so'zlarni tez va oson import qiling."
       },
       "progress": {
         "title": "Progress kuzatuv",
-        "text": "Har bir so'z bo'yicha natija, kunlik seriya va haftalik faollikni kuzating."
+        "text": "O'rganish natijalaringiz, kunlik seriyangiz va rivojlanishingizni kuzatib boring."
       }
     },
-    "howTitle": "Qanday ishlaydi",
+    "howTitle": "Qanday ishlaydi?",
     "steps": {
       "create": {
         "title": "To'plam yarating",
-        "text": "So'zlarni birma-bir qo'shing yoki ro'yxatni bir martada import qiling."
+        "text": "So'zlarni birma-bir qo'shing yoki tayyor ro'yxatni import qiling."
       },
       "review": {
         "title": "Kartochkalar bilan tanishing",
-        "text": "Kartalarni aylantirib, yangi so'zlarni ko'rib chiqing va talaffuzini eshiting."
+        "text": "Yangi so'zlarni o'rganing, kartalarni aylantiring va talaffuzni tinglang."
       },
       "learn": {
         "title": "Aqlli rejimda yodlang",
-        "text": "Test va yozma savollar orqali barcha so'zlar \"o'zlashtirildi\" bo'lguncha mashq qiling."
+        "text": "Test va mashqlar orqali so'zlarni mustahkam o'zlashtiring."
       }
     },
-    "faqTitle": "Ko'p beriladigan savollar",
-    "ctaTitle": "Bugundan boshlang",
-    "ctaText": "Birinchi to'plamingizni bir daqiqada yarating — bepul.",
-    "footerTagline": "So'zlarni oson va samarali yodlash platformasi.",
-    "footerFeatures": "Imkoniyatlar",
-    "footerHow": "Qanday ishlaydi",
-    "footerFaq": "Savollar",
-    "rights": "© {year} Lexa. Barcha huquqlar himoyalangan.",
+    "statsBadge": "To'liq nazorat",
+    "statsTitle": "O'rganishingizni boshqarib boring",
+    "statsText": "Shaxsiy statistika va progress orqali rivojlanishingizni kuzatib boring.",
+    "faqTitle": "Savollar",
     "faq": {
       "free": {
-        "q": "Lexa bepulmi?",
-        "a": "Ha. Ro'yxatdan o'ting va cheklovsiz to'plamlar yarating, kartochkalar hamda aqlli o'rganish rejimidan foydalaning."
+        "q": "Lingrow bepulmi?",
+        "a": "Ha. Ro'yxatdan o'ting va cheklovsiz to'plamlar yarating, kartochkalar hamda aqlli o'rganish rejimidan bepul foydalaning."
       },
       "learn": {
         "q": "Aqlli o'rganish rejimi qanday ishlaydi?",
-        "a": "Tizim har bir so'z bo'yicha javoblaringizni kuzatadi. Xato qilgan so'zlaringiz tez-tez, yaxshi bilgan so'zlaringiz esa kamroq takrorlanadi. So'zlar kichik guruhlarda asta-sekin qo'shiladi."
+        "a": "Lingrow har bir so'z bo'yicha javoblaringizni kuzatadi: xato qilgan so'zlaringiz tez-tez, yaxshi bilganlaringiz esa kamroq so'raladi. Yangi so'zlar kichik guruhlarda qo'shiladi."
       },
       "import": {
         "q": "So'zlarni Excel yoki Google Docs'dan ko'chirsam bo'ladimi?",
-        "a": "Albatta. Ommaviy import oynasiga matnni joylashtiring, ajratuvchini tanlang (Tab, vergul yoki o'zingizniki) va natijani darhol ko'ring. CSV fayl yuklash ham mumkin."
+        "a": "Albatta. Matnni import oynasiga joylashtiring, ajratuvchini tanlang (Tab, vergul yoki o'zingizniki) va natijani darhol ko'ring. CSV fayl yuklash ham mumkin."
       },
       "privacy": {
         "q": "To'plamlarimni boshqalar ko'ra oladimi?",
@@ -96,19 +115,14 @@
       },
       "mobile": {
         "q": "Telefonda ishlaydimi?",
-        "a": "Ha. Lexa barcha qurilmalarga moslashgan: telefonda kartochkalarni surib (swipe) o'rganishingiz mumkin."
+        "a": "Ha. Lingrow barcha qurilmalarga moslashgan: telefonda kartochkalarni surib (swipe) o'rganishingiz mumkin."
       }
     },
-    "demo": {
-      "term": "Atama",
-      "definition": "Tarjima",
-      "prev": "Oldingi karta",
-      "next": "Keyingi karta",
-      "apple": "olma",
-      "journey": "sayohat",
-      "brave": "jasur",
-      "knowledge": "bilim"
-    }
+    "ctaTitle": "Bugundan boshlab yangi so'zlarni oson yodlang",
+    "ctaText": "Birinchi to'plamingizni yarating va o'rganishni boshlang.",
+    "footerTagline": "Yangi so'zlarni oson yodlash uchun eng yaxshi yordamchingiz.",
+    "rights": "© {year} Lingrow. Barcha huquqlar himoyalangan.",
+    "social": "Ijtimoiy tarmoqlar"
   },
   "errors": {
     "unauthenticated": "Avval tizimga kiring",
@@ -729,10 +743,10 @@
     "retry": "Qayta urinish"
   },
   "email": {
-    "resetSubject": "Lexa: parolni tiklash",
+    "resetSubject": "Lingrow: parolni tiklash",
     "greetingName": "Salom, {name}!",
     "greeting": "Salom!",
-    "resetIntroText": "Lexa hisobingiz parolini tiklash so'raldi. Yangi parol o'rnatish uchun havolani oching:",
+    "resetIntroText": "Lingrow hisobingiz parolini tiklash so'raldi. Yangi parol o'rnatish uchun havolani oching:",
     "resetIntroHtml": "Hisobingiz parolini tiklash so'raldi. Yangi parol o'rnatish uchun tugmani bosing.",
     "resetButton": "Yangi parol o'rnatish",
     "resetValidity": "Havola 1 soat ishlaydi va faqat bir marta ishlatiladi.",

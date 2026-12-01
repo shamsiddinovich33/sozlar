@@ -21,13 +21,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const [t, locale] = await Promise.all([getTranslations("meta"), getLocale()]);
   return {
     metadataBase: new URL(appUrl),
-    applicationName: "Lexa",
-    title: { default: t("title"), template: "%s | Lexa" },
+    applicationName: "Lingrow",
+    title: { default: t("title"), template: "%s | Lingrow" },
     description: t("description"),
     openGraph: {
       type: "website",
       locale: OG_LOCALES[locale],
-      siteName: "Lexa",
+      siteName: "Lingrow",
       title: t("title"),
       description: t("description"),
     },
