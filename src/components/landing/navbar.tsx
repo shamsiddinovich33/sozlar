@@ -26,7 +26,7 @@ export function Navbar() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && !e.defaultPrevented && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -59,7 +59,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <LanguageSwitcher className="text-lingrow-text hover:text-white" />
+          <LanguageSwitcher closeOnScroll className="hidden md:inline-flex" />
           <Link
             href="/login"
             className={cn(
@@ -109,6 +109,7 @@ export function Navbar() {
           ))}
         </nav>
         <div className="grid gap-3">
+          <LanguageSwitcher variant="inline" />
           <Link
             href="/login"
             className={cn(

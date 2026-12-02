@@ -29,7 +29,7 @@ export function TopBar({
           <Plus className="size-4" aria-hidden />
           <span className="hidden sm:inline">{t("newSet")}</span>
         </Link>
-        <LanguageSwitcher variant="pill" />
+        <LanguageSwitcher />
         <UserMenu name={name} username={username} image={image} />
       </div>
     </header>
