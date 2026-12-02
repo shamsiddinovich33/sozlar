@@ -3,32 +3,30 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
-import { BarChart3, Layers, Settings, type LucideIcon } from "lucide-react";
+import { BarChart3, Layers, type LucideIcon } from "lucide-react";
 
 import { LingrowMark } from "@/components/brand/lingrow-mark";
 import { LiveStatistics } from "@/components/landing/mockup/live-statistics";
 import { SetsProgressList } from "@/components/landing/mockup/sets-progress-list";
-import { SettingsTab } from "@/components/landing/mockup/settings-tab";
 import { LIVE_TICK_MS } from "@/components/landing/mockup/stats-mockup-data";
 import { TiltFrame } from "@/components/landing/mockup/tilt-frame";
 import { useEntrance } from "@/components/landing/mockup/use-entrance";
 import { landingFocus } from "@/components/landing/ui";
 import { cn } from "@/lib/utils";
 
-type MockupTab = "sets" | "stats" | "settings";
+type MockupTab = "sets" | "stats";
 
 const TABS: { id: MockupTab; icon: LucideIcon }[] = [
   { id: "sets", icon: Layers },
   { id: "stats", icon: BarChart3 },
-  { id: "settings", icon: Settings },
 ];
 
 /** Delay before the first "live" update, so the count-up and chart can finish first. */
 const FIRST_TICK_MS = 2600;
 
 /**
- * The app window of the statistics section ("Take charge of your learning"). Its tabs show live statistics, sets with progress rings
- * and the settings. Animations start when the window scrolls into view; the live updates run
+ * The app window of the statistics section ("Take charge of your learning"). Its tabs show live statistics and
+ * sets with progress rings. Animations start when the window scrolls into view; the live updates run
  * only while it is on screen (and never with reduced motion).
  */
 export function StatsMockup() {
@@ -41,7 +39,6 @@ export function StatsMockup() {
   const tabRefs = useRef<Record<MockupTab, HTMLButtonElement | null>>({
     sets: null,
     stats: null,
-    settings: null,
   });
 
   const live = tab === "stats" && phase === "entered" && inView && !reduceMotion;
@@ -78,7 +75,7 @@ export function StatsMockup() {
     }
   }
 
-  const label = { sets: t("sets"), stats: t("stats"), settings: t("settings") };
+  const label = { sets: t("sets"), stats: t("stats") };
 
   return (
     <TiltFrame maxTilt={5} className="w-full">
@@ -177,7 +174,6 @@ export function StatsMockup() {
                 {tab === "stats" && (
                   <LiveStatistics phase={phase} ticks={ticks} reduceMotion={reduceMotion} />
                 )}
-                {tab === "settings" && <SettingsTab interactive />}
               </motion.div>
             </AnimatePresence>
           </div>
