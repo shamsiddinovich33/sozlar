@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { AuthDivider } from "@/components/auth/auth-divider";
+import { AuthCard } from "@/components/auth/auth-card";
+import { Divider } from "@/components/auth/auth-divider";
 import { GoogleButton } from "@/components/auth/google-button";
 import { LoginForm } from "@/components/auth/login-form";
+import { authLinkClass } from "@/components/auth/styles";
 import { getAuthErrorMessage } from "@/lib/auth-errors";
 import { isPasswordResetAvailable } from "@/lib/email";
 import { withCallback } from "@/lib/redirect";
@@ -32,28 +34,21 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   const t = await getTranslations("auth");
 
   return (
-    <div className="grid gap-6">
-      <div className="grid gap-1.5">
-        <h1 className="text-2xl font-bold">{t("loginTitle")}</h1>
-        <p className="text-sm text-muted-foreground">{t("loginSubtitle")}</p>
-      </div>
+    <AuthCard title={t("loginTitle")} subtitle={t("loginSubtitle")}>
       <GoogleButton callbackUrl={callbackUrl} />
-      <AuthDivider />
+      <Divider />
       <LoginForm
         callbackUrl={callbackUrl}
         initialError={initialError}
         canResetPassword={isPasswordResetAvailable()}
         notice={first(params.reset) === "1" ? t("resetDone") : null}
       />
-      <p className="text-center text-sm text-muted-foreground">
+      <p className="text-center text-sm text-lingrow-text">
         {t("noAccount")}{" "}
-        <Link
-          href={withCallback("/register", callbackUrl)}
-          className="font-semibold text-brand-text hover:underline"
-        >
+        <Link href={withCallback("/register", callbackUrl)} className={authLinkClass}>
           {t("registerLink")}
         </Link>
       </p>
-    </div>
+    </AuthCard>
   );
 }

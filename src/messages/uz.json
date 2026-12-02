@@ -253,7 +253,13 @@
     "metaLogin": "Kirish",
     "metaRegister": "Ro'yxatdan o'tish",
     "metaForgot": "Parolni tiklash",
-    "metaReset": "Yangi parol"
+    "metaReset": "Yangi parol",
+    "backHome": "Bosh sahifaga qaytish",
+    "panelLogin": "Lug'atingizni har kuni boyitishda davom eting.",
+    "panelRegister": "Lingrow'ga qo'shiling va aqlli takrorlash bilan so'zlarni tezroq o'rganing.",
+    "trustFlashcards": "Kartochkalar va aqlli takrorlash",
+    "trustImport": "Excel, Word, Google Docs'dan import",
+    "trustProgress": "Natija va kunlik seriyani kuzating"
   },
   "common": {
     "cancel": "Bekor qilish",

@@ -2,13 +2,12 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2 } from "lucide-react";
 
 import { resetPassword } from "@/app/(auth)/actions";
-import { FormAlert } from "@/components/auth/form-alert";
+import { AuthAlert } from "@/components/auth/auth-alert";
 import { PasswordInput } from "@/components/auth/password-input";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
+import { PrimaryButton } from "@/components/auth/primary-button";
+import { authLabelClass } from "@/components/auth/styles";
 import { resetPasswordSchema } from "@/lib/validators/auth";
 import { useTranslations } from "next-intl";
 
@@ -43,37 +42,42 @@ export function ResetPasswordForm({ token }: { token: string }) {
 
   return (
     <form
-      className="grid gap-4"
+      className="lingrow-stagger grid gap-4"
       noValidate
       onSubmit={(e) => {
         e.preventDefault();
         submit();
       }}
     >
-      <FormAlert message={error} />
+      <AuthAlert message={error} />
       <div className="grid gap-2">
-        <Label htmlFor="reset-password">{t("newPassword")}</Label>
+        <label htmlFor="reset-password" className={authLabelClass}>
+          {t("newPassword")}
+        </label>
         <PasswordInput
+          variant="lingrow"
           id="reset-password"
           autoComplete="new-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <p className="text-xs text-muted-foreground">{t("passwordHint")}</p>
+        <p className="text-xs text-lingrow-subtle">{t("passwordHint")}</p>
       </div>
       <div className="grid gap-2">
-        <Label htmlFor="reset-confirm">{t("repeatPassword")}</Label>
+        <label htmlFor="reset-confirm" className={authLabelClass}>
+          {t("repeatPassword")}
+        </label>
         <PasswordInput
+          variant="lingrow"
           id="reset-confirm"
           autoComplete="new-password"
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
         />
       </div>
-      <Button type="submit" size="lg" className="mt-2 w-full" disabled={isPending || !password}>
-        {isPending && <Loader2 className="animate-spin" aria-hidden />}
+      <PrimaryButton className="mt-2" loading={isPending} disabled={!password}>
         {t("savePassword")}
-      </Button>
+      </PrimaryButton>
     </form>
   );
 }

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AuthCard } from "@/components/auth/auth-card";
 import { ResetPasswordForm } from "@/components/auth/reset-password-form";
-import { Button } from "@/components/ui/button";
 import { db } from "@/lib/db";
 import { hashResetToken, isResetTokenUsable } from "@/lib/password-reset";
 import { resetTokenSchema } from "@/lib/validators/auth";
@@ -36,23 +36,20 @@ export default async function ResetPasswordPage({
 
   if (!(await isLinkValid(token))) {
     return (
-      <div className="grid gap-4 text-center">
-        <h1 className="text-2xl font-bold">{t("linkInvalidTitle")}</h1>
-        <p className="text-sm text-muted-foreground">{t("linkInvalidText")}</p>
-        <Button asChild>
-          <Link href="/forgot-password">{t("newLink")}</Link>
-        </Button>
-      </div>
+      <AuthCard title={t("linkInvalidTitle")} subtitle={t("linkInvalidText")}>
+        <Link
+          href="/forgot-password"
+          className="inline-flex h-12 w-full items-center justify-center rounded-[10px] bg-lingrow-primary px-4 text-[15px] font-bold text-lingrow-on-primary transition-colors hover:bg-lingrow-primary-hover focus-visible:ring-[3px] focus-visible:ring-lingrow-primary/40 focus-visible:outline-none"
+        >
+          {t("newLink")}
+        </Link>
+      </AuthCard>
     );
   }
 
   return (
-    <div className="grid gap-6">
-      <div className="grid gap-1.5">
-        <h1 className="text-2xl font-bold">{t("resetTitle")}</h1>
-        <p className="text-sm text-muted-foreground">{t("resetSubtitle")}</p>
-      </div>
+    <AuthCard title={t("resetTitle")} subtitle={t("resetSubtitle")}>
       <ResetPasswordForm token={token} />
-    </div>
+    </AuthCard>
   );
 }

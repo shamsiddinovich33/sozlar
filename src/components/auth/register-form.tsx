@@ -3,24 +3,22 @@
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
 
 import { registerAction } from "@/app/(auth)/actions";
-import { FormAlert } from "@/components/auth/form-alert";
+import { AuthAlert } from "@/components/auth/auth-alert";
+import { AuthInput, type HintTone } from "@/components/auth/auth-input";
 import { PasswordInput } from "@/components/auth/password-input";
-import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { registerSchema, type RegisterInput } from "@/lib/validators/auth";
+import { PasswordStrength } from "@/components/auth/password-strength";
+import { PrimaryButton } from "@/components/auth/primary-button";
+import { Form, FormField } from "@/components/ui/form";
+import { registerSchema, usernameSchema, type RegisterInput } from "@/lib/validators/auth";
 import { useTranslations } from "next-intl";
+
+/** Live tone of the username hint: neutral until typed, then green/red by the existing rules. */
+function usernameTone(value: string): HintTone {
+  if (!value) return "neutral";
+  return usernameSchema.safeParse(value).success ? "valid" : "invalid";
+}
 
 export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
   const t = useTranslations("auth");
@@ -48,78 +46,72 @@ export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
     });
   }
 
+  const username = form.watch("username");
+  const password = form.watch("password");
+
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4" noValidate>
-        <FormAlert message={formError} />
-        <FormField
-          control={form.control}
-          name="name"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t("name")}</FormLabel>
-              <FormControl>
-                <Input autoComplete="name" placeholder={t("namePlaceholder")} {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="username"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t("username")}</FormLabel>
-              <FormControl>
-                <Input
-                  autoComplete="username"
-                  autoCapitalize="none"
-                  placeholder={t("usernamePlaceholder")}
-                  {...field}
-                />
-              </FormControl>
-              <FormDescription>{t("usernameHint")}</FormDescription>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="lingrow-stagger grid gap-4"
+        noValidate
+      >
+        <AuthAlert message={formError} />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <FormField
+            control={form.control}
+            name="name"
+            render={({ field }) => (
+              <AuthInput
+                label={t("name")}
+                autoComplete="name"
+                placeholder={t("namePlaceholder")}
+                {...field}
+              />
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="username"
+            render={({ field }) => (
+              <AuthInput
+                label={t("username")}
+                autoComplete="username"
+                autoCapitalize="none"
+                placeholder={t("usernamePlaceholder")}
+                hint={t("usernameHint")}
+                hintTone={usernameTone(username)}
+                {...field}
+              />
+            )}
+          />
+        </div>
         <FormField
           control={form.control}
           name="email"
           render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t("email")}</FormLabel>
-              <FormControl>
-                <Input
-                  type="email"
-                  autoComplete="email"
-                  placeholder={t("emailPlaceholder")}
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
+            <AuthInput
+              label={t("email")}
+              type="email"
+              autoComplete="email"
+              placeholder={t("emailPlaceholder")}
+              {...field}
+            />
           )}
         />
         <FormField
           control={form.control}
           name="password"
           render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t("password")}</FormLabel>
-              <FormControl>
-                <PasswordInput autoComplete="new-password" {...field} />
-              </FormControl>
-              <FormDescription>{t("passwordHint")}</FormDescription>
-              <FormMessage />
-            </FormItem>
+            <AuthInput label={t("password")} hint={t("passwordHint")}>
+              <PasswordInput variant="lingrow" autoComplete="new-password" {...field} />
+            </AuthInput>
           )}
         />
-        <Button type="submit" variant="cta" size="lg" className="mt-2 w-full" disabled={isPending}>
-          {isPending && <Loader2 className="animate-spin" aria-hidden />}
+        <PasswordStrength password={password} />
+        <PrimaryButton className="mt-2" loading={isPending}>
           {t("register")}
-        </Button>
+        </PrimaryButton>
       </form>
     </Form>
   );

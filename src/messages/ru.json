@@ -253,7 +253,13 @@
     "metaLogin": "Вход",
     "metaRegister": "Регистрация",
     "metaForgot": "Восстановление пароля",
-    "metaReset": "Новый пароль"
+    "metaReset": "Новый пароль",
+    "backHome": "На главную",
+    "panelLogin": "Пополняйте словарный запас каждый день.",
+    "panelRegister": "Присоединяйтесь к Lingrow и учите слова быстрее с умным повторением.",
+    "trustFlashcards": "Карточки и умное повторение",
+    "trustImport": "Импорт из Excel, Word, Google Docs",
+    "trustProgress": "Следите за прогрессом и сериями"
   },
   "common": {
     "cancel": "Отмена",

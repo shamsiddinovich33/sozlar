@@ -253,7 +253,13 @@
     "metaLogin": "Sign in",
     "metaRegister": "Sign up",
     "metaForgot": "Reset password",
-    "metaReset": "New password"
+    "metaReset": "New password",
+    "backHome": "Back to home",
+    "panelLogin": "Keep growing your vocabulary every day.",
+    "panelRegister": "Join Lingrow and learn words faster with smart repetition.",
+    "trustFlashcards": "Flashcards & smart review",
+    "trustImport": "Import from Excel, Word, Google Docs",
+    "trustProgress": "Track your progress and streaks"
   },
   "common": {
     "cancel": "Cancel",

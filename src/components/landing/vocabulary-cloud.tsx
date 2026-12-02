@@ -72,7 +72,20 @@ const PARTICLE_STYLE = (() => {
  * muted. Everything moves from one requestAnimationFrame loop writing styles through refs.
  * Hover a word to slow down and see its translation, drag to spin, move the cursor to tilt.
  */
-export function VocabularyCloud({ className }: { className?: string }) {
+export function VocabularyCloud({
+  className,
+  maxRadius,
+  maxWords,
+  srList = true,
+}: {
+  className?: string;
+  /** Caps the orbit radius (px) on every screen size */
+  maxRadius?: number;
+  /** Caps the number of words */
+  maxWords?: number;
+  /** Visually hidden list of the words for screen readers */
+  srList?: boolean;
+}) {
   const prefersReducedMotion = useReducedMotion();
   // Read after mount: the server cannot know the preference, and hydration must match.
   const [mounted, setMounted] = useState(false);
@@ -108,9 +121,17 @@ export function VocabularyCloud({ className }: { className?: string }) {
     return () => observer.disconnect();
   }, []);
 
-  const words = breakpoint === "mobile" ? CLOUD_WORDS.slice(0, CLOUD_MOBILE_COUNT) : CLOUD_WORDS;
+  const words = CLOUD_WORDS.slice(
+    0,
+    Math.min(maxWords ?? Infinity, breakpoint === "mobile" ? CLOUD_MOBILE_COUNT : Infinity),
+  );
   // Leave room for the widest word so nothing spills out of the column.
-  const radius = width ? Math.max(80, Math.min(CLOUD_RADIUS[breakpoint], width / 2 - 64)) : 0;
+  const radius = width
+    ? Math.max(
+        80,
+        Math.min(maxRadius ?? CLOUD_RADIUS[breakpoint], CLOUD_RADIUS[breakpoint], width / 2 - 64),
+      )
+    : 0;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -286,13 +307,15 @@ export function VocabularyCloud({ className }: { className?: string }) {
 
   return (
     <div className={cn("relative", className)}>
-      <ul className="sr-only">
-        {CLOUD_WORDS.map((w) => (
-          <li key={w.word}>
-            {w.word} — {w.translation}
-          </li>
-        ))}
-      </ul>
+      {srList && (
+        <ul className="sr-only">
+          {CLOUD_WORDS.map((w) => (
+            <li key={w.word}>
+              {w.word} — {w.translation}
+            </li>
+          ))}
+        </ul>
+      )}
       <div
         ref={rootRef}
         aria-hidden="true"

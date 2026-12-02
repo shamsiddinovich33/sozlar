@@ -4,21 +4,14 @@ import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2 } from "lucide-react";
 
 import { loginAction } from "@/app/(auth)/actions";
-import { FormAlert } from "@/components/auth/form-alert";
+import { AuthAlert } from "@/components/auth/auth-alert";
+import { AuthInput } from "@/components/auth/auth-input";
 import { PasswordInput } from "@/components/auth/password-input";
-import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+import { PrimaryButton } from "@/components/auth/primary-button";
+import { authLinkClass } from "@/components/auth/styles";
+import { Form, FormField } from "@/components/ui/form";
 import { loginSchema, type LoginInput } from "@/lib/validators/auth";
 import { useTranslations } from "next-intl";
 
@@ -59,62 +52,47 @@ export function LoginForm({
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4" noValidate>
-        {notice && !formError && (
-          <div
-            role="status"
-            className="flex items-start gap-2 rounded-lg border border-success/40 bg-success/10 px-3 py-2.5 text-sm text-success-text"
-          >
-            <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
-            <span>{notice}</span>
-          </div>
-        )}
-        <FormAlert message={formError} />
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="lingrow-stagger grid gap-4"
+        noValidate
+      >
+        {notice && !formError && <AuthAlert message={notice} tone="success" />}
+        <AuthAlert message={formError} />
         <FormField
           control={form.control}
           name="identifier"
           render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t("identifier")}</FormLabel>
-              <FormControl>
-                <Input
-                  autoComplete="username"
-                  autoCapitalize="none"
-                  placeholder={t("emailPlaceholder")}
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
+            <AuthInput
+              label={t("identifier")}
+              autoComplete="username"
+              autoCapitalize="none"
+              placeholder={t("emailPlaceholder")}
+              {...field}
+            />
           )}
         />
         <FormField
           control={form.control}
           name="password"
           render={({ field }) => (
-            <FormItem>
-              <div className="flex items-center justify-between gap-2">
-                <FormLabel>{t("password")}</FormLabel>
-                {canResetPassword && (
-                  <Link
-                    href="/forgot-password"
-                    className="text-sm font-semibold text-brand-text hover:underline"
-                  >
+            <AuthInput
+              label={t("password")}
+              labelAside={
+                canResetPassword && (
+                  <Link href="/forgot-password" className={`text-sm ${authLinkClass}`}>
                     {t("forgot")}
                   </Link>
-                )}
-              </div>
-              <FormControl>
-                <PasswordInput autoComplete="current-password" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
+                )
+              }
+            >
+              <PasswordInput variant="lingrow" autoComplete="current-password" {...field} />
+            </AuthInput>
           )}
         />
-        <Button type="submit" size="lg" className="mt-2 w-full" disabled={isPending}>
-          {isPending && <Loader2 className="animate-spin" aria-hidden />}
+        <PrimaryButton className="mt-2" loading={isPending}>
           {t("signIn")}
-        </Button>
+        </PrimaryButton>
       </form>
     </Form>
   );

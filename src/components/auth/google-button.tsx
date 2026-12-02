@@ -4,7 +4,8 @@ import { useFormStatus } from "react-dom";
 import { Loader2 } from "lucide-react";
 
 import { googleSignInAction } from "@/app/(auth)/actions";
-import { Button } from "@/components/ui/button";
+import { authFocus } from "@/components/auth/styles";
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
 function GoogleIcon() {
@@ -33,16 +34,17 @@ function GoogleIcon() {
 function SubmitButton({ label }: { label: string }) {
   const { pending } = useFormStatus();
   return (
-    <Button
+    <button
       type="submit"
-      variant="outline"
-      size="lg"
-      className="h-auto min-h-12 w-full py-2 whitespace-normal"
       disabled={pending}
+      className={cn(
+        "inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[10px] border border-white/[0.12] bg-transparent px-4 py-2 text-sm font-semibold text-white transition-[background-color,border-color] duration-150 hover:border-white/20 hover:bg-white/[0.04] disabled:pointer-events-none disabled:opacity-70 motion-reduce:transition-none",
+        authFocus,
+      )}
     >
-      {pending ? <Loader2 className="animate-spin" aria-hidden /> : <GoogleIcon />}
+      {pending ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <GoogleIcon />}
       {label}
-    </Button>
+    </button>
   );
 }
 
