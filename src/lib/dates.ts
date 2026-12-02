@@ -30,6 +30,19 @@ export function toDayKey(date: Date, timeZone: string = APP_TIME_ZONE): string {
   return new Date(localDay(date, timeZone).dayStart).toISOString().slice(0, 10);
 }
 
+/** The instant a calendar day ("YYYY-MM-DD") starts in `timeZone`. */
+export function dayStartInstant(dayKey: string, timeZone: string = APP_TIME_ZONE): Date {
+  const utcMidnight = Date.parse(`${dayKey}T00:00:00Z`);
+  const offset = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "longOffset" })
+    .formatToParts(new Date(utcMidnight))
+    .find((p) => p.type === "timeZoneName")?.value; // e.g. "GMT+05:00" (or "GMT" for UTC)
+  const match = offset?.match(/GMT([+-])(\d{2}):(\d{2})/);
+  const offsetMs = match
+    ? (match[1] === "-" ? -1 : 1) * (Number(match[2]) * 60 + Number(match[3])) * 60_000
+    : 0;
+  return new Date(utcMidnight - offsetMs);
+}
+
 /** Shifts a "YYYY-MM-DD" day key by `days` (may be negative). */
 export function addDays(dayKey: string, days: number): string {
   const t = Date.parse(`${dayKey}T00:00:00Z`) + days * DAY_MS;

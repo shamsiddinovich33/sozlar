@@ -46,7 +46,7 @@ export default function GlobalError({
           minHeight: "100dvh",
           display: "grid",
           placeItems: "center",
-          background: "#0A0A2E",
+          background: "#0A1230",
           color: "#F6F7FB",
           fontFamily: "system-ui, sans-serif",
           textAlign: "center",
@@ -55,7 +55,7 @@ export default function GlobalError({
       >
         <div role="alert">
           <h1 style={{ fontSize: 24 }}>{text.title}</h1>
-          <p style={{ color: "#A8B1CF" }}>{text.text}</p>
+          <p style={{ color: "#A9B4D0" }}>{text.text}</p>
           <button
             type="button"
             onClick={reset}
@@ -64,8 +64,8 @@ export default function GlobalError({
               padding: "10px 20px",
               borderRadius: 8,
               border: 0,
-              background: "#4255FF",
-              color: "#fff",
+              background: "#FF6A13",
+              color: "#0A1230",
               fontWeight: 600,
               cursor: "pointer",
             }}

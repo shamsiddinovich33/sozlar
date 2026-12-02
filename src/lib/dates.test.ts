@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  dayStartInstant,
   formatDay,
   formatRelative,
   formatRelativeUz,
@@ -85,5 +86,14 @@ describe("locale-aware formatting", () => {
     expect(formatRelative(fiveMin, "ru", now)).toBe("5 минут назад");
     expect(formatRelative(fiveMin, "en", now)).toBe("5 minutes ago");
     expect(formatRelative(new Date("2026-10-22T09:00:00+05:00"), "en", now)).toBe("yesterday");
+  });
+});
+
+describe("dayStartInstant", () => {
+  it("returns local midnight of the app time zone", () => {
+    expect(dayStartInstant("2026-03-10").toISOString()).toBe("2026-03-09T19:00:00.000Z");
+  });
+  it("handles UTC", () => {
+    expect(dayStartInstant("2026-03-10", "UTC").toISOString()).toBe("2026-03-10T00:00:00.000Z");
   });
 });

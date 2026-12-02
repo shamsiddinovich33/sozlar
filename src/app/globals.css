@@ -4,18 +4,19 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Brand palette (fixed across themes).
+ * Brand palette (fixed). The app is navy-only and uses the Lingrow colors: "brand" and
+ * "accent-yellow" are the Lingrow orange, "error" is red so it never looks like the primary.
  * Semantic tokens below map to shadcn/ui variable names.
  */
 @theme {
-  --color-navy: #0a0a2e;
-  --color-surface: #2e3856;
-  --color-brand: #4255ff;
-  --color-brand-hover: #3346e6;
-  --color-success: #23b26d;
-  --color-error: #ff7a1a;
-  --color-accent-yellow: #ffcd1f;
-  --color-accent-yellow-hover: #f5bf00;
+  --color-navy: #0a1230;
+  --color-surface: #121d45;
+  --color-brand: #ff6a13;
+  --color-brand-hover: #ff7f33;
+  --color-success: #34d399;
+  --color-error: #f87171;
+  --color-accent-yellow: #ff6a13;
+  --color-accent-yellow-hover: #ff7f33;
 
   /*
    * Lingrow brand (landing page). Prefixed "lingrow-" because shadcn/ui already owns
@@ -115,35 +116,36 @@
   --heat-4: #2533b8;
 }
 
-/* Dark theme (default) */
+/* Dark theme: the only theme of the app, in Lingrow colors */
 .dark {
-  --background: #0a0a2e;
-  --foreground: #f6f7fb;
-  --card: #2e3856;
-  --card-foreground: #f6f7fb;
-  --popover: #2e3856;
-  --popover-foreground: #f6f7fb;
-  --primary: #4255ff;
-  --primary-foreground: #ffffff;
-  --secondary: #1d2547;
-  --secondary-foreground: #f6f7fb;
-  --muted: #1d2547;
-  --muted-foreground: #a8b1cf;
-  --accent: #3a4466;
-  --accent-foreground: #f6f7fb;
-  --destructive: #ff7a1a;
-  --border: #3a4466;
-  --input: #3a4466;
-  --ring: #4255ff;
-  --success-text: #5ee49b;
-  --error-text: #ffbe96;
-  --brand-text: #bcc2ff;
-  /* On the dark surface more activity is brighter */
-  --heat-0: #1d2547;
-  --heat-1: #28368f;
-  --heat-2: #3646cc;
-  --heat-3: #5f6dff;
-  --heat-4: #a9b0ff;
+  --background: #0a1230;
+  --foreground: #ffffff;
+  --card: #121d45;
+  --card-foreground: #ffffff;
+  --popover: #121d45;
+  --popover-foreground: #ffffff;
+  /* Navy text on orange keeps 6.6:1 contrast */
+  --primary: #ff6a13;
+  --primary-foreground: #0a1230;
+  --secondary: #0d1738;
+  --secondary-foreground: #ffffff;
+  --muted: #0d1738;
+  --muted-foreground: #a9b4d0;
+  --accent: #1a2550;
+  --accent-foreground: #ffffff;
+  --destructive: #f87171;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.1);
+  --ring: #ff6a13;
+  --success-text: #34d399;
+  --error-text: #fca5a5;
+  --brand-text: #ff7f33;
+  /* Activity heatmap: navy → orange for more activity */
+  --heat-0: #1a2550;
+  --heat-1: #5c2c1c;
+  --heat-2: #a8420f;
+  --heat-3: #ff6a13;
+  --heat-4: #ffa066;
 }
 
 @layer base {
@@ -284,5 +286,36 @@
   }
   .lingrow-stagger > :nth-child(12) {
     animation-delay: 0.5s;
+  }
+}
+
+/* Skeleton shimmer */
+@keyframes lingrow-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+/* Dashboard: cards slide in one after another (50ms apart) */
+@media (prefers-reduced-motion: no-preference) {
+  .lingrow-stagger-50 > * {
+    animation: lingrow-auth-in 0.35s ease-out backwards;
+  }
+  .lingrow-stagger-50 > :nth-child(1) {
+    animation-delay: 0s;
+  }
+  .lingrow-stagger-50 > :nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  .lingrow-stagger-50 > :nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  .lingrow-stagger-50 > :nth-child(4) {
+    animation-delay: 0.15s;
+  }
+  .lingrow-stagger-50 > :nth-child(5) {
+    animation-delay: 0.2s;
+  }
+  .lingrow-stagger-50 > :nth-child(6) {
+    animation-delay: 0.25s;
   }
 }

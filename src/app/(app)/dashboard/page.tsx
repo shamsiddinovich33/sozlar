@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { BookOpenText } from "lucide-react";
 
-import { ContinueCarousel } from "@/components/dashboard/continue-carousel";
-import { EmptyState } from "@/components/sets/empty-state";
-import { SetListItem } from "@/components/sets/set-list-item";
-import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/dashboard/empty-state";
+import { SetCard } from "@/components/dashboard/set-card";
+import { SetListItem } from "@/components/dashboard/set-list-item";
+import { StreakBadge } from "@/components/dashboard/streak-badge";
+import { TodayStudyCard } from "@/components/dashboard/today-study-card";
+import { Card } from "@/components/dashboard/card";
+import { getDashboardData } from "@/lib/queries/dashboard";
 import { requireUser } from "@/lib/session";
-import { getContinueSets, getRecentSets } from "@/lib/queries/sets";
 import { getTranslations } from "next-intl/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,49 +16,61 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function DashboardPage() {
   const user = await requireUser();
-  const [continueSets, recentSets] = await Promise.all([
-    getContinueSets(user.id),
-    getRecentSets(user.id),
-  ]);
-  const firstName = user.name?.split(" ")[0] ?? user.username;
+  const data = await getDashboardData(user.id);
+  const firstName = user.name?.trim().split(/\s+/)[0] || user.username || "";
   const t = await getTranslations("dashboard");
 
   return (
-    <div className="grid grid-cols-1 gap-10">
-      <h1 className="text-2xl font-bold sm:text-3xl">{t("hello", { name: firstName ?? "" })}</h1>
+    <div className="lingrow-stagger-50 mx-auto grid w-full max-w-[960px] grid-cols-1 gap-10">
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="text-[28px] leading-tight font-extrabold tracking-tight text-white sm:text-[32px]">
+          {t("hello", { name: firstName })}
+        </h1>
+        <StreakBadge days={data.streak} />
+      </div>
 
-      {continueSets.length > 0 && (
+      {data.isEmpty ? (
+        <EmptyState />
+      ) : (
+        <TodayStudyCard
+          today={data.today}
+          practicedToday={data.practicedToday}
+          dailyGoal={data.dailyGoal}
+        />
+      )}
+
+      {data.continueSets.length > 0 && (
         <section aria-labelledby="continue-title" className="grid grid-cols-1 gap-4">
-          <h2 id="continue-title" className="flex h-10 items-center text-lg font-bold">
-            {t("continue")}
+          <h2 id="continue-title" className="text-lg font-bold text-white">
+            {t("continueLearning")}
           </h2>
-          <ContinueCarousel sets={continueSets} />
+          <ul
+            aria-label={t("carousel")}
+            className="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-4 overflow-x-auto px-4 pt-1 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+          >
+            {data.continueSets.map((set) => (
+              <li key={set.id} className="w-[78%] shrink-0 snap-start sm:w-auto">
+                <SetCard set={set} />
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
-      <section aria-labelledby="recent-title" className="grid gap-4">
-        <h2 id="recent-title" className="text-lg font-bold">
-          {t("recent")}
-        </h2>
-        {recentSets.length > 0 ? (
-          <ul className="grid gap-3 lg:grid-cols-2">
-            {recentSets.map((set) => (
-              <SetListItem key={set.id} set={set} />
-            ))}
-          </ul>
-        ) : (
-          <EmptyState
-            icon={BookOpenText}
-            title={t("emptyTitle")}
-            description={t("emptyText")}
-            action={
-              <Button asChild variant="cta" size="lg">
-                <Link href="/sets/new">{t("emptyAction")}</Link>
-              </Button>
-            }
-          />
-        )}
-      </section>
+      {data.recentSets.length > 0 && (
+        <section aria-labelledby="recent-title" className="grid gap-4">
+          <h2 id="recent-title" className="text-lg font-bold text-white">
+            {t("recentSets")}
+          </h2>
+          <Card className="overflow-hidden">
+            <ul className="divide-y divide-white/[0.06]">
+              {data.recentSets.map((set) => (
+                <SetListItem key={set.id} set={set} />
+              ))}
+            </ul>
+          </Card>
+        </section>
+      )}
     </div>
   );
 }

@@ -9,7 +9,7 @@ import { PERIOD_STATS, type StatsPeriod } from "@/components/landing/mockup/mock
 import { PeriodMenu } from "@/components/landing/mockup/period-menu";
 import { ProgressChart } from "@/components/landing/mockup/progress-chart";
 import { RECENT_VISIBLE, RECENT_WORDS } from "@/components/landing/mockup/stats-mockup-data";
-import { useCountUp } from "@/components/landing/mockup/use-count-up";
+import { useCountUp } from "@/hooks/use-count-up";
 import { cn } from "@/lib/utils";
 
 export type EntrancePhase = "static" | "hidden" | "entered";

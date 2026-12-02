@@ -63,6 +63,7 @@ describe("messages", () => {
         mastered: 1,
         total: 2,
         done: 1,
+        goal: 20,
         position: 2,
         number: 1,
         skipped: 1,

@@ -12,7 +12,6 @@ import { LanguageSetting } from "@/components/profile/language-setting";
 import { PasswordForm } from "@/components/profile/password-form";
 import { ProfileForm } from "@/components/profile/profile-form";
 import { StatTiles } from "@/components/profile/stat-tiles";
-import { ThemeSetting } from "@/components/profile/theme-setting";
 import { auth } from "@/lib/auth";
 import { getCloudinaryConfig } from "@/lib/cloudinary";
 import { formatRelative } from "@/lib/dates";
@@ -142,9 +141,6 @@ export default async function ProfilePage() {
           description={t("languageText")}
         >
           <LanguageSetting />
-        </SettingsSection>
-        <SettingsSection id="settings-theme" title={t("theme")}>
-          <ThemeSetting />
         </SettingsSection>
         <SettingsSection
           id="settings-danger"

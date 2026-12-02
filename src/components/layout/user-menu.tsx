@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useTheme } from "next-themes";
 import { useTranslations } from "next-intl";
-import { LogOut, Moon, Sun, UserRound } from "lucide-react";
+import { LogOut, Settings, UserRound } from "lucide-react";
 
 import { signOutAction } from "@/app/(app)/actions";
 import { UserAvatar, getInitials } from "@/components/layout/user-avatar";
@@ -24,16 +23,14 @@ type UserMenuProps = {
 
 export function UserMenu({ name, username, image }: UserMenuProps) {
   const t = useTranslations("nav");
-  const { resolvedTheme, setTheme } = useTheme();
-  const isDark = resolvedTheme !== "light";
 
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger
         aria-label={t("userMenu", { initials: getInitials(name ?? username) })}
-        className="cursor-pointer rounded-full focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none"
+        className="cursor-pointer rounded-full ring-2 ring-transparent transition-shadow hover:ring-white/15 focus-visible:ring-[3px] focus-visible:ring-lingrow-primary/60 focus-visible:outline-none"
       >
-        <UserAvatar name={name} image={image} />
+        <UserAvatar name={name} image={image} className="size-9" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel className="grid gap-0.5">
@@ -49,14 +46,11 @@ export function UserMenu({ name, username, image }: UserMenuProps) {
             {t("profile")}
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem
-          onSelect={(e) => {
-            e.preventDefault();
-            setTheme(isDark ? "light" : "dark");
-          }}
-        >
-          {isDark ? <Sun aria-hidden /> : <Moon aria-hidden />}
-          {isDark ? t("lightMode") : t("darkMode")}
+        <DropdownMenuItem asChild>
+          <Link href="/profile#settings-title">
+            <Settings aria-hidden />
+            {t("settings")}
+          </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onSelect={() => void signOutAction()}>
