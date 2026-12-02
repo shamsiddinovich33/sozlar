@@ -2,66 +2,6 @@
  * Demo content of the landing-page app mockups. Nothing here is real user data.
  */
 
-export type MockupWord = {
-  word: string;
-  ipa: string;
-  /** Translation shown on the back of the card, per interface language */
-  translation: { uz: string; ru: string; en: string };
-};
-
-export const DEMO_WORDS: readonly MockupWord[] = [
-  {
-    word: "opportunity",
-    ipa: "/ˌɒpəˈtjuːnəti/",
-    translation: { uz: "imkoniyat", ru: "возможность", en: "a good chance" },
-  },
-  {
-    word: "achieve",
-    ipa: "/əˈtʃiːv/",
-    translation: { uz: "erishmoq", ru: "достигать", en: "to reach a goal" },
-  },
-  {
-    word: "improve",
-    ipa: "/ɪmˈpruːv/",
-    translation: { uz: "yaxshilamoq", ru: "улучшать", en: "to make better" },
-  },
-  {
-    word: "challenge",
-    ipa: "/ˈtʃælɪndʒ/",
-    translation: { uz: "qiyinchilik", ru: "трудность", en: "a hard task" },
-  },
-  {
-    word: "confident",
-    ipa: "/ˈkɒnfɪdənt/",
-    translation: { uz: "ishonchli", ru: "уверенный", en: "sure of yourself" },
-  },
-  {
-    word: "knowledge",
-    ipa: "/ˈnɒlɪdʒ/",
-    translation: { uz: "bilim", ru: "знание", en: "what you know" },
-  },
-  {
-    word: "progress",
-    ipa: "/ˈprəʊɡres/",
-    translation: { uz: "rivojlanish", ru: "прогресс", en: "moving forward" },
-  },
-  {
-    word: "remember",
-    ipa: "/rɪˈmembə/",
-    translation: { uz: "eslamoq", ru: "помнить", en: "to keep in mind" },
-  },
-  {
-    word: "practice",
-    ipa: "/ˈpræktɪs/",
-    translation: { uz: "mashq qilmoq", ru: "практиковаться", en: "to train often" },
-  },
-  {
-    word: "success",
-    ipa: "/səkˈses/",
-    translation: { uz: "muvaffaqiyat", ru: "успех", en: "reaching your goal" },
-  },
-];
-
 export type StatsPeriod = "7" | "30" | "90";
 export const STATS_PERIODS: readonly StatsPeriod[] = ["7", "30", "90"];
 
@@ -96,6 +36,3 @@ export const PERIOD_STATS: Record<StatsPeriod, PeriodStats> = {
 export const WEEKLY_ANSWERS: readonly number[] = [42, 65, 38, 80, 56, 92, 70];
 
 export const DEFAULT_STATS = { sets: 12, mastered: 824, streak: 24 } as const;
-
-/** Seconds between automatic flashcard changes in the hero mockup. */
-export const AUTOPLAY_MS = 4000;

@@ -57,12 +57,7 @@
       "progress": "Progress",
       "region": "Lingrow ilovasi namunasi",
       "tabs": "Ilova bo'limlari",
-      "prev": "Oldingi so'z",
       "next": "Keyingi so'z",
-      "listen": "Talaffuzni eshitish",
-      "flip": "Kartani aylantirish: {word}",
-      "flipBack": "Kartani qaytarish: {word}",
-      "cardCount": "{current} / {total}",
       "weekly": "Haftalik faollik",
       "statsCaption": "Qancha so'z o'rganganingizni kuzating va kunlik seriyangizni uzmang.",
       "last7": "So'nggi 7 kun",
@@ -80,7 +75,10 @@
       "live": "Jonli",
       "setWords": "{count} so'z",
       "setProgress": "{title}: {percent}% yodlangan",
-      "mySets": "Mening to'plamlarim"
+      "mySets": "Mening to'plamlarim",
+      "scramble": "So'z yig'ish",
+      "wordOf": "So'z {current} / {total}",
+      "scrambleHint": "Keyingi so'z uchun bosing"
     },
     "featuresTitle": "So'zlarni o'rganish uchun kerakli barcha imkoniyatlar",
     "featureItems": {

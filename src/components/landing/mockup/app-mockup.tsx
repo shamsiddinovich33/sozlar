@@ -6,10 +6,11 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BarChart3, Layers, Settings, type LucideIcon } from "lucide-react";
 
 import { LingrowMark } from "@/components/brand/lingrow-mark";
-import { SetsTab } from "@/components/landing/mockup/sets-tab";
 import { SettingsTab } from "@/components/landing/mockup/settings-tab";
 import { StatisticsTab } from "@/components/landing/mockup/statistics-tab";
 import { TiltFrame } from "@/components/landing/mockup/tilt-frame";
+import { WordScramble } from "@/components/landing/mockup/word-scramble";
+import { SCRAMBLE_TIMING } from "@/components/landing/mockup/word-scramble-data";
 import { landingFocus } from "@/components/landing/ui";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +24,7 @@ const TABS: { id: MockupTab; icon: LucideIcon }[] = [
 
 /**
  * The Lingrow app window shown on the landing page. `size="hero"` is the tilted window next to
- * the headline (flashcards autoplay, compact statistics); `size="panel"` sits in the statistics
+ * the headline (word scramble, compact statistics); `size="panel"` sits in the statistics
  * section (full statistics with the progress chart). The window keeps its size on every tab.
  */
 export function AppMockup({
@@ -40,6 +41,7 @@ export function AppMockup({
   const reduceMotion = useReducedMotion();
   const [tab, setTab] = useState<MockupTab>(initialTab);
   const [wordIndex, setWordIndex] = useState(0);
+  const [scrambleStarted, setScrambleStarted] = useState(false);
   const tabRefs = useRef<Record<MockupTab, HTMLButtonElement | null>>({
     sets: null,
     stats: null,
@@ -162,11 +164,14 @@ export function AppMockup({
                 transition={{ duration: 0.2, ease: "easeOut" }}
               >
                 {tab === "sets" && (
-                  <SetsTab
+                  <WordScramble
                     interactive={interactive}
-                    autoplay={size === "hero"}
                     index={wordIndex}
                     onIndexChange={setWordIndex}
+                    startDelayMs={
+                      scrambleStarted ? SCRAMBLE_TIMING.resume : SCRAMBLE_TIMING.firstStart
+                    }
+                    onStarted={() => setScrambleStarted(true)}
                   />
                 )}
                 {tab === "stats" && (
