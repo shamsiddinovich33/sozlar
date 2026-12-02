@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { XIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 
@@ -30,6 +31,28 @@ function DialogOverlay({
   );
 }
 
+/**
+ * Remembers what had focus when a dialog opened and moves focus back there on close, also for
+ * dialogs opened from state rather than from a Dialog.Trigger.
+ */
+function useReturnFocus() {
+  const openerRef = React.useRef<HTMLElement | null>(null);
+  return {
+    // Runs before Radix moves focus into the dialog, so the opener still has it.
+    onOpen: () => {
+      openerRef.current = document.activeElement as HTMLElement | null;
+    },
+    onClose: (e: Event) => {
+      const opener = openerRef.current;
+      openerRef.current = null;
+      if (e.defaultPrevented || !opener || opener === document.body) return;
+      if (!document.contains(opener)) return;
+      e.preventDefault();
+      opener.focus();
+    },
+  };
+}
+
 type DialogContentProps = React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
 };
@@ -38,8 +61,12 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
   ...props
 }: DialogContentProps) {
+  const t = useTranslations("common");
+  const returnFocus = useReturnFocus();
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -49,6 +76,15 @@ function DialogContent({
           "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border bg-popover p-6 text-popover-foreground shadow-lg duration-200 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-w-lg",
           className,
         )}
+        aria-modal="true"
+        onOpenAutoFocus={(e) => {
+          returnFocus.onOpen();
+          onOpenAutoFocus?.(e);
+        }}
+        onCloseAutoFocus={(e) => {
+          onCloseAutoFocus?.(e);
+          returnFocus.onClose(e);
+        }}
         {...props}
       >
         {children}
@@ -58,7 +94,7 @@ function DialogContent({
             className="absolute top-4 right-4 cursor-pointer rounded-md p-1 opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none [&_svg]:size-4"
           >
             <XIcon />
-            <span className="sr-only">Yopish</span>
+            <span className="sr-only">{t("close")}</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>

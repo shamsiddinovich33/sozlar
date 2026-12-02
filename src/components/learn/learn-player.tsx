@@ -17,14 +17,18 @@ import { SpeakButton } from "@/components/flashcard/card-tool-buttons";
 import { CheckinDialog } from "@/components/learn/checkin-dialog";
 import { ChoiceOptions } from "@/components/learn/choice-options";
 import { LearnProgress } from "@/components/learn/learn-progress";
-import { LearnSettingsDialog } from "@/components/learn/learn-settings-dialog";
 import { LearnSummary } from "@/components/learn/learn-summary";
+import { ResumeCard } from "@/components/learn/resume/resume-card";
+import { SettingsDrawer } from "@/components/learn/resume/settings-drawer";
 import { TypedAnswer } from "@/components/learn/typed-answer";
 import { ConfirmDialog } from "@/components/sets/confirm-dialog";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useSpeech } from "@/hooks/use-speech";
 import {
+  BATCH_SIZE,
   CHECKIN_EVERY,
+  createSession,
   HARD_ERROR_RATE,
   errorRate,
   hardCardIds,
@@ -113,6 +117,16 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved, langs }: Lear
   const savedInProgress = saved.filter(
     (p) => p.mastery !== "MASTERED" && p.correctCount + p.wrongCount > 0,
   ).length;
+  // What "Continue" will ask first: the cards the existing session logic activates on resume.
+  const nextSession = useMemo(() => {
+    const preview = createSession(allIds, saved, "mastery");
+    const byId = new Map(cards.map((c) => [c.id, c]));
+    const words = preview.activeIds
+      .filter((id) => preview.progress[id]?.mastery !== "MASTERED")
+      .map((id) => byId.get(id)?.term ?? "")
+      .filter(Boolean);
+    return { round: Math.max(1, Math.ceil(preview.activeIds.length / BATCH_SIZE)), words };
+  }, [allIds, saved, cards]);
 
   const submit = useMutation({
     mutationFn: async (event: AnswerEvent) => {
@@ -217,39 +231,46 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved, langs }: Lear
 
   const header = (
     <div className="flex items-center justify-between gap-3">
-      <Button asChild variant="ghost" className="-ml-3">
-        <Link href={`/sets/${setId}`}>
-          <ArrowLeft aria-hidden />
-          <span className="max-w-48 truncate sm:max-w-80">{title}</span>
-        </Link>
-      </Button>
-      <Button
-        variant="ghost"
-        size="icon"
-        onClick={() => setSettingsOpen(true)}
-        aria-label={t("settings")}
+      <Link
+        href={`/sets/${setId}`}
+        className="-ml-2 inline-flex min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold text-white transition-colors hover:text-lingrow-primary-hover focus-visible:ring-[3px] focus-visible:ring-lingrow-primary/40 focus-visible:outline-none"
       >
-        <Settings2 />
-      </Button>
+        <ArrowLeft className="size-4 shrink-0" aria-hidden />
+        <span className="max-w-48 truncate sm:max-w-80">{title}</span>
+      </Link>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <button
+            type="button"
+            onClick={() => setSettingsOpen(true)}
+            aria-label={t("sessionSettings")}
+            className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-[10px] border border-white/10 text-lingrow-text transition-colors hover:border-lingrow-primary/45 hover:text-lingrow-primary-hover focus-visible:ring-[3px] focus-visible:ring-lingrow-primary/40 focus-visible:outline-none"
+          >
+            <Settings2 className="size-4" aria-hidden />
+          </button>
+        </TooltipTrigger>
+        <TooltipContent side="bottom">{t("sessionSettings")}</TooltipContent>
+      </Tooltip>
     </div>
   );
 
   const dialogs = (
     <>
-      <LearnSettingsDialog
+      <SettingsDrawer
         open={settingsOpen}
         onOpenChange={setSettingsOpen}
         promptSide={promptSide}
         onPromptSideChange={(side) => useLearnStore.getState().setPromptSide(side)}
         questionMode={questionMode}
         onQuestionModeChange={changeQuestionMode}
+        example={cards[0]}
       />
       <ConfirmDialog
         open={confirmRestart}
         onOpenChange={setConfirmRestart}
-        title={t("restart")}
-        description={t("restartText")}
-        confirmLabel={t("restart")}
+        title={t("resetTitle")}
+        description={t("resetText", { percent: savedPercent })}
+        confirmLabel={t("resetConfirm")}
         onConfirm={restartFromScratch}
       />
     </>
@@ -261,8 +282,8 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved, langs }: Lear
     return (
       <div className="mx-auto grid w-full max-w-3xl grid-cols-1 gap-6">
         {header}
-        <section className="grid justify-items-center gap-5 rounded-2xl bg-card p-8 text-center sm:p-10">
-          {allMasteredOnLoad ? (
+        {allMasteredOnLoad ? (
+          <section className="mx-auto grid w-full max-w-[640px] justify-items-center gap-5 rounded-2xl border border-lingrow-border bg-lingrow-card p-8 text-center sm:p-10">
             <>
               <h2 className="text-2xl font-bold">{t("allMastered")}</h2>
               <p className="text-muted-foreground">{t("allMasteredText")}</p>
@@ -277,36 +298,23 @@ export function LearnPlayer({ setId, title, isOwner, cards, saved, langs }: Lear
                 </Button>
               </div>
             </>
-          ) : (
-            <>
-              <h2 className="text-2xl font-bold">{t("welcome")}</h2>
-              <p className="text-lg">
-                {t.rich("welcomeText", {
-                  percent: savedPercent,
-                  b: (chunks) => <span className="font-bold text-success-text">{chunks}</span>,
-                })}
-              </p>
-              {savedInProgress > 0 && (
-                <p className="text-muted-foreground">
-                  {t("inProgress", { count: savedInProgress })}
-                </p>
-              )}
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Button
-                  variant="cta"
-                  size="lg"
-                  onClick={() => begin(allIds, saved, "mastery")}
-                  autoFocus
-                >
-                  {t("continue")}
-                </Button>
-                <Button variant="outline" size="lg" onClick={() => setConfirmRestart(true)}>
-                  {t("restart")}
-                </Button>
-              </div>
-            </>
-          )}
-        </section>
+          </section>
+        ) : (
+          <ResumeCard
+            stats={{
+              percent: savedPercent,
+              mastered: savedMastered,
+              learning: savedInProgress,
+              fresh: Math.max(0, cards.length - savedMastered - savedInProgress),
+            }}
+            next={nextSession}
+            questionMode={questionMode}
+            promptSide={promptSide}
+            onContinue={() => begin(allIds, saved, "mastery")}
+            onStartOver={() => setConfirmRestart(true)}
+            onOpenSettings={() => setSettingsOpen(true)}
+          />
+        )}
         {dialogs}
       </div>
     );
