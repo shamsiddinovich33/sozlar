@@ -1,9 +1,9 @@
 import { useTranslations } from "next-intl";
 import { ArrowRight, PlayCircle, Sparkles } from "lucide-react";
 
-import { AppMockup } from "@/components/landing/mockup/app-mockup";
 import { Reveal } from "@/components/landing/reveal";
 import { Badge, OutlineLink, PrimaryLink } from "@/components/landing/ui";
+import { VocabularyCloud } from "@/components/landing/vocabulary-cloud";
 
 export function Hero() {
   const t = useTranslations("landing.hero");
@@ -32,12 +32,8 @@ export function Hero() {
             </OutlineLink>
           </div>
         </Reveal>
-        {/* Rises in on load, then floats gently (both CSS, off with reduced motion) */}
-        <div className="flex min-w-0 justify-center px-2 motion-safe:animate-[lingrow-rise_0.8s_ease-out_0.1s_both] lg:justify-end">
-          <div className="w-full max-w-xl motion-safe:animate-[lingrow-float_6s_ease-in-out_1s_infinite]">
-            <AppMockup initialTab="sets" size="hero" />
-          </div>
-        </div>
+        {/* Decorative orbiting vocabulary (fixed height per breakpoint, so nothing jumps) */}
+        <VocabularyCloud className="h-[20rem] w-full min-w-0 sm:h-[24rem] lg:h-[32rem]" />
       </div>
     </section>
   );

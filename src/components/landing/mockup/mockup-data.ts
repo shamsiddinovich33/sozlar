@@ -31,8 +31,3 @@ export const PERIOD_STATS: Record<StatsPeriod, PeriodStats> = {
     stepDays: 7,
   },
 };
-
-/** The compact (hero) Statistics tab: answers per weekday, Monday first. */
-export const WEEKLY_ANSWERS: readonly number[] = [42, 65, 38, 80, 56, 92, 70];
-
-export const DEFAULT_STATS = { sets: 12, mastered: 824, streak: 24 } as const;

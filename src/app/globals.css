@@ -36,6 +36,7 @@
   --color-lingrow-heading: #ffffff;
   --color-lingrow-text: #a9b4d0;
   /* Small text: #6e7a9e from the design gave only 4.2:1 on the navy background */
+  --color-lingrow-muted: #6e7a9e;
   --color-lingrow-subtle: #7f8bb0;
   /* CTA banner: darker oranges so white text keeps at least 4.7:1 */
   --color-lingrow-cta-from: #cc4409;
@@ -179,37 +180,6 @@
 }
 
 /* Landing-page mockups (used through motion-safe:animate-[...], so off with reduced motion) */
-@keyframes lingrow-rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes lingrow-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-@keyframes lingrow-flicker {
-  0%,
-  100% {
-    transform: scale(1) rotate(0deg);
-  }
-  40% {
-    transform: scale(1.12) rotate(-4deg);
-  }
-  70% {
-    transform: scale(0.96) rotate(3deg);
-  }
-}
 @keyframes lingrow-burn {
   0%,
   100% {
@@ -240,5 +210,26 @@
   }
   100% {
     transform: scale(1);
+  }
+}
+@keyframes lingrow-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+@keyframes lingrow-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(6px, -8px);
+  }
+  66% {
+    transform: translate(-5px, 4px);
   }
 }

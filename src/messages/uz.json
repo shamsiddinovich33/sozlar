@@ -57,9 +57,6 @@
       "progress": "Progress",
       "region": "Lingrow ilovasi namunasi",
       "tabs": "Ilova bo'limlari",
-      "next": "Keyingi so'z",
-      "weekly": "Haftalik faollik",
-      "statsCaption": "Qancha so'z o'rganganingizni kuzating va kunlik seriyangizni uzmang.",
       "last7": "So'nggi 7 kun",
       "last90": "So'nggi 90 kun",
       "period": "Davr",
@@ -75,10 +72,7 @@
       "live": "Jonli",
       "setWords": "{count} so'z",
       "setProgress": "{title}: {percent}% yodlangan",
-      "mySets": "Mening to'plamlarim",
-      "scramble": "So'z yig'ish",
-      "wordOf": "So'z {current} / {total}",
-      "scrambleHint": "Keyingi so'z uchun bosing"
+      "mySets": "Mening to'plamlarim"
     },
     "featuresTitle": "So'zlarni o'rganish uchun kerakli barcha imkoniyatlar",
     "featureItems": {

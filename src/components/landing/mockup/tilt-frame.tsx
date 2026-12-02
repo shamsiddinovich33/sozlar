@@ -15,13 +15,10 @@ const MAX_GLOW_PX = 60;
  */
 export function TiltFrame({
   children,
-  tilted,
   maxTilt = MAX_TILT_DEG,
   className,
 }: {
   children: ReactNode;
-  /** Resting angle like the hero window (about -6deg); flat otherwise */
-  tilted?: boolean;
   /** Largest cursor tilt in degrees; the glow drift scales with it */
   maxTilt?: number;
   className?: string;
@@ -81,9 +78,6 @@ export function TiltFrame({
       onPointerLeave={onPointerLeave}
       className={cn(
         "group/tilt relative [--glow-x:0px] [--glow-y:0px] [--spot-x:50%] [--spot-y:50%] [--tilt-rx:0deg] [--tilt-ry:0deg]",
-        tilted
-          ? "md:[--base-rx:5deg] md:[--base-ry:-6deg] md:[--base-rz:-2deg]"
-          : "[--base-rx:0deg] [--base-ry:0deg] [--base-rz:0deg]",
         className,
       )}
     >
@@ -92,7 +86,7 @@ export function TiltFrame({
         aria-hidden
         className="pointer-events-none absolute -inset-8 [transform:translate3d(var(--glow-x),var(--glow-y),0)] rounded-[3rem] bg-[radial-gradient(60%_60%_at_70%_40%,rgb(255_106_19/0.35),transparent_70%),radial-gradient(60%_60%_at_25%_75%,rgb(30_58_138/0.7),transparent_70%)] blur-2xl transition-transform duration-300 ease-out"
       />
-      <div className="relative [transform:perspective(1000px)_rotateX(calc(var(--base-rx,0deg)_+_var(--tilt-rx)))_rotateY(calc(var(--base-ry,0deg)_+_var(--tilt-ry)))_rotate(var(--base-rz,0deg))] transition-transform duration-500 ease-out [transform-style:preserve-3d] group-data-[active]/tilt:duration-150">
+      <div className="relative [transform:perspective(1000px)_rotateX(var(--tilt-rx))_rotateY(var(--tilt-ry))] transition-transform duration-500 ease-out [transform-style:preserve-3d] group-data-[active]/tilt:duration-150">
         {children}
         {/* Soft spotlight under the cursor */}
         <div

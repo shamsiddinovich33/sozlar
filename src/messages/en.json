@@ -57,9 +57,6 @@
       "progress": "Progress",
       "region": "Lingrow app preview",
       "tabs": "App sections",
-      "next": "Next word",
-      "weekly": "Weekly activity",
-      "statsCaption": "Track how many words you've learned and keep your daily streak alive.",
       "last7": "Last 7 days",
       "last90": "Last 90 days",
       "period": "Period",
@@ -75,10 +72,7 @@
       "live": "Live",
       "setWords": "{count, plural, one {# word} other {# words}}",
       "setProgress": "{title}: {percent}% mastered",
-      "mySets": "My sets",
-      "scramble": "Word Scramble",
-      "wordOf": "Word {current} of {total}",
-      "scrambleHint": "Click for the next word"
+      "mySets": "My sets"
     },
     "featuresTitle": "Everything you need to learn words",
     "featureItems": {

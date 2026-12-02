@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BarChart3, Layers, Settings, type LucideIcon } from "lucide-react";
 
 import { LingrowMark } from "@/components/brand/lingrow-mark";
-import type { MockupTab } from "@/components/landing/mockup/app-mockup";
 import { LiveStatistics } from "@/components/landing/mockup/live-statistics";
 import { SetsProgressList } from "@/components/landing/mockup/sets-progress-list";
 import { SettingsTab } from "@/components/landing/mockup/settings-tab";
@@ -15,6 +14,8 @@ import { TiltFrame } from "@/components/landing/mockup/tilt-frame";
 import { useEntrance } from "@/components/landing/mockup/use-entrance";
 import { landingFocus } from "@/components/landing/ui";
 import { cn } from "@/lib/utils";
+
+type MockupTab = "sets" | "stats" | "settings";
 
 const TABS: { id: MockupTab; icon: LucideIcon }[] = [
   { id: "sets", icon: Layers },
@@ -26,8 +27,7 @@ const TABS: { id: MockupTab; icon: LucideIcon }[] = [
 const FIRST_TICK_MS = 2600;
 
 /**
- * The app window of the statistics section ("Take charge of your learning"). Same frame and
- * sidebar as the hero's AppMockup, but its tabs show live statistics, sets with progress rings
+ * The app window of the statistics section ("Take charge of your learning"). Its tabs show live statistics, sets with progress rings
  * and the settings. Animations start when the window scrolls into view; the live updates run
  * only while it is on screen (and never with reduced motion).
  */
