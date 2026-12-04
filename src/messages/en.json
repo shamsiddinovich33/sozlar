@@ -696,7 +696,6 @@
   "profile": {
     "meta": "Profile",
     "stats": "Statistics",
-    "settings": "Settings",
     "profileInfo": "Profile details",
     "password": "Password",
     "devices": "Devices",
@@ -708,7 +707,6 @@
     "deleteDialogText": "All your sets, cards and results will be deleted for good. This cannot be undone.",
     "confirmUsername": "To confirm, type <b>{username}</b>",
     "deleteForever": "Delete forever",
-    "uploadAvatar": "Upload photo",
     "removeAvatar": "Remove",
     "avatarUpdated": "Photo updated",
     "avatarRemoved": "Photo removed",
@@ -763,12 +761,30 @@
     "dailyGoalInput": "Words per day",
     "dailyGoalRangeHint": "Any whole number from {min} to {max}.",
     "dailyGoalCurrent": "{count, plural, one {Current goal: # word a day} other {Current goal: # words a day}}",
-    "dailyGoalSaved": "{count, plural, one {Daily goal saved: # word} other {Daily goal saved: # words}}"
+    "dailyGoalSaved": "{count, plural, one {Daily goal saved: # word} other {Daily goal saved: # words}}",
+    "changeAvatar": "Change photo",
+    "avatarDisabled": "Photo uploads are not set up yet.",
+    "memberSince": "Member since {date}",
+    "topCount": "Top {count}",
+    "errorRate": "{percent}% errors",
+    "practice": "Practice",
+    "practiceLabel": "Practice the set {title}",
+    "showAll": "Show all {count}",
+    "showLess": "Show less",
+    "noActivityTitle": "No activity yet",
+    "noActivityText": "Answer a few questions and your weekly chart and activity map will appear here.",
+    "startLearning": "Start learning",
+    "noChanges": "No changes",
+    "fillPasswords": "Fill in all the fields",
+    "passwordsMatch": "Passwords match",
+    "deleteItemSets": "All your sets and cards",
+    "deleteItemProgress": "Your study progress, statistics and streak",
+    "deleteItemGroups": "Your groups and group memberships"
   },
   "charts": {
     "weekly": "Weekly activity",
     "answers": "{count, plural, one {# answer} other {# answers}}",
-    "weeklyCaption": "Answers in the last 7 days",
+    "weeklyCaption": "Answers this week, Monday to Sunday",
     "day": "Day",
     "answersHeader": "Answers",
     "heatmap": "Activity map",
@@ -799,5 +815,17 @@
     "resetButton": "Set a new password",
     "resetValidity": "The link works for 1 hour and only once.",
     "resetIgnore": "If you didn't ask for this, ignore this email — your password will not change."
+  },
+  "settings": {
+    "meta": "Settings",
+    "title": "Settings",
+    "subtitle": "Manage your profile, security and preferences.",
+    "nav": "Settings sections",
+    "profile": "Profile",
+    "password": "Password",
+    "devices": "Devices",
+    "dailyGoal": "Daily goal",
+    "language": "Language",
+    "danger": "Danger zone"
   }
 }

@@ -1,6 +1,15 @@
 "use client";
 
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 
 import { formatDay, weekdayShort } from "@/lib/dates";
 import { useLocale, useTranslations } from "next-intl";
@@ -13,15 +22,18 @@ function ChartTooltip({ active, payload }: { active?: boolean; payload?: { paylo
   const point = payload?.[0]?.payload;
   if (!active || !point) return null;
   return (
-    <div className="rounded-lg bg-popover px-3 py-2 text-sm text-popover-foreground shadow-lg ring-1 ring-border">
-      <p className="text-muted-foreground">{formatDay(point.day, locale)}</p>
+    <div className="rounded-lg border border-white/[0.08] bg-lingrow-card px-3 py-2 text-sm text-white shadow-[0_8px_24px_rgb(0_0_0/0.4)]">
+      <p className="text-lingrow-text">{formatDay(point.day, locale)}</p>
       <p className="font-semibold">{t("answers", { count: point.count })}</p>
     </div>
   );
 }
 
-/** Answers per day for the last 7 days (single series, so no legend). */
-export function WeeklyActivityChart({ data }: { data: Point[] }) {
+/**
+ * Answers per day this week, Monday first (single series, so no legend). Today's bar is full
+ * orange, the other days a softer orange.
+ */
+export function WeeklyActivityChart({ data, today }: { data: Point[]; today: string }) {
   const t = useTranslations("charts");
   const locale = useLocale();
   const total = data.reduce((sum, d) => sum + d.count, 0);
@@ -30,8 +42,8 @@ export function WeeklyActivityChart({ data }: { data: Point[] }) {
   return (
     <figure className="grid gap-3">
       <figcaption className="flex items-baseline justify-between gap-2">
-        <span className="font-bold">{t("weekly")}</span>
-        <span className="text-sm text-muted-foreground">{t("answers", { count: total })}</span>
+        <span className="font-bold text-white">{t("weekly")}</span>
+        <span className="text-sm text-lingrow-text">{t("answers", { count: total })}</span>
       </figcaption>
       <div aria-hidden className="h-52 w-full">
         <ResponsiveContainer width="100%" height="100%">
@@ -55,17 +67,22 @@ export function WeeklyActivityChart({ data }: { data: Point[] }) {
               width={40}
             />
             <Tooltip
-              cursor={{ fill: "var(--accent)", opacity: 0.4 }}
+              cursor={{ fill: "rgb(255 255 255 / 0.04)" }}
               content={<ChartTooltip />}
               isAnimationActive={false}
             />
-            <Bar
-              dataKey="count"
-              fill="var(--color-brand)"
-              radius={[4, 4, 0, 0]}
-              maxBarSize={24}
-              isAnimationActive={false}
-            />
+            <Bar dataKey="count" radius={[6, 6, 0, 0]} maxBarSize={28} isAnimationActive={false}>
+              {rows.map((row) => (
+                <Cell
+                  key={row.day}
+                  fill={
+                    row.day === today
+                      ? "var(--color-lingrow-primary)"
+                      : "color-mix(in srgb, var(--color-lingrow-primary) 45%, transparent)"
+                  }
+                />
+              ))}
+            </Bar>
           </BarChart>
         </ResponsiveContainer>
       </div>

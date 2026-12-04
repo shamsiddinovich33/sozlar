@@ -3,7 +3,7 @@ import "server-only";
 import type { Prisma } from "@prisma/client";
 import { Mastery } from "@prisma/client";
 
-import { addDays, toDayKey } from "@/lib/dates";
+import { addDays, toDayKey, weekdayOf } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { setVisibleTo } from "@/lib/queries/visibility";
 import {
@@ -12,7 +12,6 @@ import {
   dailyAnswerTotals,
   hardestWords,
   heatmapWeeks,
-  lastDays,
   type HeatmapCell,
   type WordStat,
 } from "@/lib/stats";
@@ -28,11 +27,20 @@ export type ProfileStats = {
   streak: number;
   accuracy: number | null;
   studyMs: number;
+  /** This week, Monday first; days after today have 0 */
   weekly: { day: string; count: number }[];
+  /** Today's day key (app time zone) */
+  today: string;
   heatmap: HeatmapCell[][];
   activeDays: number;
   hardest: (WordStat & { errorRate: number })[];
 };
+
+/** Monday to Sunday of the week that contains `today`. */
+function weekDays(today: string): string[] {
+  const monday = addDays(today, -weekdayOf(today));
+  return Array.from({ length: 7 }, (_, i) => addDays(monday, i));
+}
 
 /** Progress only counts for cards in sets the user can still see. */
 function visibleCard(userId: string): Prisma.CardWhereInput {
@@ -92,7 +100,8 @@ export async function getProfileStats(userId: string, now = new Date()): Promise
     streak: currentStreak(activeDays, today),
     accuracy: accuracyPercent(answers._sum.correctCount ?? 0, answers._sum.wrongCount ?? 0),
     studyMs: (studySeconds[0]?.seconds ?? 0) * 1000,
-    weekly: lastDays(today, 7).map((day) => ({ day, count: totals.get(day) ?? 0 })),
+    weekly: weekDays(today).map((day) => ({ day, count: totals.get(day) ?? 0 })),
+    today,
     heatmap: heatmapWeeks(totals, today, HEATMAP_WEEKS),
     activeDays: [...activeDays].filter((d) => d >= addDays(today, -7 * HEATMAP_WEEKS)).length,
     hardest: hardestWords(
@@ -118,6 +127,7 @@ export async function getProfileAccount(userId: string) {
       email: true,
       image: true,
       dailyGoal: true,
+      createdAt: true,
       passwordHash: true,
       accounts: { select: { provider: true } },
     },
@@ -129,6 +139,7 @@ export async function getProfileAccount(userId: string) {
     email: user.email,
     image: user.image,
     dailyGoal: user.dailyGoal,
+    createdAt: user.createdAt,
     hasPassword: user.passwordHash !== null,
     providers: user.accounts.map((a) => a.provider),
   };

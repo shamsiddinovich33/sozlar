@@ -2,7 +2,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
 
-import { Card } from "@/components/dashboard/card";
+import { Card } from "@/components/ui/card";
 
 /** No sets yet: glowing orange core, a hint and the "New set" button. */
 export function EmptyState() {

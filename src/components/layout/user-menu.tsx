@@ -47,7 +47,7 @@ export function UserMenu({ name, username, image }: UserMenuProps) {
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          <Link href="/profile#settings-title">
+          <Link href="/settings">
             <Settings aria-hidden />
             {t("settings")}
           </Link>

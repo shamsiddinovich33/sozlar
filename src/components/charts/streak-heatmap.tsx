@@ -13,7 +13,7 @@ const GAP = 3;
 
 type HoverState = { day: string; count: number; x: number; y: number; alignEnd: boolean } | null;
 
-/** GitHub-style activity grid: one column per week (Monday on top), one hue light → dark. */
+/** GitHub-style activity grid: one column per week (Monday on top), navy → orange in 4 levels. */
 export function StreakHeatmap({
   weeks,
   streak,
@@ -50,8 +50,8 @@ export function StreakHeatmap({
   return (
     <figure className="grid gap-3">
       <figcaption className="flex items-baseline justify-between gap-2">
-        <span className="font-bold">{t("heatmap")}</span>
-        <span className="text-sm text-muted-foreground">
+        <span className="font-bold text-white">{t("heatmap")}</span>
+        <span className="text-sm text-lingrow-text">
           {t("heatmapSummary", { active: activeDays, streak })}
         </span>
       </figcaption>
@@ -128,7 +128,7 @@ export function StreakHeatmap({
             className={cn(
               "pointer-events-none absolute z-10 -translate-y-full",
               hover.alignEnd ? "-translate-x-full" : "-translate-x-1/2",
-              "rounded-lg bg-popover px-2.5 py-1.5 text-xs whitespace-nowrap text-popover-foreground shadow-lg ring-1 ring-border",
+              "rounded-lg border border-white/[0.08] bg-lingrow-card px-2.5 py-1.5 text-xs whitespace-nowrap text-white shadow-[0_8px_24px_rgb(0_0_0/0.4)]",
             )}
             style={{ left: hover.x, top: hover.y - 6 }}
           >

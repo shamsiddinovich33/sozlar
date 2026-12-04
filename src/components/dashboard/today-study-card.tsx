@@ -2,7 +2,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 
-import { Card } from "@/components/dashboard/card";
+import { Card } from "@/components/ui/card";
 import { ProgressBar } from "@/components/dashboard/progress-bar";
 import { ProgressRing } from "@/components/dashboard/progress-ring";
 import type { TodayStudy } from "@/types/dashboard";
@@ -92,7 +92,7 @@ export function TodayStudyCard({
             {reached ? t("goalDone") : t("goalPercent", { percent: goalPercent })}
           </span>
           <Link
-            href="/profile#settings-daily-goal"
+            href="/settings#daily-goal"
             className="rounded-md text-xs font-semibold text-lingrow-primary-hover underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:ring-lingrow-primary/40 focus-visible:outline-none"
           >
             {t("changeGoal")}

@@ -696,7 +696,6 @@
   "profile": {
     "meta": "Профиль",
     "stats": "Статистика",
-    "settings": "Настройки",
     "profileInfo": "Данные профиля",
     "password": "Пароль",
     "devices": "Устройства",
@@ -708,7 +707,6 @@
     "deleteDialogText": "Все ваши наборы, карточки и результаты будут удалены навсегда. Это действие нельзя отменить.",
     "confirmUsername": "Для подтверждения введите <b>{username}</b>",
     "deleteForever": "Удалить навсегда",
-    "uploadAvatar": "Загрузить фото",
     "removeAvatar": "Убрать",
     "avatarUpdated": "Фото обновлено",
     "avatarRemoved": "Фото удалено",
@@ -763,12 +761,30 @@
     "dailyGoalInput": "Слов в день",
     "dailyGoalRangeHint": "Любое целое число от {min} до {max}.",
     "dailyGoalCurrent": "{count, plural, one {Текущая цель: # слово в день} few {Текущая цель: # слова в день} many {Текущая цель: # слов в день} other {Текущая цель: # слова в день}}",
-    "dailyGoalSaved": "{count, plural, one {Цель сохранена: # слово} few {Цель сохранена: # слова} many {Цель сохранена: # слов} other {Цель сохранена: # слова}}"
+    "dailyGoalSaved": "{count, plural, one {Цель сохранена: # слово} few {Цель сохранена: # слова} many {Цель сохранена: # слов} other {Цель сохранена: # слова}}",
+    "changeAvatar": "Сменить фото",
+    "avatarDisabled": "Загрузка фото пока не настроена.",
+    "memberSince": "С нами с {date}",
+    "topCount": "Топ {count}",
+    "errorRate": "{percent}% ошибок",
+    "practice": "Практика",
+    "practiceLabel": "Практиковать набор {title}",
+    "showAll": "Показать все {count}",
+    "showLess": "Свернуть",
+    "noActivityTitle": "Пока нет активности",
+    "noActivityText": "Ответьте на несколько вопросов — здесь появятся недельный график и карта активности.",
+    "startLearning": "Начать учиться",
+    "noChanges": "Нет изменений",
+    "fillPasswords": "Заполните все поля",
+    "passwordsMatch": "Пароли совпадают",
+    "deleteItemSets": "Все ваши наборы и карточки",
+    "deleteItemProgress": "Прогресс обучения, статистика и серия",
+    "deleteItemGroups": "Ваши группы и участие в группах"
   },
   "charts": {
     "weekly": "Активность за неделю",
     "answers": "{count, plural, one {# ответ} few {# ответа} many {# ответов} other {# ответа}}",
-    "weeklyCaption": "Количество ответов за последние 7 дней",
+    "weeklyCaption": "Ответы на этой неделе, с понедельника по воскресенье",
     "day": "День",
     "answersHeader": "Ответы",
     "heatmap": "Карта активности",
@@ -799,5 +815,17 @@
     "resetButton": "Установить новый пароль",
     "resetValidity": "Ссылка действует 1 час и работает только один раз.",
     "resetIgnore": "Если вы не запрашивали восстановление, просто проигнорируйте это письмо — пароль не изменится."
+  },
+  "settings": {
+    "meta": "Настройки",
+    "title": "Настройки",
+    "subtitle": "Профиль, безопасность и предпочтения.",
+    "nav": "Разделы настроек",
+    "profile": "Профиль",
+    "password": "Пароль",
+    "devices": "Устройства",
+    "dailyGoal": "Цель на день",
+    "language": "Язык",
+    "danger": "Опасная зона"
   }
 }

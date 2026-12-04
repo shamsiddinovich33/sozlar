@@ -8,20 +8,23 @@ import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { updateProfile } from "@/app/(app)/profile/actions";
-import { FormAlert } from "@/components/auth/form-alert";
+import { AuthAlert } from "@/components/auth/auth-alert";
+import { AuthInput, type HintTone } from "@/components/auth/auth-input";
 import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+import { Form, FormField } from "@/components/ui/form";
+import { usernameSchema } from "@/lib/validators/auth";
 import { profileSchema, type ProfileInput } from "@/lib/validators/profile";
 import { useTranslations } from "next-intl";
+
+/** Username hint: neutral while unchanged, then green/red by the existing rules. */
+function usernameTone(value: string, initial: string): HintTone {
+  if (!value || value === initial) return "neutral";
+  return usernameSchema.safeParse(value).success ? "valid" : "invalid";
+}
+
+/** Disabled save buttons look grey, so "nothing to save" is obvious. */
+export const saveButtonClass =
+  "disabled:bg-white/[0.08] disabled:text-lingrow-subtle disabled:opacity-100";
 
 export function ProfileForm({ defaults }: { defaults: ProfileInput }) {
   const t = useTranslations("profile");
@@ -34,6 +37,8 @@ export function ProfileForm({ defaults }: { defaults: ProfileInput }) {
     resolver: zodResolver(profileSchema),
     defaultValues: defaults,
   });
+  const dirty = form.formState.isDirty;
+  const username = form.watch("username");
 
   function onSubmit(values: ProfileInput) {
     setFormError(null);
@@ -55,52 +60,39 @@ export function ProfileForm({ defaults }: { defaults: ProfileInput }) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4" noValidate>
-        <FormAlert message={formError} />
+        <AuthAlert message={formError} />
         <FormField
           control={form.control}
           name="name"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{ta("name")}</FormLabel>
-              <FormControl>
-                <Input autoComplete="name" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
+          render={({ field }) => <AuthInput label={ta("name")} autoComplete="name" {...field} />}
         />
         <FormField
           control={form.control}
           name="username"
           render={({ field }) => (
-            <FormItem>
-              <FormLabel>{ta("username")}</FormLabel>
-              <FormControl>
-                <Input autoComplete="username" autoCapitalize="none" {...field} />
-              </FormControl>
-              <FormDescription>{ta("usernameHint")}</FormDescription>
-              <FormMessage />
-            </FormItem>
+            <AuthInput
+              label={ta("username")}
+              autoComplete="username"
+              autoCapitalize="none"
+              hint={ta("usernameHint")}
+              hintTone={usernameTone(username, defaults.username)}
+              {...field}
+            />
           )}
         />
         <FormField
           control={form.control}
           name="email"
           render={({ field }) => (
-            <FormItem>
-              <FormLabel>{ta("email")}</FormLabel>
-              <FormControl>
-                <Input type="email" autoComplete="email" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
+            <AuthInput label={ta("email")} type="email" autoComplete="email" {...field} />
           )}
         />
-        <div>
-          <Button type="submit" disabled={isPending || !form.formState.isDirty}>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button type="submit" disabled={isPending || !dirty} className={saveButtonClass}>
             {isPending && <Loader2 className="animate-spin" aria-hidden />}
             {tc("save")}
           </Button>
+          {!dirty && <span className="text-sm text-lingrow-subtle">{t("noChanges")}</span>}
         </div>
       </form>
     </Form>

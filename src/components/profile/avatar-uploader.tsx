@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Camera, Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { getAvatarUploadParams, removeAvatar, setAvatar } from "@/app/(app)/profile/actions";
 import { UserAvatar } from "@/components/layout/user-avatar";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { cloudinaryErrorMessage } from "@/lib/cloudinary-errors";
 import { useTranslations } from "next-intl";
 import { useMessage } from "@/i18n/use-message";
@@ -19,15 +20,11 @@ const UPLOAD_FAILED = "profile.avatarFailed";
 class UploadError extends Error {}
 const TYPES = ["image/jpeg", "image/png", "image/webp"];
 
-export function AvatarUploader({
-  name,
-  image,
-  uploadEnabled,
-}: {
-  name: string | null;
-  image: string | null;
-  uploadEnabled: boolean;
-}) {
+/**
+ * Avatar upload/remove: validates the file, uploads it to Cloudinary with signed params and
+ * saves the URL (unchanged logic, shared by the profile header and the settings page).
+ */
+function useAvatarUpload() {
   const t = useTranslations("profile");
   const message = useMessage();
   const router = useRouter();
@@ -93,19 +90,86 @@ export function AvatarUploader({
     router.refresh();
   }
 
+  const fileInput: ReactNode = (
+    <input
+      ref={inputRef}
+      type="file"
+      accept={TYPES.join(",")}
+      className="hidden"
+      aria-hidden
+      tabIndex={-1}
+      onChange={(e) => {
+        const file = e.target.files?.[0];
+        if (file) void upload(file);
+        e.target.value = "";
+      }}
+    />
+  );
+  return { busy, pick: () => inputRef.current?.click(), remove, fileInput, t };
+}
+
+/** Profile header avatar: hovering shows a camera; clicking opens the upload. */
+export function AvatarButton({
+  name,
+  image,
+  uploadEnabled,
+}: {
+  name: string | null;
+  image: string | null;
+  uploadEnabled: boolean;
+}) {
+  const { busy, pick, fileInput, t } = useAvatarUpload();
+  const avatar = (
+    <UserAvatar name={name} image={image} className="size-24" fallbackClassName="text-3xl" />
+  );
+  if (!uploadEnabled) return avatar;
+  return (
+    <>
+      <button
+        type="button"
+        onClick={pick}
+        disabled={busy}
+        aria-label={t("changeAvatar")}
+        title={t("changeAvatar")}
+        className="group/avatar relative shrink-0 cursor-pointer rounded-full focus-visible:ring-[3px] focus-visible:ring-lingrow-primary/60 focus-visible:outline-none disabled:cursor-wait"
+      >
+        {avatar}
+        <span
+          aria-hidden
+          className={cn(
+            "absolute inset-0 grid place-items-center rounded-full bg-black/55 text-white transition-opacity duration-150",
+            busy
+              ? "opacity-100"
+              : "opacity-0 group-hover/avatar:opacity-100 group-focus-visible/avatar:opacity-100",
+          )}
+        >
+          {busy ? <Loader2 className="size-6 animate-spin" /> : <Camera className="size-6" />}
+        </span>
+      </button>
+      {fileInput}
+    </>
+  );
+}
+
+/** Settings avatar: picture with "Change" and "Remove" buttons. */
+export function AvatarUploader({
+  name,
+  image,
+  uploadEnabled,
+}: {
+  name: string | null;
+  image: string | null;
+  uploadEnabled: boolean;
+}) {
+  const { busy, pick, remove, fileInput, t } = useAvatarUpload();
   return (
     <div className="flex items-center gap-4">
       <UserAvatar name={name} image={image} className="size-20" fallbackClassName="text-2xl" />
-      {uploadEnabled && (
-        <div className="flex flex-col gap-2 sm:flex-row">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => inputRef.current?.click()}
-            disabled={busy}
-          >
+      {uploadEnabled ? (
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" size="sm" onClick={pick} disabled={busy}>
             {busy ? <Loader2 className="animate-spin" aria-hidden /> : <Camera aria-hidden />}
-            {t("uploadAvatar")}
+            {t("changeAvatar")}
           </Button>
           {image && (
             <Button variant="ghost" size="sm" onClick={() => void remove()} disabled={busy}>
@@ -113,20 +177,10 @@ export function AvatarUploader({
               {t("removeAvatar")}
             </Button>
           )}
-          <input
-            ref={inputRef}
-            type="file"
-            accept={TYPES.join(",")}
-            className="hidden"
-            aria-hidden
-            tabIndex={-1}
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              if (file) void upload(file);
-              e.target.value = "";
-            }}
-          />
+          {fileInput}
         </div>
+      ) : (
+        <p className="text-sm text-lingrow-subtle">{t("avatarDisabled")}</p>
       )}
     </div>
   );

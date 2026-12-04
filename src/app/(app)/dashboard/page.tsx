@@ -5,7 +5,7 @@ import { SetCard } from "@/components/dashboard/set-card";
 import { SetListItem } from "@/components/dashboard/set-list-item";
 import { StreakBadge } from "@/components/dashboard/streak-badge";
 import { TodayStudyCard } from "@/components/dashboard/today-study-card";
-import { Card } from "@/components/dashboard/card";
+import { Card } from "@/components/ui/card";
 import { getDashboardData } from "@/lib/queries/dashboard";
 import { requireUser } from "@/lib/session";
 import { getTranslations } from "next-intl/server";

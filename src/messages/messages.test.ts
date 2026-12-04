@@ -65,6 +65,7 @@ describe("messages", () => {
         done: 1,
         goal: 20,
         round: 2,
+        date: "May 2026",
         position: 2,
         number: 1,
         skipped: 1,

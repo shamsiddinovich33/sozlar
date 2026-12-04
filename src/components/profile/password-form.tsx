@@ -1,24 +1,31 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { Loader2 } from "lucide-react";
+import { useId, useState, useTransition } from "react";
+import { Check, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { changePassword } from "@/app/(app)/profile/actions";
-import { FormAlert } from "@/components/auth/form-alert";
+import { AuthAlert } from "@/components/auth/auth-alert";
 import { PasswordInput } from "@/components/auth/password-input";
+import { PasswordStrength } from "@/components/auth/password-strength";
+import { authLabelClass } from "@/components/auth/styles";
+import { saveButtonClass } from "@/components/profile/profile-form";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { changePasswordSchema } from "@/lib/validators/profile";
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
 export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
   const t = useTranslations("profile");
+  const tv = useTranslations("validation");
+  const ids = useId();
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const ready = !!next && !!confirm && (!hasPassword || !!current);
+  const matches = confirm.length > 0 && next === confirm;
 
   function submit() {
     setError(null);
@@ -55,46 +62,82 @@ export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
       }}
       noValidate
     >
-      {!hasPassword && <p className="text-sm text-muted-foreground">{t("googleNoPassword")}</p>}
-      <FormAlert message={error} />
-      {hasPassword && (
-        <div className="grid gap-2">
-          <Label htmlFor="current-password">{t("currentPassword")}</Label>
+      {!hasPassword && <p className="text-sm text-lingrow-text">{t("googleNoPassword")}</p>}
+      <AuthAlert message={error} />
+      <div className="grid gap-4 md:grid-cols-3">
+        {hasPassword && (
+          <div className="grid content-start gap-1.5">
+            <label htmlFor={`${ids}-current`} className={authLabelClass}>
+              {t("currentPassword")}
+            </label>
+            <PasswordInput
+              variant="lingrow"
+              id={`${ids}-current`}
+              value={current}
+              onChange={(e) => setCurrent(e.target.value)}
+              autoComplete="current-password"
+            />
+          </div>
+        )}
+        <div className="grid content-start gap-1.5">
+          <label htmlFor={`${ids}-new`} className={authLabelClass}>
+            {t("newPassword")}
+          </label>
           <PasswordInput
-            id="current-password"
-            value={current}
-            onChange={(e) => setCurrent(e.target.value)}
-            autoComplete="current-password"
+            variant="lingrow"
+            id={`${ids}-new`}
+            value={next}
+            onChange={(e) => setNext(e.target.value)}
+            autoComplete="new-password"
+            aria-describedby={`${ids}-new-hint`}
           />
+          <PasswordStrength password={next} />
+          <p id={`${ids}-new-hint`} className="text-xs text-lingrow-subtle">
+            {t("passwordHint")}
+          </p>
         </div>
-      )}
-      <div className="grid gap-2">
-        <Label htmlFor="new-password">{t("newPassword")}</Label>
-        <PasswordInput
-          id="new-password"
-          value={next}
-          onChange={(e) => setNext(e.target.value)}
-          autoComplete="new-password"
-          aria-describedby="new-password-hint"
-        />
-        <p id="new-password-hint" className="text-sm text-muted-foreground">
-          {t("passwordHint")}
-        </p>
+        <div className="grid content-start gap-1.5">
+          <label htmlFor={`${ids}-confirm`} className={authLabelClass}>
+            {t("repeatPassword")}
+          </label>
+          <PasswordInput
+            variant="lingrow"
+            id={`${ids}-confirm`}
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            autoComplete="new-password"
+            aria-describedby={`${ids}-match`}
+            aria-invalid={confirm.length > 0 && !matches}
+          />
+          <p
+            id={`${ids}-match`}
+            aria-live="polite"
+            className={cn(
+              "flex min-h-4 items-center gap-1 text-xs",
+              matches ? "text-emerald-400" : "text-red-400",
+            )}
+          >
+            {confirm.length > 0 &&
+              (matches ? (
+                <>
+                  <Check className="size-3.5" aria-hidden />
+                  {t("passwordsMatch")}
+                </>
+              ) : (
+                <>
+                  <X className="size-3.5" aria-hidden />
+                  {tv("passwordsDontMatch")}
+                </>
+              ))}
+          </p>
+        </div>
       </div>
-      <div className="grid gap-2">
-        <Label htmlFor="confirm-password">{t("repeatPassword")}</Label>
-        <PasswordInput
-          id="confirm-password"
-          value={confirm}
-          onChange={(e) => setConfirm(e.target.value)}
-          autoComplete="new-password"
-        />
-      </div>
-      <div>
-        <Button type="submit" disabled={isPending || !next}>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="submit" disabled={isPending || !ready} className={saveButtonClass}>
           {isPending && <Loader2 className="animate-spin" aria-hidden />}
           {hasPassword ? t("changePassword") : t("setPassword")}
         </Button>
+        {!ready && <span className="text-sm text-lingrow-subtle">{t("fillPasswords")}</span>}
       </div>
     </form>
   );

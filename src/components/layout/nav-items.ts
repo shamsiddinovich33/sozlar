@@ -5,6 +5,8 @@ export type NavItem = {
   href: string;
   label: "dashboard" | "library" | "explore" | "groups" | "profile";
   icon: LucideIcon;
+  /** Other sections that belong to this item (e.g. settings under the profile) */
+  also?: string[];
 };
 
 export const NAV_ITEMS: NavItem[] = [
@@ -12,9 +14,14 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/library", label: "library", icon: Library },
   { href: "/explore", label: "explore", icon: Compass },
   { href: "/groups", label: "groups", icon: UsersRound },
-  { href: "/profile", label: "profile", icon: UserRound },
+  { href: "/profile", label: "profile", icon: UserRound, also: ["/settings"] },
 ];
 
-export function isNavActive(pathname: string, href: string): boolean {
+function matches(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function isNavActive(pathname: string, href: string): boolean {
+  const item = NAV_ITEMS.find((i) => i.href === href);
+  return [href, ...(item?.also ?? [])].some((h) => matches(pathname, h));
 }

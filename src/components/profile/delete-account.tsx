@@ -38,7 +38,11 @@ export function DeleteAccount({
 
   return (
     <>
-      <Button variant="destructive" onClick={() => setOpen(true)}>
+      <Button
+        variant="outline"
+        onClick={() => setOpen(true)}
+        className="border border-red-400/60 text-red-300 hover:border-red-400 hover:bg-red-400/10 hover:text-red-200"
+      >
         <Trash2 aria-hidden />
         {t("deleteAccount")}
       </Button>
@@ -48,6 +52,11 @@ export function DeleteAccount({
             <DialogTitle>{t("deleteAccount")}</DialogTitle>
             <DialogDescription>{t("deleteDialogText")}</DialogDescription>
           </DialogHeader>
+          <ul className="grid list-disc gap-1 pl-5 text-sm text-lingrow-text">
+            <li>{t("deleteItemSets")}</li>
+            <li>{t("deleteItemProgress")}</li>
+            <li>{t("deleteItemGroups")}</li>
+          </ul>
           <form
             className="grid gap-4"
             onSubmit={(e) => {
@@ -79,6 +88,7 @@ export function DeleteAccount({
               <div className="grid gap-2">
                 <Label htmlFor="delete-password">{t("password")}</Label>
                 <PasswordInput
+                  variant="lingrow"
                   id="delete-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -87,7 +97,7 @@ export function DeleteAccount({
               </div>
             )}
             {error && (
-              <p role="alert" className="text-sm text-error-text">
+              <p role="alert" className="text-sm text-red-400">
                 {message(error)}
               </p>
             )}

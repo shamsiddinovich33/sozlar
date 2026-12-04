@@ -696,7 +696,6 @@
   "profile": {
     "meta": "Profil",
     "stats": "Statistika",
-    "settings": "Sozlamalar",
     "profileInfo": "Profil ma'lumotlari",
     "password": "Parol",
     "devices": "Qurilmalar",
@@ -708,7 +707,6 @@
     "deleteDialogText": "Barcha to'plamlaringiz, kartalaringiz va natijalaringiz butunlay o'chiriladi. Bu amalni ortga qaytarib bo'lmaydi.",
     "confirmUsername": "Tasdiqlash uchun <b>{username}</b> deb yozing",
     "deleteForever": "Butunlay o'chirish",
-    "uploadAvatar": "Rasm yuklash",
     "removeAvatar": "Olib tashlash",
     "avatarUpdated": "Rasm yangilandi",
     "avatarRemoved": "Rasm olib tashlandi",
@@ -763,12 +761,30 @@
     "dailyGoalInput": "Kuniga so'zlar soni",
     "dailyGoalRangeHint": "{min} dan {max} gacha istalgan butun son.",
     "dailyGoalCurrent": "Joriy maqsad: kuniga {count} ta so'z",
-    "dailyGoalSaved": "Kunlik maqsad saqlandi: {count} ta so'z"
+    "dailyGoalSaved": "Kunlik maqsad saqlandi: {count} ta so'z",
+    "changeAvatar": "Rasmni o'zgartirish",
+    "avatarDisabled": "Rasm yuklash hali sozlanmagan.",
+    "memberSince": "{date} dan beri a'zo",
+    "topCount": "Top {count}",
+    "errorRate": "{percent}% xato",
+    "practice": "Mashq qilish",
+    "practiceLabel": "{title} to'plamini mashq qilish",
+    "showAll": "Barchasini ko'rsatish ({count})",
+    "showLess": "Kamroq ko'rsatish",
+    "noActivityTitle": "Hali faollik yo'q",
+    "noActivityText": "Bir nechta savolga javob bering — bu yerda haftalik grafik va faollik xaritasi paydo bo'ladi.",
+    "startLearning": "O'rganishni boshlash",
+    "noChanges": "O'zgarish yo'q",
+    "fillPasswords": "Barcha maydonlarni to'ldiring",
+    "passwordsMatch": "Parollar mos keladi",
+    "deleteItemSets": "Barcha to'plamlaringiz va kartalaringiz",
+    "deleteItemProgress": "O'qish natijalari, statistika va kunlik seriya",
+    "deleteItemGroups": "Guruhlaringiz va guruhlardagi a'zoligingiz"
   },
   "charts": {
     "weekly": "Haftalik faollik",
     "answers": "{count} ta javob",
-    "weeklyCaption": "So'nggi 7 kundagi javoblar soni",
+    "weeklyCaption": "Shu haftadagi javoblar, dushanbadan yakshanbagacha",
     "day": "Kun",
     "answersHeader": "Javoblar",
     "heatmap": "Faollik xaritasi",
@@ -799,5 +815,17 @@
     "resetButton": "Yangi parol o'rnatish",
     "resetValidity": "Havola 1 soat ishlaydi va faqat bir marta ishlatiladi.",
     "resetIgnore": "Agar buni siz so'ramagan bo'lsangiz, xatga e'tibor bermang — parolingiz o'zgarmaydi."
+  },
+  "settings": {
+    "meta": "Sozlamalar",
+    "title": "Sozlamalar",
+    "subtitle": "Profil, xavfsizlik va boshqa sozlamalar.",
+    "nav": "Sozlamalar bo'limlari",
+    "profile": "Profil",
+    "password": "Parol",
+    "devices": "Qurilmalar",
+    "dailyGoal": "Kunlik maqsad",
+    "language": "Til",
+    "danger": "Xavfli hudud"
   }
 }

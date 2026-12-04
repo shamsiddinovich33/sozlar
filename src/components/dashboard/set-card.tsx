@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { Card } from "@/components/dashboard/card";
+import { Card } from "@/components/ui/card";
 import { ProgressBar } from "@/components/dashboard/progress-bar";
 import type { ProgressSet } from "@/types/dashboard";
 
