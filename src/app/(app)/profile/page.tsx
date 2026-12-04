@@ -38,22 +38,22 @@ export default async function ProfilePage() {
 
   return (
     <div className="mx-auto grid w-full max-w-[1040px] grid-cols-1 gap-8">
-      <header className="flex flex-wrap items-center gap-5">
+      <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 sm:flex sm:gap-5">
         <AvatarButton
           name={account.name ?? account.username}
           image={account.image}
           uploadEnabled={getCloudinaryConfig() !== null}
         />
-        <div className="grid min-w-0 flex-1 gap-0.5">
+        <div className="grid min-w-0 gap-0.5 sm:flex-1">
           <h1 className="truncate text-2xl font-extrabold text-white sm:text-3xl">
             {account.name ?? account.username}
           </h1>
-          {account.username && <p className="text-lingrow-text">@{account.username}</p>}
+          {account.username && <p className="truncate text-lingrow-text">@{account.username}</p>}
           <p className="text-sm text-lingrow-subtle">{t("memberSince", { date: memberSince })}</p>
         </div>
         <Link
           href="/settings"
-          className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-white/[0.12] px-4 text-sm font-semibold text-white transition-colors hover:border-lingrow-primary/45 hover:bg-white/[0.04] focus-visible:ring-[3px] focus-visible:ring-lingrow-primary/40 focus-visible:outline-none"
+          className="col-span-2 inline-flex h-10 items-center justify-center gap-2 rounded-[10px] border border-white/[0.12] px-4 text-sm font-semibold text-white transition-colors hover:border-lingrow-primary/45 hover:bg-white/[0.04] focus-visible:ring-[3px] focus-visible:ring-lingrow-primary/40 focus-visible:outline-none"
         >
           <Settings className="size-4" aria-hidden />
           {tn("settings")}

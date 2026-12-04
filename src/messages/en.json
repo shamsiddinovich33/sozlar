@@ -318,7 +318,9 @@
     "recentSets": "Recent sets",
     "masteredPercent": "{percent}% Mastered",
     "loadError": "Your home page could not be loaded.",
-    "changeGoal": "Change goal"
+    "changeGoal": "Change goal",
+    "changeGoalTooltip": "Change daily goal",
+    "goalEditorText": "Words to practise each day"
   },
   "set": {
     "unlockText": "This set is protected with a password. Enter the password to view it.",
@@ -756,9 +758,6 @@
     },
     "dailyGoal": "Daily goal",
     "dailyGoalText": "How many words you want to practise each day. The goal ring on the home page follows it.",
-    "dailyGoalCustom": "Custom",
-    "dailyGoalWords": "{count, plural, one {# word} other {# words}}",
-    "dailyGoalInput": "Words per day",
     "dailyGoalRangeHint": "Any whole number from {min} to {max}.",
     "dailyGoalCurrent": "{count, plural, one {Current goal: # word a day} other {Current goal: # words a day}}",
     "dailyGoalSaved": "{count, plural, one {Daily goal saved: # word} other {Daily goal saved: # words}}",
@@ -766,7 +765,6 @@
     "avatarDisabled": "Photo uploads are not set up yet.",
     "memberSince": "Member since {date}",
     "topCount": "Top {count}",
-    "errorRate": "{percent}% errors",
     "practice": "Practice",
     "practiceLabel": "Practice the set {title}",
     "showAll": "Show all {count}",
@@ -779,7 +777,11 @@
     "passwordsMatch": "Passwords match",
     "deleteItemSets": "All your sets and cards",
     "deleteItemProgress": "Your study progress, statistics and streak",
-    "deleteItemGroups": "Your groups and group memberships"
+    "deleteItemGroups": "Your groups and group memberships",
+    "goalPresets": "Quick choices",
+    "decreaseGoal": "Decrease goal",
+    "increaseGoal": "Increase goal",
+    "goalUnit": "words a day"
   },
   "charts": {
     "weekly": "Weekly activity",

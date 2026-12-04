@@ -318,7 +318,9 @@
     "recentSets": "So'nggi to'plamlar",
     "masteredPercent": "{percent}% yodlangan",
     "loadError": "Bosh sahifani yuklab bo'lmadi.",
-    "changeGoal": "Maqsadni o'zgartirish"
+    "changeGoal": "Maqsadni o'zgartirish",
+    "changeGoalTooltip": "Kunlik maqsadni o'zgartirish",
+    "goalEditorText": "Har kuni mashq qilinadigan so'zlar soni"
   },
   "set": {
     "unlockText": "Bu to'plam parol bilan himoyalangan. Ko'rish uchun parolni kiriting.",
@@ -756,9 +758,6 @@
     },
     "dailyGoal": "Kunlik maqsad",
     "dailyGoalText": "Har kuni nechta so'z mashq qilmoqchisiz. Bosh sahifadagi maqsad halqasi shunga qarab to'ladi.",
-    "dailyGoalCustom": "O'zim kiritaman",
-    "dailyGoalWords": "{count} ta so'z",
-    "dailyGoalInput": "Kuniga so'zlar soni",
     "dailyGoalRangeHint": "{min} dan {max} gacha istalgan butun son.",
     "dailyGoalCurrent": "Joriy maqsad: kuniga {count} ta so'z",
     "dailyGoalSaved": "Kunlik maqsad saqlandi: {count} ta so'z",
@@ -766,7 +765,6 @@
     "avatarDisabled": "Rasm yuklash hali sozlanmagan.",
     "memberSince": "{date} dan beri a'zo",
     "topCount": "Top {count}",
-    "errorRate": "{percent}% xato",
     "practice": "Mashq qilish",
     "practiceLabel": "{title} to'plamini mashq qilish",
     "showAll": "Barchasini ko'rsatish ({count})",
@@ -779,7 +777,11 @@
     "passwordsMatch": "Parollar mos keladi",
     "deleteItemSets": "Barcha to'plamlaringiz va kartalaringiz",
     "deleteItemProgress": "O'qish natijalari, statistika va kunlik seriya",
-    "deleteItemGroups": "Guruhlaringiz va guruhlardagi a'zoligingiz"
+    "deleteItemGroups": "Guruhlaringiz va guruhlardagi a'zoligingiz",
+    "goalPresets": "Tezkor tanlov",
+    "decreaseGoal": "Maqsadni kamaytirish",
+    "increaseGoal": "Maqsadni oshirish",
+    "goalUnit": "ta so'z kuniga"
   },
   "charts": {
     "weekly": "Haftalik faollik",

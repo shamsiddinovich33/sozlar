@@ -149,17 +149,20 @@ export function StreakHeatmap({
         {t("more")}
       </div>
 
-      <table className="sr-only">
-        <caption>{t("heatmapCaption")}</caption>
-        <tbody>
-          {active.map((c) => (
-            <tr key={c.day}>
-              <td>{formatDay(c.day, locale)}</td>
-              <td>{t("answers", { count: c.count })}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {/* A table ignores width:1px, so the visually hidden wrapper is a div (no sideways scroll) */}
+      <div className="sr-only">
+        <table>
+          <caption>{t("heatmapCaption")}</caption>
+          <tbody>
+            {active.map((c) => (
+              <tr key={c.day}>
+                <td>{formatDay(c.day, locale)}</td>
+                <td>{t("answers", { count: c.count })}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

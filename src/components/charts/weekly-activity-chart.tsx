@@ -86,23 +86,26 @@ export function WeeklyActivityChart({ data, today }: { data: Point[]; today: str
           </BarChart>
         </ResponsiveContainer>
       </div>
-      <table className="sr-only">
-        <caption>{t("weeklyCaption")}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{t("day")}</th>
-            <th scope="col">{t("answersHeader")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((d) => (
-            <tr key={d.day}>
-              <td>{formatDay(d.day, locale)}</td>
-              <td>{d.count}</td>
+      {/* A table ignores width:1px, so the visually hidden wrapper is a div (no sideways scroll) */}
+      <div className="sr-only">
+        <table>
+          <caption>{t("weeklyCaption")}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t("day")}</th>
+              <th scope="col">{t("answersHeader")}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {data.map((d) => (
+              <tr key={d.day}>
+                <td>{formatDay(d.day, locale)}</td>
+                <td>{d.count}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

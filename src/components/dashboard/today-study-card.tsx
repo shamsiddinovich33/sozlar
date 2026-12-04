@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
 import { ProgressBar } from "@/components/dashboard/progress-bar";
-import { ProgressRing } from "@/components/dashboard/progress-ring";
+import { DailyGoalRing } from "@/components/dashboard/daily-goal-ring";
 import type { TodayStudy } from "@/types/dashboard";
 
 /** Hero card: the set to study today and the daily-goal ring. */
@@ -18,9 +18,6 @@ export function TodayStudyCard({
   dailyGoal: number;
 }) {
   const t = useTranslations("dashboard");
-  const goalPercent =
-    dailyGoal > 0 ? Math.min(100, Math.round((practicedToday / dailyGoal) * 100)) : 0;
-  const reached = practicedToday >= dailyGoal;
 
   return (
     <section aria-labelledby="today-title" className="relative">
@@ -78,25 +75,7 @@ export function TodayStudyCard({
           <span className="text-[11px] font-bold tracking-[0.14em] text-lingrow-subtle uppercase">
             {t("dailyGoal")}
           </span>
-          <ProgressRing
-            done={practicedToday}
-            goal={dailyGoal}
-            unit={t("words")}
-            label={t("goalLabel", { done: practicedToday, goal: dailyGoal })}
-          />
-          <span
-            className={
-              reached ? "text-xs font-semibold text-emerald-400" : "text-xs text-lingrow-text"
-            }
-          >
-            {reached ? t("goalDone") : t("goalPercent", { percent: goalPercent })}
-          </span>
-          <Link
-            href="/settings#daily-goal"
-            className="rounded-md text-xs font-semibold text-lingrow-primary-hover underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:ring-lingrow-primary/40 focus-visible:outline-none"
-          >
-            {t("changeGoal")}
-          </Link>
+          <DailyGoalRing practicedToday={practicedToday} initialGoal={dailyGoal} />
         </div>
       </Card>
     </section>

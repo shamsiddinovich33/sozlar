@@ -318,7 +318,9 @@
     "recentSets": "Недавние наборы",
     "masteredPercent": "Выучено {percent}%",
     "loadError": "Не удалось загрузить главную страницу.",
-    "changeGoal": "Изменить цель"
+    "changeGoal": "Изменить цель",
+    "changeGoalTooltip": "Изменить цель на день",
+    "goalEditorText": "Сколько слов повторять каждый день"
   },
   "set": {
     "unlockText": "Этот набор защищён паролем. Введите пароль, чтобы его открыть.",
@@ -756,9 +758,6 @@
     },
     "dailyGoal": "Цель на день",
     "dailyGoalText": "Сколько слов вы хотите повторять каждый день. По ней заполняется кольцо цели на главной.",
-    "dailyGoalCustom": "Своя",
-    "dailyGoalWords": "{count, plural, one {# слово} few {# слова} many {# слов} other {# слова}}",
-    "dailyGoalInput": "Слов в день",
     "dailyGoalRangeHint": "Любое целое число от {min} до {max}.",
     "dailyGoalCurrent": "{count, plural, one {Текущая цель: # слово в день} few {Текущая цель: # слова в день} many {Текущая цель: # слов в день} other {Текущая цель: # слова в день}}",
     "dailyGoalSaved": "{count, plural, one {Цель сохранена: # слово} few {Цель сохранена: # слова} many {Цель сохранена: # слов} other {Цель сохранена: # слова}}",
@@ -766,7 +765,6 @@
     "avatarDisabled": "Загрузка фото пока не настроена.",
     "memberSince": "С нами с {date}",
     "topCount": "Топ {count}",
-    "errorRate": "{percent}% ошибок",
     "practice": "Практика",
     "practiceLabel": "Практиковать набор {title}",
     "showAll": "Показать все {count}",
@@ -779,7 +777,11 @@
     "passwordsMatch": "Пароли совпадают",
     "deleteItemSets": "Все ваши наборы и карточки",
     "deleteItemProgress": "Прогресс обучения, статистика и серия",
-    "deleteItemGroups": "Ваши группы и участие в группах"
+    "deleteItemGroups": "Ваши группы и участие в группах",
+    "goalPresets": "Быстрый выбор",
+    "decreaseGoal": "Уменьшить цель",
+    "increaseGoal": "Увеличить цель",
+    "goalUnit": "слов в день"
   },
   "charts": {
     "weekly": "Активность за неделю",

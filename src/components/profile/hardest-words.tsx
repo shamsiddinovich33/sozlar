@@ -57,13 +57,8 @@ export function HardestWords({ words }: { words: ProfileStats["hardest"] }) {
                     {w.setTitle}
                   </Link>
                 </span>
-                <span className="text-right text-sm whitespace-nowrap">
-                  <span className="font-semibold text-red-400">
-                    {t("errorRate", { percent: Math.round(w.errorRate * 100) })}
-                  </span>
-                  <span className="block text-xs text-lingrow-subtle">
-                    {t("mistakes", { count: w.wrongCount })}
-                  </span>
+                <span className="text-right text-sm font-semibold whitespace-nowrap text-red-400">
+                  {t("mistakes", { count: w.wrongCount })}
                 </span>
                 <Link
                   href={`/sets/${w.setId}/learn`}

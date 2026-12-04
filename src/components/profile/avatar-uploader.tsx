@@ -120,7 +120,12 @@ export function AvatarButton({
 }) {
   const { busy, pick, fileInput, t } = useAvatarUpload();
   const avatar = (
-    <UserAvatar name={name} image={image} className="size-24" fallbackClassName="text-3xl" />
+    <UserAvatar
+      name={name}
+      image={image}
+      className="size-20 sm:size-24"
+      fallbackClassName="text-2xl sm:text-3xl"
+    />
   );
   if (!uploadEnabled) return avatar;
   return (

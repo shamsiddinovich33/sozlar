@@ -17,6 +17,7 @@ export function ProgressRing({
   goal,
   label,
   unit,
+  celebrateKey = 0,
   className,
 }: {
   done: number;
@@ -25,6 +26,8 @@ export function ProgressRing({
   label: string;
   /** Small word under the count ("words") */
   unit: string;
+  /** Changing it plays a short celebration when the goal is reached (e.g. after saving) */
+  celebrateKey?: number;
   className?: string;
 }) {
   const reduceMotion = useReducedMotion();
@@ -63,6 +66,7 @@ export function ProgressRing({
           transition={{ duration: 0.8, ease: "easeOut" }}
         />
       </svg>
+      {reached && celebrateKey > 0 && !reduceMotion && <Celebration key={celebrateKey} />}
       <span aria-hidden className="grid justify-items-center leading-tight">
         {reached ? <Check className="mb-0.5 size-5 text-emerald-400" strokeWidth={3} /> : null}
         <span className="text-xl font-extrabold text-white tabular-nums">
@@ -71,5 +75,37 @@ export function ProgressRing({
         <span className="text-xs text-lingrow-text">{unit}</span>
       </span>
     </div>
+  );
+}
+
+const CONFETTI = Array.from({ length: 14 }, (_, i) => {
+  const angle = (i / 14) * Math.PI * 2;
+  return {
+    x: Math.cos(angle) * 86,
+    y: Math.sin(angle) * 86,
+    color: i % 3 === 0 ? "bg-lingrow-primary" : i % 3 === 1 ? "bg-emerald-400" : "bg-white",
+  };
+});
+
+/** Green glow pulse and a small confetti burst around the ring (transform/opacity only). */
+function Celebration() {
+  return (
+    <span aria-hidden className="pointer-events-none absolute inset-0">
+      <motion.span
+        className="absolute inset-0 rounded-full shadow-[0_0_32px_8px_rgb(52_211_153/0.55)]"
+        initial={{ opacity: 0.9, scale: 0.9 }}
+        animate={{ opacity: 0, scale: 1.25 }}
+        transition={{ duration: 0.9, ease: "easeOut" }}
+      />
+      {CONFETTI.map((c, i) => (
+        <motion.span
+          key={i}
+          className={cn("absolute top-1/2 left-1/2 size-1.5 rounded-full", c.color)}
+          initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+          animate={{ x: c.x, y: c.y, opacity: 0, scale: 0.4 }}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.05 }}
+        />
+      ))}
+    </span>
   );
 }
