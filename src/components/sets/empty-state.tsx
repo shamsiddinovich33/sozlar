@@ -17,7 +17,7 @@ export function EmptyState({
       <span className="grid size-14 place-items-center rounded-full bg-brand/15 text-brand-text">
         <Icon className="size-7" aria-hidden />
       </span>
-      <h3 className="text-lg font-semibold">{title}</h3>
+      <h2 className="text-lg font-semibold">{title}</h2>
       {description && <p className="max-w-sm text-sm text-muted-foreground">{description}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>

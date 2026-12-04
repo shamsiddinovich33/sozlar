@@ -273,10 +273,11 @@
     "nextCard": "Следующая карточка",
     "listen": "Прослушать произношение",
     "listenTo": "Прослушать произношение «{text}»",
-    "sortBy": "Сортировка:",
     "terms": "{count, plural, one {# термин} few {# термина} many {# терминов} other {# термина}}",
     "found": "{count, plural, one {Найден # набор} few {Найдено # набора} many {Найдено # наборов} other {Найдено # набора}}",
-    "nothingFound": "Ничего не найдено"
+    "nothingFound": "Ничего не найдено",
+    "sort": "Сортировка",
+    "searchPlaceholder": "Поиск…"
   },
   "mastery": {
     "NEW": "Новое",
@@ -490,7 +491,8 @@
     "copiedBySr": "Скопировали:",
     "termLang": "Язык терминов",
     "definitionLang": "Язык перевода",
-    "anyLanguage": "Любой язык"
+    "anyLanguage": "Любой язык",
+    "swapLanguages": "Поменять местами языки термина и определения"
   },
   "flashcards": {
     "star": "Отметить звёздочкой",

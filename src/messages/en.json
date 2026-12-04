@@ -273,10 +273,11 @@
     "nextCard": "Next card",
     "listen": "Listen to the pronunciation",
     "listenTo": "Listen to the pronunciation of \"{text}\"",
-    "sortBy": "Sort by:",
     "terms": "{count, plural, one {# term} other {# terms}}",
     "found": "{count, plural, one {# set found} other {# sets found}}",
-    "nothingFound": "Nothing found"
+    "nothingFound": "Nothing found",
+    "sort": "Sort by",
+    "searchPlaceholder": "Search…"
   },
   "mastery": {
     "NEW": "New",
@@ -490,7 +491,8 @@
     "copiedBySr": "Copied by:",
     "termLang": "Term language",
     "definitionLang": "Definition language",
-    "anyLanguage": "Any language"
+    "anyLanguage": "Any language",
+    "swapLanguages": "Swap term and definition languages"
   },
   "flashcards": {
     "star": "Star",

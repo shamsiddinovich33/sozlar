@@ -273,10 +273,11 @@
     "nextCard": "Keyingi karta",
     "listen": "Talaffuzni eshitish",
     "listenTo": "\"{text}\" talaffuzini eshitish",
-    "sortBy": "Saralash:",
     "terms": "{count} ta atama",
     "found": "{count} ta to'plam topildi",
-    "nothingFound": "Hech narsa topilmadi"
+    "nothingFound": "Hech narsa topilmadi",
+    "sort": "Saralash",
+    "searchPlaceholder": "Qidirish…"
   },
   "mastery": {
     "NEW": "Yangi",
@@ -490,7 +491,8 @@
     "copiedBySr": "Nusxa olganlar:",
     "termLang": "Atama tili",
     "definitionLang": "Tarjima tili",
-    "anyLanguage": "Har qanday til"
+    "anyLanguage": "Har qanday til",
+    "swapLanguages": "Atama va ta'rif tillarini almashtirish"
   },
   "flashcards": {
     "star": "Yulduzcha qo'yish",

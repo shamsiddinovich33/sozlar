@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Loader2, Search } from "lucide-react";
 
-import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
 const SEARCH_DEBOUNCE_MS = 300;
@@ -17,6 +18,8 @@ type SearchToolbarProps<S extends string> = {
   placeholder: string;
   /** Other URL params to keep while searching (e.g. the library tab) */
   keep?: Record<string, string>;
+  /** Extra filters between the search box and the sort select (e.g. languages) */
+  filters?: ReactNode;
 };
 
 /** Search box and sort select that keep the URL (and so the server-rendered results) in sync. */
@@ -27,6 +30,7 @@ export function SearchToolbar<S extends string>({
   sorts,
   placeholder,
   keep,
+  filters,
 }: SearchToolbarProps<S>) {
   const t = useTranslations("common");
   const router = useRouter();
@@ -57,45 +61,41 @@ export function SearchToolbar<S extends string>({
   const isPending = query.trim() !== q;
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-      <div className="relative flex-1">
+    <div
+      className={cn(
+        "grid grid-cols-1 gap-3",
+        filters ? "lg:flex lg:items-end" : "sm:flex sm:items-end",
+      )}
+    >
+      <div className={cn("relative min-w-0", filters ? "lg:flex-1" : "sm:flex-1")}>
         <Search
-          className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-lingrow-subtle"
           aria-hidden
         />
-        <Input
+        <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={placeholder}
           aria-label={placeholder}
           maxLength={100}
-          className="pl-9"
+          className="h-11 w-full rounded-[10px] border border-white/10 bg-lingrow-bg-alt pr-10 pl-9 text-sm text-white transition-[border-color,box-shadow] duration-150 outline-none placeholder:text-lingrow-muted hover:border-white/[0.18] focus:border-lingrow-primary focus:ring-[3px] focus:ring-lingrow-primary/20"
         />
         {isPending && (
           <Loader2
-            className="absolute top-1/2 right-3 size-4 -translate-y-1/2 animate-spin text-muted-foreground"
+            className="absolute top-1/2 right-3 size-4 -translate-y-1/2 animate-spin text-lingrow-subtle"
             aria-label={t("loading")}
           />
         )}
       </div>
-      <label className="flex items-center gap-2 text-sm text-muted-foreground">
-        {t("sortBy")}
-        <select
-          value={sort}
-          onChange={(e) => {
-            const next = sorts.find((s) => s.value === e.target.value)?.value ?? defaultSort;
-            navigate(query, next);
-          }}
-          className="h-11 cursor-pointer rounded-lg border-2 border-input bg-secondary px-3 text-sm font-semibold text-foreground outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30"
-        >
-          {sorts.map((s) => (
-            <option key={s.value} value={s.value}>
-              {s.label}
-            </option>
-          ))}
-        </select>
-      </label>
+      {filters}
+      <Select
+        label={t("sort")}
+        value={sort}
+        onChange={(next) => navigate(query, next)}
+        options={sorts}
+        className={filters ? "lg:w-44" : "sm:w-48"}
+      />
     </div>
   );
 }

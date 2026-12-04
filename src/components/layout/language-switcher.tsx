@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { DropdownMenu as Menu } from "radix-ui";
 import { Check, ChevronDown, Globe, Loader2 } from "lucide-react";
 
+import { CodeBadge } from "@/components/ui/code-badge";
 import { setLocaleAction } from "@/i18n/actions";
 import { LOCALES, LOCALE_NAMES, isLocale, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
@@ -21,17 +22,7 @@ const rowClass =
 function RowContent({ locale, selected }: { locale: Locale; selected: boolean }) {
   return (
     <>
-      <span
-        aria-hidden
-        className={cn(
-          "grid h-[22px] w-[26px] shrink-0 place-items-center rounded-md border text-[11px] font-semibold uppercase",
-          selected
-            ? "border-lingrow-primary/35 bg-white/[0.06] text-lingrow-primary-hover"
-            : "border-white/[0.08] bg-white/[0.06] text-lingrow-text",
-        )}
-      >
-        {locale}
-      </span>
+      <CodeBadge code={locale} selected={selected} />
       <span className="min-w-0 flex-1 truncate">{LOCALE_NAMES[locale]}</span>
       {selected && <Check className="size-4 shrink-0 text-lingrow-primary" aria-hidden />}
     </>

@@ -12,6 +12,7 @@ import {
 import { Dialog } from "radix-ui";
 import { Check, Keyboard, ListChecks, Shuffle, X } from "lucide-react";
 
+import { useIsMobile } from "@/hooks/use-media-query";
 import { OptionCardGroup, type OptionCardItem } from "@/components/learn/resume/option-card";
 import { SegmentedControl } from "@/components/learn/resume/segmented-control";
 import type { QuestionMode } from "@/lib/learning";
@@ -19,18 +20,6 @@ import type { LearnCard, PromptSide } from "@/stores/learn-store";
 
 const SAVED_MS = 1500;
 const SWIPE_CLOSE_PX = 100;
-
-function useIsMobile() {
-  const [mobile, setMobile] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia("(max-width: 767px)");
-    const update = () => setMobile(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-  return mobile;
-}
 
 /**
  * Learn-session settings: a drawer from the right on desktop, a bottom sheet (swipe down to

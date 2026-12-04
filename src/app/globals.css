@@ -319,3 +319,20 @@
     animation-delay: 0.25s;
   }
 }
+
+/* Thin scrollbar for menus and lists */
+.lingrow-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.15) transparent;
+}
+.lingrow-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.lingrow-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.15) padding-box;
+}
+.lingrow-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}

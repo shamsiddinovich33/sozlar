@@ -10,7 +10,6 @@ import { getExploreSets } from "@/lib/queries/explore";
 import { requireUser } from "@/lib/session";
 import { exploreSearchSchema, type ExploreSearch } from "@/lib/validators/explore";
 import { getTranslations } from "next-intl/server";
-import { ExploreLanguageFilter } from "@/components/explore/explore-language-filter";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations("explore"))("meta") };
@@ -38,8 +37,9 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
           ...(search.term && { term: search.term }),
           ...(search.def && { def: search.def }),
         }}
+        term={search.term}
+        def={search.def}
       />
-      <ExploreLanguageFilter term={search.term} def={search.def} />
       <Suspense
         key={`${search.q ?? ""}|${search.sort}|${search.term ?? ""}|${search.def ?? ""}`}
         fallback={<SetListSkeleton count={6} />}
