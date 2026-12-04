@@ -17,8 +17,9 @@ export function MobileTabBar() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.06] bg-lingrow-bg-alt/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
       <ul className="grid grid-cols-5">
-        {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-          const active = isNavActive(pathname, href);
+        {NAV_ITEMS.map((item) => {
+          const { href, label, icon: Icon } = item;
+          const active = isNavActive(pathname, item, true);
           return (
             <li key={href}>
               <Link

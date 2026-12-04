@@ -1,11 +1,22 @@
-import { Compass, House, Library, UserRound, UsersRound, type LucideIcon } from "lucide-react";
+import {
+  Compass,
+  House,
+  Library,
+  Settings,
+  UserRound,
+  UsersRound,
+  type LucideIcon,
+} from "lucide-react";
 
 /** `label` is a key in the "nav" messages. */
 export type NavItem = {
   href: string;
-  label: "dashboard" | "library" | "explore" | "groups" | "profile";
+  label: "dashboard" | "library" | "explore" | "groups" | "profile" | "settings";
   icon: LucideIcon;
-  /** Other sections that belong to this item (e.g. settings under the profile) */
+  /**
+   * Sections that light this item up where they have no item of their own (the phone tab bar
+   * has no Settings tab, so Profile stands for /settings there)
+   */
   also?: string[];
 };
 
@@ -17,11 +28,17 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/profile", label: "profile", icon: UserRound, also: ["/settings"] },
 ];
 
+/** Shown at the bottom of the sidebar only (on phones Settings is in the avatar menu). */
+export const SIDEBAR_FOOTER_ITEMS: NavItem[] = [
+  { href: "/settings", label: "settings", icon: Settings },
+];
+
 function matches(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function isNavActive(pathname: string, href: string): boolean {
-  const item = NAV_ITEMS.find((i) => i.href === href);
-  return [href, ...(item?.also ?? [])].some((h) => matches(pathname, h));
+/** Whether a nav item is the current section; `withAliases` also counts its `also` paths. */
+export function isNavActive(pathname: string, item: NavItem, withAliases = false): boolean {
+  const paths = withAliases ? [item.href, ...(item.also ?? [])] : [item.href];
+  return paths.some((h) => matches(pathname, h));
 }

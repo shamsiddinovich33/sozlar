@@ -8,7 +8,12 @@ import { motion, useReducedMotion } from "framer-motion";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 import { LingrowMark } from "@/components/brand/lingrow-mark";
-import { NAV_ITEMS, isNavActive } from "@/components/layout/nav-items";
+import {
+  NAV_ITEMS,
+  SIDEBAR_FOOTER_ITEMS,
+  isNavActive,
+  type NavItem,
+} from "@/components/layout/nav-items";
 import { SIDEBAR_COOKIE } from "@/components/layout/sidebar-cookie";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
@@ -47,6 +52,52 @@ export function Sidebar({ mode: initialMode }: { mode: SidebarMode }) {
     document.cookie = `${SIDEBAR_COOKIE}=${next === "collapsed" ? "1" : "0"}; path=/; max-age=31536000; samesite=lax`;
   }
 
+  function renderItem(item: NavItem) {
+    const { href, label, icon: Icon } = item;
+    const active = isNavActive(pathname, item);
+    const link = (
+      <Link
+        href={href}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          "relative flex h-11 items-center gap-3 rounded-[10px] px-3 text-sm font-semibold transition-colors duration-150",
+          "group-data-[mode=collapsed]/sb:justify-center group-data-[mode=collapsed]/sb:px-0 group-data-[mode=auto]/sb:max-lg:justify-center group-data-[mode=auto]/sb:max-lg:px-0",
+          active
+            ? "bg-lingrow-primary/[0.12] text-white"
+            : "text-lingrow-text hover:bg-white/[0.04] hover:text-white",
+          focusRing,
+        )}
+      >
+        {active && (
+          <motion.span
+            layoutId="sidebar-active"
+            aria-hidden
+            className="absolute inset-y-2 -left-3 w-[3px] rounded-r-full bg-lingrow-primary"
+            transition={
+              reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 40 }
+            }
+          />
+        )}
+        <Icon className={cn("size-5 shrink-0", active && "text-lingrow-primary")} aria-hidden />
+        <span className="truncate group-data-[mode=collapsed]/sb:sr-only group-data-[mode=auto]/sb:max-lg:sr-only">
+          {t(label)}
+        </span>
+      </Link>
+    );
+    return (
+      <li key={href}>
+        {compact ? (
+          <Tooltip>
+            <TooltipTrigger asChild>{link}</TooltipTrigger>
+            <TooltipContent side="right">{t(label)}</TooltipContent>
+          </Tooltip>
+        ) : (
+          link
+        )}
+      </li>
+    );
+  }
+
   return (
     <aside
       data-mode={mode}
@@ -76,58 +127,9 @@ export function Sidebar({ mode: initialMode }: { mode: SidebarMode }) {
         </Link>
       </div>
 
-      <nav aria-label={t("main")} className="flex-1 px-3 py-3">
-        <ul className="grid gap-1">
-          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-            const active = isNavActive(pathname, href);
-            const link = (
-              <Link
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "relative flex h-11 items-center gap-3 rounded-[10px] px-3 text-sm font-semibold transition-colors duration-150",
-                  "group-data-[mode=collapsed]/sb:justify-center group-data-[mode=collapsed]/sb:px-0 group-data-[mode=auto]/sb:max-lg:justify-center group-data-[mode=auto]/sb:max-lg:px-0",
-                  active
-                    ? "bg-lingrow-primary/[0.12] text-white"
-                    : "text-lingrow-text hover:bg-white/[0.04] hover:text-white",
-                  focusRing,
-                )}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="sidebar-active"
-                    aria-hidden
-                    className="absolute inset-y-2 -left-3 w-[3px] rounded-r-full bg-lingrow-primary"
-                    transition={
-                      reduceMotion
-                        ? { duration: 0 }
-                        : { type: "spring", stiffness: 500, damping: 40 }
-                    }
-                  />
-                )}
-                <Icon
-                  className={cn("size-5 shrink-0", active && "text-lingrow-primary")}
-                  aria-hidden
-                />
-                <span className="truncate group-data-[mode=collapsed]/sb:sr-only group-data-[mode=auto]/sb:max-lg:sr-only">
-                  {t(label)}
-                </span>
-              </Link>
-            );
-            return (
-              <li key={href}>
-                {compact ? (
-                  <Tooltip>
-                    <TooltipTrigger asChild>{link}</TooltipTrigger>
-                    <TooltipContent side="right">{t(label)}</TooltipContent>
-                  </Tooltip>
-                ) : (
-                  link
-                )}
-              </li>
-            );
-          })}
-        </ul>
+      <nav aria-label={t("main")} className="flex flex-1 flex-col px-3 py-3">
+        <ul className="grid gap-1">{NAV_ITEMS.map(renderItem)}</ul>
+        <ul className="mt-auto grid gap-1 pt-3">{SIDEBAR_FOOTER_ITEMS.map(renderItem)}</ul>
       </nav>
 
       <div className="border-t border-white/[0.06] p-3">
