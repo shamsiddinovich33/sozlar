@@ -20,6 +20,7 @@ import { findTakenFields } from "@/lib/users";
 import {
   avatarSchema,
   changePasswordSchema,
+  dailyGoalSchema,
   deleteAccountSchema,
   deviceSessionIdSchema,
   profileSchema,
@@ -94,6 +95,18 @@ export async function changePassword(input: unknown): Promise<ActionResult<null>
 
 async function currentDeviceId(): Promise<string | undefined> {
   return (await auth())?.sessionId;
+}
+
+/** Saves the user's daily goal (words per day). */
+export async function setDailyGoal(input: unknown): Promise<ActionResult<number>> {
+  return runAction(async () => {
+    const userId = await requireUserId();
+    const { dailyGoal } = dailyGoalSchema.parse(input);
+    await db.user.update({ where: { id: userId }, data: { dailyGoal } });
+    revalidatePath("/dashboard");
+    revalidatePath("/profile");
+    return dailyGoal;
+  });
 }
 
 /** Signs out one of the user's other devices. */

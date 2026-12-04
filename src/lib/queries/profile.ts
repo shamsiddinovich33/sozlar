@@ -117,6 +117,7 @@ export async function getProfileAccount(userId: string) {
       username: true,
       email: true,
       image: true,
+      dailyGoal: true,
       passwordHash: true,
       accounts: { select: { provider: true } },
     },
@@ -127,6 +128,7 @@ export async function getProfileAccount(userId: string) {
     username: user.username,
     email: user.email,
     image: user.image,
+    dailyGoal: user.dailyGoal,
     hasPassword: user.passwordHash !== null,
     providers: user.accounts.map((a) => a.provider),
   };

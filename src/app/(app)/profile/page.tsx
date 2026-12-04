@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { StreakHeatmap } from "@/components/charts/streak-heatmap";
 import { WeeklyActivityChart } from "@/components/charts/weekly-activity-chart";
 import { AvatarUploader } from "@/components/profile/avatar-uploader";
+import { DailyGoalSetting } from "@/components/profile/daily-goal-setting";
 import { DeleteAccount } from "@/components/profile/delete-account";
 import { DevicesList, type DeviceItem } from "@/components/profile/devices-list";
 import { HardestWords } from "@/components/profile/hardest-words";
@@ -134,6 +135,13 @@ export default async function ProfilePage() {
         </SettingsSection>
         <SettingsSection id="settings-devices" title={t("devices")} description={t("devicesText")}>
           <DevicesList devices={devices} currentTracked={!!currentId} />
+        </SettingsSection>
+        <SettingsSection
+          id="settings-daily-goal"
+          title={t("dailyGoal")}
+          description={t("dailyGoalText")}
+        >
+          <DailyGoalSetting initial={account.dailyGoal} />
         </SettingsSection>
         <SettingsSection
           id="settings-language"

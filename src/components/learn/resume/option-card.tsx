@@ -3,7 +3,7 @@
 import type { LucideIcon } from "lucide-react";
 import { Check } from "lucide-react";
 
-import { useRadioKeys } from "@/components/learn/resume/use-radio-keys";
+import { useRadioKeys } from "@/hooks/use-radio-keys";
 import { cn } from "@/lib/utils";
 
 export type OptionCardItem<T extends string> = {

@@ -3,7 +3,7 @@
 import { useId } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
-import { useRadioKeys } from "@/components/learn/resume/use-radio-keys";
+import { useRadioKeys } from "@/hooks/use-radio-keys";
 import { cn } from "@/lib/utils";
 
 /** Two or more options in a pill with an orange highlight that slides to the selected one. */

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { summarizeProgress } from "@/lib/learning";
+import { DAILY_GOAL_DEFAULT } from "@/lib/daily-goal";
 import { addDays, dayStartInstant, toDayKey } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { getContinueSets, getRecentSets } from "@/lib/queries/sets";
@@ -8,8 +9,6 @@ import { currentStreak, dailyAnswerTotals } from "@/lib/stats";
 import type { DashboardData, ProgressSet } from "@/types/dashboard";
 import type { SetSummary } from "@/types/sets";
 
-/** Words per day the daily-goal ring aims for (not a user setting yet). */
-export const DAILY_GOAL_WORDS = 20;
 const CONTINUE_COUNT = 3;
 const RECENT_COUNT = 6;
 /** Enough history for a long streak. */
@@ -35,7 +34,7 @@ export async function getDashboardData(userId: string, now = new Date()): Promis
   const todayStart = dayStartInstant(todayKey);
   const since = dayStartInstant(addDays(todayKey, -STREAK_LOOKBACK_DAYS));
 
-  const [continueAll, recent, sessions, practicedToday] = await Promise.all([
+  const [continueAll, recent, sessions, practicedToday, user] = await Promise.all([
     getContinueSets(userId),
     getRecentSets(userId, RECENT_COUNT),
     db.studySession.findMany({
@@ -43,6 +42,7 @@ export async function getDashboardData(userId: string, now = new Date()): Promis
       select: { startedAt: true, correct: true, wrong: true },
     }),
     db.cardProgress.count({ where: { userId, lastSeenAt: { gte: todayStart } } }),
+    db.user.findUnique({ where: { id: userId }, select: { dailyGoal: true } }),
   ]);
   const recentSets = await withProgress(userId, recent);
   const streak = currentStreak(new Set(dailyAnswerTotals(sessions).keys()), todayKey);
@@ -73,7 +73,7 @@ export async function getDashboardData(userId: string, now = new Date()): Promis
   return {
     streak,
     practicedToday,
-    dailyGoal: DAILY_GOAL_WORDS,
+    dailyGoal: user?.dailyGoal ?? DAILY_GOAL_DEFAULT,
     today,
     continueSets: unfinished.filter((s) => s.id !== todaySet?.id).slice(0, CONTINUE_COUNT),
     recentSets,

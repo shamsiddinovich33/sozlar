@@ -205,7 +205,8 @@
     "termSeparatorRequired": "Atama va tarjima orasidagi ajratuvchini kiriting",
     "cardSeparatorRequired": "Kartalar orasidagi ajratuvchini kiriting",
     "titleMax": "Sarlavha {max} belgidan oshmasligi kerak",
-    "descriptionMax": "Tavsif {max} belgidan oshmasligi kerak"
+    "descriptionMax": "Tavsif {max} belgidan oshmasligi kerak",
+    "dailyGoalRange": "{min} dan {max} gacha butun son kiriting"
   },
   "auth": {
     "or": "yoki",
@@ -316,7 +317,8 @@
     "termsMastered": "{mastered} / {total} ta atama yodlangan",
     "recentSets": "So'nggi to'plamlar",
     "masteredPercent": "{percent}% yodlangan",
-    "loadError": "Bosh sahifani yuklab bo'lmadi."
+    "loadError": "Bosh sahifani yuklab bo'lmadi.",
+    "changeGoal": "Maqsadni o'zgartirish"
   },
   "set": {
     "unlockText": "Bu to'plam parol bilan himoyalangan. Ko'rish uchun parolni kiriting.",
@@ -753,7 +755,15 @@
       "confirmText": "{count} ta qurilma akkauntdan chiqariladi. Shu qurilmada esa kirgan holda qolasiz.",
       "unknownBrowser": "Noma'lum brauzer",
       "unknownOs": "Noma'lum tizim"
-    }
+    },
+    "dailyGoal": "Kunlik maqsad",
+    "dailyGoalText": "Har kuni nechta so'z mashq qilmoqchisiz. Bosh sahifadagi maqsad halqasi shunga qarab to'ladi.",
+    "dailyGoalCustom": "O'zim kiritaman",
+    "dailyGoalWords": "{count} ta so'z",
+    "dailyGoalInput": "Kuniga so'zlar soni",
+    "dailyGoalRangeHint": "{min} dan {max} gacha istalgan butun son.",
+    "dailyGoalCurrent": "Joriy maqsad: kuniga {count} ta so'z",
+    "dailyGoalSaved": "Kunlik maqsad saqlandi: {count} ta so'z"
   },
   "charts": {
     "weekly": "Haftalik faollik",

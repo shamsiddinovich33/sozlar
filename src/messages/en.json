@@ -205,7 +205,8 @@
     "termSeparatorRequired": "Enter the separator between term and definition",
     "cardSeparatorRequired": "Enter the separator between cards",
     "titleMax": "The title must be at most {max} characters long",
-    "descriptionMax": "The description must be at most {max} characters long"
+    "descriptionMax": "The description must be at most {max} characters long",
+    "dailyGoalRange": "Enter a whole number from {min} to {max}"
   },
   "auth": {
     "or": "or",
@@ -316,7 +317,8 @@
     "termsMastered": "{mastered} / {total} terms mastered",
     "recentSets": "Recent sets",
     "masteredPercent": "{percent}% Mastered",
-    "loadError": "Your home page could not be loaded."
+    "loadError": "Your home page could not be loaded.",
+    "changeGoal": "Change goal"
   },
   "set": {
     "unlockText": "This set is protected with a password. Enter the password to view it.",
@@ -753,7 +755,15 @@
       "confirmText": "{count, plural, one {# device will be signed out.} other {# devices will be signed out.}} You will stay signed in on this device.",
       "unknownBrowser": "Unknown browser",
       "unknownOs": "Unknown system"
-    }
+    },
+    "dailyGoal": "Daily goal",
+    "dailyGoalText": "How many words you want to practise each day. The goal ring on the home page follows it.",
+    "dailyGoalCustom": "Custom",
+    "dailyGoalWords": "{count, plural, one {# word} other {# words}}",
+    "dailyGoalInput": "Words per day",
+    "dailyGoalRangeHint": "Any whole number from {min} to {max}.",
+    "dailyGoalCurrent": "{count, plural, one {Current goal: # word a day} other {Current goal: # words a day}}",
+    "dailyGoalSaved": "{count, plural, one {Daily goal saved: # word} other {Daily goal saved: # words}}"
   },
   "charts": {
     "weekly": "Weekly activity",

@@ -91,6 +91,12 @@ export function TodayStudyCard({
           >
             {reached ? t("goalDone") : t("goalPercent", { percent: goalPercent })}
           </span>
+          <Link
+            href="/profile#settings-daily-goal"
+            className="rounded-md text-xs font-semibold text-lingrow-primary-hover underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:ring-lingrow-primary/40 focus-visible:outline-none"
+          >
+            {t("changeGoal")}
+          </Link>
         </div>
       </Card>
     </section>

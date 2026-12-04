@@ -41,6 +41,8 @@ model User {
   image         String?
   /// Interface language chosen by the user ("uz" | "ru" | "en"); null = follow the browser
   locale        String?
+  /// Words per day the home-page goal ring aims for (chosen in the profile settings)
+  dailyGoal     Int       @default(20)
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
