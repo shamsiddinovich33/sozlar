@@ -1,8 +1,7 @@
-import Link from "next/link";
-
 import { ModerateButtons } from "@/components/admin/moderate-buttons";
 import { Card } from "@/components/ui/card";
-import { requireAdminPage } from "@/lib/admin";
+import { mainSiteUrl, requireAdminPage } from "@/lib/admin";
+import { adminHost } from "@/lib/admin-host";
 import { formatRelative, type DateLocale } from "@/lib/dates";
 import { getOpenReports } from "@/lib/queries/admin";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -29,12 +28,14 @@ export default async function AdminReportsPage() {
           <Card className="grid gap-4 p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="grid min-w-0 gap-1">
-                <Link
-                  href={`/sets/${set.id}`}
+                <a
+                  href={mainSiteUrl(`/sets/${set.id}`)}
+                  target={adminHost() ? "_blank" : undefined}
+                  rel="noreferrer"
                   className="truncate text-lg font-bold text-white hover:underline"
                 >
                   {set.title}
-                </Link>
+                </a>
                 <p className="text-sm text-lingrow-text">
                   {t("owner")}: @{set.owner.username ?? "—"} ({set.owner.email}) ·{" "}
                   {tv(set.visibility)}

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { moderateSet } from "@/app/(app)/admin/actions";
+import { moderateSet } from "@/app/(admin)/admin/actions";
 import { ConfirmDialog } from "@/components/sets/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import type { ModerationAction } from "@/lib/validators/admin";

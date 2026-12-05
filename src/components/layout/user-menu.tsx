@@ -16,13 +16,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 type UserMenuProps = {
-  isAdmin?: boolean;
+  /** Link to the admin panel when the user is an admin */
+  adminUrl?: string | null;
   name: string | null;
   username: string | null;
   image: string | null;
 };
 
-export function UserMenu({ name, username, image, isAdmin = false }: UserMenuProps) {
+export function UserMenu({ name, username, image, adminUrl = null }: UserMenuProps) {
   const t = useTranslations("nav");
 
   return (
@@ -53,9 +54,9 @@ export function UserMenu({ name, username, image, isAdmin = false }: UserMenuPro
             {t("settings")}
           </Link>
         </DropdownMenuItem>
-        {isAdmin && (
+        {adminUrl && (
           <DropdownMenuItem asChild>
-            <Link href="/admin">
+            <Link href={adminUrl}>
               <ShieldCheck aria-hidden />
               {t("admin")}
             </Link>

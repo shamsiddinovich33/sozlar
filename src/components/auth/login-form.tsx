@@ -43,10 +43,13 @@ export function LoginForm({
     setFormError(null);
     startTransition(async () => {
       const result = await loginAction(values, callbackUrl);
-      if (result && !result.ok) {
-        setFormError(result.formError ?? null);
-        form.setFocus("password");
+      if (result.ok) {
+        // A full navigation, so the new session cookie is used everywhere at once.
+        window.location.assign(result.redirectTo ?? "/dashboard");
+        return;
       }
+      setFormError(result.formError ?? null);
+      form.setFocus("password");
     });
   }
 

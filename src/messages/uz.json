@@ -1017,6 +1017,12 @@
     "restore": "Blokdan chiqarish",
     "suspendConfirm": "{user} bloklansinmi? Barcha qurilmalardan chiqariladi va blokdan chiqarilmaguncha kira olmaydi.",
     "restoreConfirm": "{user} blokdan chiqarilsinmi? U yana kira oladi.",
-    "noAudit": "Hali admin amallari yo'q."
+    "noAudit": "Hali admin amallari yo'q.",
+    "brand": "Admin",
+    "backToApp": "Ilovaga qaytish",
+    "signOut": "Chiqish",
+    "signedInAs": "{email} sifatida kirgansiz",
+    "loginTitle": "Admin panel",
+    "loginSubtitle": "Admin hisobi bilan kiring. Bu yerda faqat email va parol ishlaydi."
   }
 }

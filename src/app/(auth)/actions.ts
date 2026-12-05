@@ -8,6 +8,8 @@ import { signIn } from "@/lib/auth";
 import { AUTH_MESSAGES, RATE_LIMITED_CODE, SUSPENDED_CODE } from "@/lib/auth-errors";
 import { db } from "@/lib/db";
 import { getAppUrl } from "@/lib/app-url";
+import { isAdminHostRequest } from "@/lib/admin";
+import { safeAdminRedirect } from "@/lib/admin-host";
 import { isPasswordResetAvailable, sendEmail } from "@/lib/email";
 import { passwordResetEmail } from "@/lib/emails/password-reset";
 import { sendVerificationEmail } from "@/lib/email-verification";
@@ -57,18 +59,25 @@ function credentialsErrorResult(error: AuthError): { ok: false; formError: strin
   return { ok: false, formError: AUTH_MESSAGES.generic };
 }
 
-export async function loginAction(input: unknown, callbackUrl?: string): Promise<LoginResult> {
+/**
+ * Signs in without a server redirect: Auth.js would resolve it against AUTH_URL (the main
+ * site), which is wrong on the admin subdomain. The form navigates to `redirectTo` itself, so
+ * the user stays on the host they signed in on (session cookies are host-only).
+ */
+export async function loginAction(
+  input: unknown,
+  callbackUrl?: string,
+): Promise<LoginResult & { redirectTo?: string }> {
   const parsed = loginSchema.safeParse(input);
   if (!parsed.success) return { ok: false, formError: AUTH_MESSAGES.invalidInput };
 
+  const redirectTo = (await isAdminHostRequest())
+    ? safeAdminRedirect(callbackUrl)
+    : safeRedirectPath(callbackUrl);
   try {
-    await signIn("credentials", {
-      ...parsed.data,
-      redirectTo: safeRedirectPath(callbackUrl),
-    });
-    return { ok: true };
+    await signIn("credentials", { ...parsed.data, redirect: false });
+    return { ok: true, redirectTo };
   } catch (error) {
-    // signIn throws a redirect on success; only Auth.js errors are handled here.
     if (error instanceof AuthError) return credentialsErrorResult(error);
     throw error;
   }

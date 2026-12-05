@@ -11,12 +11,13 @@ import { VerifyBanner } from "@/components/verify/verify-banner";
 import { db } from "@/lib/db";
 import { isEmailVerificationEnabled } from "@/lib/email-verification";
 import { getAdminId } from "@/lib/admin";
+import { adminEntryUrl } from "@/lib/admin-host";
 import { requireUser } from "@/lib/session";
 
 /** Shared frame of the signed-in app: sidebar (tab bar on phones), top bar and content. */
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const { id, name, username, image } = await requireUser();
-  const isAdmin = (await getAdminId()) !== null;
+  const adminUrl = (await getAdminId()) ? adminEntryUrl() : null;
   const account = await db.user.findUnique({
     where: { id },
     select: { email: true, emailVerified: true, suspendedAt: true },
@@ -36,9 +37,9 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       >
         {t("skipToContent")}
       </a>
-      <Sidebar mode={sidebarMode} isAdmin={isAdmin} />
+      <Sidebar mode={sidebarMode} adminUrl={adminUrl} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <TopBar name={name} username={username} image={image} isAdmin={isAdmin} />
+        <TopBar name={name} username={username} image={image} adminUrl={adminUrl} />
         <main
           id="main"
           className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-28 sm:px-6 md:pt-8 md:pb-12"

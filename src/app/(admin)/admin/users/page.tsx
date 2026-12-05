@@ -1,6 +1,7 @@
 import { SuspendButton } from "@/components/admin/suspend-button";
 import { Card } from "@/components/ui/card";
 import { requireAdminPage } from "@/lib/admin";
+import { adminPath } from "@/lib/admin-host";
 import { formatRelative, type DateLocale } from "@/lib/dates";
 import { searchUsers } from "@/lib/queries/admin";
 import { adminUserSearchSchema } from "@/lib/validators/admin";
@@ -22,7 +23,7 @@ export default async function AdminUsersPage({
 
   return (
     <div className="grid gap-4">
-      <form role="search" className="flex gap-2" action="/admin/users">
+      <form role="search" className="flex gap-2" action={adminPath("/users")}>
         <input
           type="search"
           name="q"

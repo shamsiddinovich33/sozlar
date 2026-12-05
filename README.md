@@ -61,6 +61,8 @@ Open <http://localhost:3000>. After seeding you can sign in as
 | `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN`                    | optional | Upload source maps to Sentry during the build for readable stack traces                                                                                                                                                                                                                              |
 | `CONTACT_EMAIL`                                                        | optional | Contact address shown on `/privacy` and `/terms`                                                                                                                                                                                                                                                     |
 | `ADMIN_EMAILS`                                                         | optional | Comma-separated admin emails for `/admin` (the account must exist and its email be confirmed)                                                                                                                                                                                                        |
+| `ADMIN_HOST`                                                           | optional | Admin subdomain, e.g. `admin.lingrow.uz`: the panel is served only there and `/admin` on the main site is a 404                                                                                                                                                                                      |
+| `ADMIN_ALLOWED_IPS`                                                    | optional | Comma-separated IPs allowed to open the admin subdomain (empty = any)                                                                                                                                                                                                                                |
 
 ## Scripts
 
@@ -185,6 +187,14 @@ this list is missing (`src/lib/config-check.ts`).
   written to `AdminAuditLog` in the same transaction. A suspended account cannot sign in (also
   not with Google), its devices are signed out, the app sends it to the sign-in page on the next
   request and every server action refuses it.
+- Admin subdomain (optional): with `ADMIN_HOST` set (add the domain in Vercel and point its DNS
+  there), the panel lives only at `https://admin.<domain>/` with short paths (`/reports`,
+  `/users`, `/audit`) and its own frame; `/admin` on the main site returns 404. The session
+  cookie is per host, so the subdomain has its own sign-in (email + password only; an admin who
+  uses Google sets a password in Settings first). Panel responses send `X-Robots-Tag: noindex`,
+  `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` and `Cache-Control: no-store`;
+  `ADMIN_ALLOWED_IPS` can limit it to fixed addresses. Without `ADMIN_HOST` the panel stays at
+  `/admin`. Locally: `ADMIN_HOST=admin.localhost:3000` (browsers resolve `*.localhost`).
 - All write operations are Server Actions that validate input with Zod and check ownership or
   access on the server. Password-protected sets are unlocked with a signed, user-bound cookie.
 - Every set has a term language and a definition language (12 languages, `src/lib/set-languages.ts`);

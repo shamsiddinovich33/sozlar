@@ -18,6 +18,17 @@ export function isProtectedPath(pathname: string): boolean {
   return PROTECTED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
+export type MainSiteRoute =
+  { kind: "pass" } | { kind: "login" } | { kind: "redirect"; path: string };
+
+/** Access rules of the main site (used by the middleware). */
+export function routeOnMainSite(pathname: string, signedIn: boolean): MainSiteRoute {
+  if (isProtectedPath(pathname)) return signedIn ? { kind: "pass" } : { kind: "login" };
+  if (signedIn && GUEST_ONLY_ROUTES.includes(pathname))
+    return { kind: "redirect", path: "/dashboard" };
+  return { kind: "pass" };
+}
+
 /**
  * Edge-safe Auth.js config (no Prisma, no bcrypt).
  * Used by middleware; extended with providers + adapter in `src/lib/auth.ts`.
@@ -27,17 +38,6 @@ export const authConfig = {
   session: { strategy: "jwt" },
   providers: [],
   callbacks: {
-    authorized({ auth, request: { nextUrl } }) {
-      const isLoggedIn = !!auth?.user;
-      const { pathname } = nextUrl;
-
-      if (isProtectedPath(pathname)) return isLoggedIn;
-
-      if (isLoggedIn && GUEST_ONLY_ROUTES.includes(pathname)) {
-        return Response.redirect(new URL("/dashboard", nextUrl));
-      }
-      return true;
-    },
     session({ session, token }) {
       if (token.id) session.user.id = token.id;
       session.user.username = token.username ?? null;

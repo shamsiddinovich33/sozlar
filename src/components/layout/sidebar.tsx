@@ -32,10 +32,11 @@ const focusRing =
  */
 export function Sidebar({
   mode: initialMode,
-  isAdmin = false,
+  adminUrl = null,
 }: {
   mode: SidebarMode;
-  isAdmin?: boolean;
+  /** Link to the admin panel when the user is an admin */
+  adminUrl?: string | null;
 }) {
   const pathname = usePathname();
   const t = useTranslations("nav");
@@ -137,7 +138,10 @@ export function Sidebar({
       <nav aria-label={t("main")} className="flex flex-1 flex-col px-3 py-3">
         <ul className="grid gap-1">{NAV_ITEMS.map(renderItem)}</ul>
         <ul className="mt-auto grid gap-1 pt-3">
-          {(isAdmin ? [ADMIN_ITEM, ...SIDEBAR_FOOTER_ITEMS] : SIDEBAR_FOOTER_ITEMS).map(renderItem)}
+          {(adminUrl
+            ? [{ ...ADMIN_ITEM, href: adminUrl }, ...SIDEBAR_FOOTER_ITEMS]
+            : SIDEBAR_FOOTER_ITEMS
+          ).map(renderItem)}
         </ul>
       </nav>
 

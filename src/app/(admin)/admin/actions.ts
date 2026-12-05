@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { ActionError, ACTION_ERRORS, runAction } from "@/lib/action";
 import { auditEntry, requireAdminAction } from "@/lib/admin";
 import { isAdminAccount, parseAdminEmails } from "@/lib/admin-rules";
+import { signOut } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { endOtherDeviceSessions } from "@/lib/device-sessions";
 import { moderateSetSchema, suspendUserSchema } from "@/lib/validators/admin";
@@ -91,4 +92,9 @@ export async function setUserSuspended(input: unknown): Promise<ActionResult<nul
     revalidatePath("/admin", "layout");
     return null;
   });
+}
+
+/** Signs out without a server redirect; the button reloads on the current host. */
+export async function adminSignOutAction(): Promise<void> {
+  await signOut({ redirect: false });
 }

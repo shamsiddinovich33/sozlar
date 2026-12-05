@@ -1017,6 +1017,12 @@
     "restore": "Restore",
     "suspendConfirm": "Suspend {user}? They are signed out everywhere and can't sign in until restored.",
     "restoreConfirm": "Restore {user}? They can sign in again.",
-    "noAudit": "No admin actions yet."
+    "noAudit": "No admin actions yet.",
+    "brand": "Admin",
+    "backToApp": "Back to the app",
+    "signOut": "Sign out",
+    "signedInAs": "Signed in as {email}",
+    "loginTitle": "Admin panel",
+    "loginSubtitle": "Sign in with an admin account. Only email and password work here."
   }
 }

@@ -8,6 +8,7 @@ import { LoginForm } from "@/components/auth/login-form";
 import { authLinkClass } from "@/components/auth/styles";
 import { getAuthErrorMessage } from "@/lib/auth-errors";
 import { isPasswordResetAvailable } from "@/lib/email";
+import { isAdminHostRequest } from "@/lib/admin";
 import { withCallback } from "@/lib/redirect";
 import { getTranslations } from "next-intl/server";
 
@@ -32,6 +33,21 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   const callbackUrl = first(params.callbackUrl);
   const initialError = getAuthErrorMessage(first(params.error));
   const t = await getTranslations("auth");
+
+  // Admin subdomain: email + password only (Google sign-in returns to the main site), no sign-up.
+  if (await isAdminHostRequest()) {
+    const ta = await getTranslations("admin");
+    return (
+      <AuthCard title={ta("loginTitle")} subtitle={ta("loginSubtitle")}>
+        <LoginForm
+          callbackUrl={callbackUrl}
+          initialError={initialError}
+          canResetPassword={isPasswordResetAvailable()}
+          notice={first(params.reset) === "1" ? t("resetDone") : null}
+        />
+      </AuthCard>
+    );
+  }
 
   return (
     <AuthCard title={t("loginTitle")} subtitle={t("loginSubtitle")}>
