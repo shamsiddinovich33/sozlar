@@ -172,7 +172,8 @@
       "badFormat": "Bu rasm formati qo'llab-quvvatlanmaydi",
       "failedWith": "Rasm yuklanmadi: {reason}",
       "failed": "Rasm yuklanmadi"
-    }
+    },
+    "reportOwnSet": "O'z to'plamingiz ustidan shikoyat qila olmaysiz"
   },
   "validation": {
     "emailRequired": "Email kiritilishi shart",
@@ -363,7 +364,22 @@
     "notEnoughCards": "Kartalar yetarli emas",
     "notEnoughCardsText": "O'rganish uchun to'plamda kamida {min} ta karta bo'lishi kerak.",
     "backToSet": "To'plamga qaytish",
-    "languages": "Tillar"
+    "languages": "Tillar",
+    "report": "Shikoyat qilish",
+    "reportTitle": "To'plam ustidan shikoyat",
+    "reportText": "Bu to'plamda nima noto'g'ri ekanini yozing. Muallif shikoyatni kim yuborganini ko'rmaydi.",
+    "reportReason": "Sabab",
+    "reportReasons": {
+      "SPAM": "Spam yoki reklama",
+      "INAPPROPRIATE": "Haqoratli yoki nomaqbul kontent",
+      "COPYRIGHT": "Ruxsatsiz ko'chirilgan",
+      "WRONG_CONTENT": "Noto'g'ri yoki chalg'ituvchi kontent",
+      "OTHER": "Boshqa sabab"
+    },
+    "reportDetails": "Tafsilotlar (ixtiyoriy)",
+    "reportDetailsPlaceholder": "Aynan nima noto'g'ri?",
+    "reportSend": "Shikoyat yuborish",
+    "reportSent": "Rahmat! Bu to'plamni ko'rib chiqamiz."
   },
   "editor": {
     "metaNew": "Yangi to'plam",

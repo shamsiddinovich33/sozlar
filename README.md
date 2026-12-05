@@ -168,6 +168,11 @@ this list is missing (`src/lib/config-check.ts`).
   one hour; requesting a new one invalidates the old one. The form answers the same way for
   unknown emails, requests are rate limited per IP and per address, and a successful reset signs
   the account out on every device.
+- Reports: anyone who can open someone else's set can report it (reason + optional details; one
+  report per user and set, rate limited). Each new report emails `CONTACT_EMAIL` (when email is
+  configured) and raises `Set.reportCount`; at 3 the set leaves "Kashf etish" until reviewed.
+  There is no admin screen yet: review `SetReport` rows with `pnpm db:studio`, then set
+  `resolvedAt` and reset the set's `reportCount` (or delete the set).
 - All write operations are Server Actions that validate input with Zod and check ownership or
   access on the server. Password-protected sets are unlocked with a signed, user-bound cookie.
 - Every set has a term language and a definition language (12 languages, `src/lib/set-languages.ts`);

@@ -1,3 +1,4 @@
+import { REPORT_DETAILS_MAX, REPORT_REASONS } from "@/lib/reports";
 import { z } from "zod";
 
 import { DEFAULT_SET_TITLE, LIMITS } from "@/lib/limits";
@@ -102,6 +103,12 @@ export const unlockSetSchema = z.object({
 });
 
 export const favoriteSchema = z.object({ cardId: cardIdSchema, starred: z.boolean() });
+
+export const reportSetSchema = z.object({
+  setId: setIdSchema,
+  reason: z.enum(REPORT_REASONS),
+  details: z.string().trim().max(REPORT_DETAILS_MAX).optional(),
+});
 
 export const studyModeSchema = z.enum(["FLASHCARDS", "LEARN"]);
 

@@ -1,3 +1,4 @@
+import { REPORT_HIDE_THRESHOLD } from "@/lib/reports";
 import "server-only";
 
 import { Visibility, type Prisma } from "@prisma/client";
@@ -25,6 +26,8 @@ export async function getExploreSets(userId: string, search: ExploreSearch): Pro
   const where: Prisma.SetWhereInput = {
     visibility: Visibility.PUBLIC,
     discoverable: true,
+    // Sets several people reported wait for a review outside the list.
+    reportCount: { lt: REPORT_HIDE_THRESHOLD },
     ...(search.term && { termLang: search.term }),
     ...(search.def && { definitionLang: search.def }),
     ...(q && {

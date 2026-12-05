@@ -172,7 +172,8 @@
       "badFormat": "This image format is not supported",
       "failedWith": "The image was not uploaded: {reason}",
       "failed": "The image was not uploaded"
-    }
+    },
+    "reportOwnSet": "You can't report your own set"
   },
   "validation": {
     "emailRequired": "Email is required",
@@ -363,7 +364,22 @@
     "notEnoughCards": "Not enough cards",
     "notEnoughCardsText": "A set needs at least {min} cards to learn it.",
     "backToSet": "Back to the set",
-    "languages": "Languages"
+    "languages": "Languages",
+    "report": "Report",
+    "reportTitle": "Report this set",
+    "reportText": "Tell us what is wrong with this set. Its author will not see who reported it.",
+    "reportReason": "Reason",
+    "reportReasons": {
+      "SPAM": "Spam or advertising",
+      "INAPPROPRIATE": "Offensive or inappropriate content",
+      "COPYRIGHT": "Copied without permission",
+      "WRONG_CONTENT": "Wrong or misleading content",
+      "OTHER": "Something else"
+    },
+    "reportDetails": "Details (optional)",
+    "reportDetailsPlaceholder": "What exactly is wrong?",
+    "reportSend": "Send report",
+    "reportSent": "Thank you! We will review this set."
   },
   "editor": {
     "metaNew": "New set",

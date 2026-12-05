@@ -14,6 +14,14 @@ enum Visibility {
   PRIVATE
 }
 
+enum ReportReason {
+  SPAM
+  INAPPROPRIATE
+  COPYRIGHT
+  WRONG_CONTENT
+  OTHER
+}
+
 enum Mastery {
   NEW
   LEARNING
@@ -58,6 +66,7 @@ model User {
   devices       DeviceSession[]
   resetTokens   PasswordResetToken[]
   verifyTokens  EmailVerificationToken[]
+  setReports    SetReport[]
   savedSets     SavedSet[]
 }
 
@@ -119,6 +128,8 @@ model Set {
   definitionLang String     @default("uz")
   /// The set this one was copied from (cleared if that set is deleted)
   copiedFromId   String?
+  /// Distinct users who reported the set; at REPORT_HIDE_THRESHOLD it leaves "Kashf etish"
+  reportCount    Int        @default(0)
   createdAt      DateTime   @default(now())
   updatedAt      DateTime   @updatedAt
 
@@ -129,6 +140,7 @@ model Set {
   copiedFrom    Set?           @relation("SetCopies", fields: [copiedFromId], references: [id], onDelete: SetNull)
   copies        Set[]          @relation("SetCopies")
   savedBy       SavedSet[]
+  reports       SetReport[]
 
   @@index([ownerId, updatedAt])
   @@index([copiedFromId])
@@ -297,4 +309,22 @@ model EmailVerificationToken {
   createdAt DateTime  @default(now())
 
   @@index([userId])
+}
+
+/// A user's report about someone else's set (one per user and set).
+model SetReport {
+  id         String       @id @default(cuid())
+  setId      String
+  reporterId String
+  reason     ReportReason
+  details    String?      @db.VarChar(500)
+  createdAt  DateTime     @default(now())
+  /// Set by a moderator once the report was handled
+  resolvedAt DateTime?
+
+  set      Set  @relation(fields: [setId], references: [id], onDelete: Cascade)
+  reporter User @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@unique([setId, reporterId])
+  @@index([setId])
 }

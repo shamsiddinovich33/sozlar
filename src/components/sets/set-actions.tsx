@@ -8,6 +8,7 @@ import {
   BookmarkCheck,
   Copy,
   Ellipsis,
+  Flag,
   Loader2,
   Pencil,
   RotateCcw,
@@ -20,6 +21,7 @@ import type { Visibility } from "@prisma/client";
 import { copySet, setSaved } from "@/app/(app)/sets/library-actions";
 import { deleteSet, resetProgress } from "@/app/(app)/sets/study-actions";
 import { ConfirmDialog } from "@/components/sets/confirm-dialog";
+import { ReportDialog } from "@/components/sets/report-dialog";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -53,6 +55,7 @@ export function SetActions({
   const router = useRouter();
   const [confirm, setConfirm] = useState<"delete" | "reset" | null>(null);
   const [saved, setSavedState] = useState(initiallySaved);
+  const [reportOpen, setReportOpen] = useState(false);
   const [saving, startSaving] = useTransition();
   const [copying, startCopying] = useTransition();
 
@@ -146,6 +149,15 @@ export function SetActions({
             <RotateCcw aria-hidden />
             {t("resetProgress")}
           </DropdownMenuItem>
+          {!isOwner && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={() => setReportOpen(true)}>
+                <Flag aria-hidden />
+                {t("report")}
+              </DropdownMenuItem>
+            </>
+          )}
           {isOwner && (
             <>
               <DropdownMenuSeparator />
@@ -158,6 +170,7 @@ export function SetActions({
         </DropdownMenuContent>
       </DropdownMenu>
 
+      {!isOwner && <ReportDialog setId={setId} open={reportOpen} onOpenChange={setReportOpen} />}
       <ConfirmDialog
         open={confirm === "reset"}
         onOpenChange={(open) => !open && setConfirm(null)}

@@ -88,4 +88,7 @@ export const verifyEmailLimiter = createLimiter(3, 3600, "verify-email");
 export const resetSubmitLimiter = createLimiter(10, 900, "reset-submit");
 
 /** Copying sets: 10 copies per 10 minutes per user. */
+/** Set reports: 10 an hour per user. */
+export const reportLimiter = createLimiter(10, 3600, "report");
+
 export const setCopyLimiter = createLimiter(10, 600, "set-copy");
