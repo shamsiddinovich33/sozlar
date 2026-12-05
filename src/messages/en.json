@@ -863,7 +863,7 @@
         },
         "services": {
           "title": "Services that process data for us",
-          "text": "• Vercel: hosting of the website.\n• A PostgreSQL database provider: storage of your account and learning data.\n• Cloudinary: storage of profile photos.\n• Resend: sending emails.\n• Google: sign-in, only if you choose \"Continue with Google\".\n• Upstash: counters used to limit repeated requests.\n\nThese services only process data to provide their service to us."
+          "text": "• Vercel: hosting of the website.\n• A PostgreSQL database provider: storage of your account and learning data.\n• Cloudinary: storage of profile photos.\n• Resend: sending emails.\n• Google: sign-in, only if you choose \"Continue with Google\".\n• Upstash: counters used to limit repeated requests.\n• Sentry: error reports (the error and technical details of the page, without your personal data), only if error monitoring is turned on.\n\nThese services only process data to provide their service to us."
         },
         "visible": {
           "title": "What other people can see",

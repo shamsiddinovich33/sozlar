@@ -1,5 +1,6 @@
 "use client";
 
+import { reportError } from "@/lib/report-error";
 import { useEffect } from "react";
 import { AlertTriangle } from "lucide-react";
 
@@ -16,6 +17,7 @@ export function ErrorContent({
   const t = useTranslations("feedback");
   useEffect(() => {
     console.error(error);
+    reportError(error);
   }, [error]);
 
   return (

@@ -863,7 +863,7 @@
         },
         "services": {
           "title": "Ma'lumotlarni biz uchun qayta ishlovchi xizmatlar",
-          "text": "• Vercel — saytni joylashtirish (hosting).\n• PostgreSQL ma'lumotlar bazasi provayderi — hisob va o'qish ma'lumotlarini saqlash.\n• Cloudinary — profil rasmlarini saqlash.\n• Resend — xatlar yuborish.\n• Google — kirish, faqat «Google orqali davom etish»ni tanlasangiz.\n• Upstash — takroriy so'rovlarni cheklash uchun hisoblagichlar.\n\nUshbu xizmatlar ma'lumotlarni faqat bizga o'z xizmatini ko'rsatish uchun qayta ishlaydi."
+          "text": "• Vercel — saytni joylashtirish (hosting).\n• PostgreSQL ma'lumotlar bazasi provayderi — hisob va o'qish ma'lumotlarini saqlash.\n• Cloudinary — profil rasmlarini saqlash.\n• Resend — xatlar yuborish.\n• Google — kirish, faqat «Google orqali davom etish»ni tanlasangiz.\n• Upstash — takroriy so'rovlarni cheklash uchun hisoblagichlar.\n• Sentry — xatolar haqida hisobotlar (xatoning o'zi va sahifaning texnik ma'lumotlari, shaxsiy ma'lumotlaringizsiz), faqat xatolarni kuzatish yoqilgan bo'lsa.\n\nUshbu xizmatlar ma'lumotlarni faqat bizga o'z xizmatini ko'rsatish uchun qayta ishlaydi."
         },
         "visible": {
           "title": "Boshqalar nimani ko'radi",

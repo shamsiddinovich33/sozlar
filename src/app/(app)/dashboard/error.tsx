@@ -1,5 +1,6 @@
 "use client";
 
+import { reportError } from "@/lib/report-error";
 import { useEffect } from "react";
 import { AlertCircle, RotateCw } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -16,6 +17,7 @@ export default function DashboardError({
   const tf = useTranslations("feedback");
   useEffect(() => {
     console.error(error);
+    reportError(error);
   }, [error]);
 
   return (

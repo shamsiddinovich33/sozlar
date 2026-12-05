@@ -1,5 +1,6 @@
 "use client";
 
+import { reportError } from "@/lib/report-error";
 import { useEffect } from "react";
 
 /** No translations are loaded here (the root layout failed), so the text is inline. */
@@ -34,6 +35,7 @@ export default function GlobalError({
 }) {
   useEffect(() => {
     console.error(error);
+    reportError(error);
   }, [error]);
   const lang = browserLanguage();
   const text = TEXT[lang];
