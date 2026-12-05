@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { LANDING_ANCHORS } from "@/components/landing/anchors";
@@ -22,6 +23,7 @@ const SOCIAL_NAMES = { telegram: "Telegram", github: "GitHub", youtube: "YouTube
 
 export function Footer() {
   const t = useTranslations("landing");
+  const tl = useTranslations("legal");
   return (
     <footer className="border-t border-lingrow-border">
       <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.2fr_1fr_1.2fr] md:items-center">
@@ -64,6 +66,20 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-lingrow-subtle md:justify-end">
+            <Link
+              href="/privacy"
+              className={cn("rounded-sm hover:text-white hover:underline", landingFocus)}
+            >
+              {tl("privacyLink")}
+            </Link>
+            <Link
+              href="/terms"
+              className={cn("rounded-sm hover:text-white hover:underline", landingFocus)}
+            >
+              {tl("termsLink")}
+            </Link>
+          </p>
           <p className="text-xs text-lingrow-subtle">
             {t("rights", { year: new Date().getFullYear() })}
           </p>

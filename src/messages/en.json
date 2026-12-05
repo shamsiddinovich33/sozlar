@@ -829,5 +829,103 @@
     "dailyGoal": "Daily goal",
     "language": "Language",
     "danger": "Danger zone"
+  },
+  "legal": {
+    "updated": "Last updated: {date}",
+    "contents": "Contents",
+    "contactTitle": "Contact",
+    "contactEmail": "If you have a question about this document or your data, write to us at <a>{email}</a>.",
+    "contactLinks": "If you have a question about this document or your data, write to us through the links at the bottom of this page.",
+    "privacyLink": "Privacy policy",
+    "termsLink": "Terms of use",
+    "agree": "By signing up you agree to the <terms>Terms of use</terms> and the <privacy>Privacy policy</privacy>.",
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "This policy explains what data Lingrow, an app for learning words, collects, why it needs it, who helps us process it and what you can do with it. We do not show ads and we do not sell your data.",
+      "sections": {
+        "collect": {
+          "title": "What we collect",
+          "text": "• Account: your name, username and email address. Your password is never stored as text, only as a secure hash (bcrypt).\n• Profile photo, if you upload one.\n• If you sign in with Google: the name, email address and photo Google shares with us.\n• Learning data: your sets and cards, your answers, progress, study sessions, daily goal and the groups you are in.\n• Devices: the browser and operating system, the approximate city and country (from the hosting provider's lookup of your IP address), when you signed in and when you were last active.\n• Settings: your interface language."
+        },
+        "use": {
+          "title": "Why we use it",
+          "text": "• To run the service: sign you in, save your sets, track your progress and show your statistics.\n• To show you the devices signed in to your account so you can sign them out.\n• To send emails your account needs, such as confirming your email address or resetting your password. We do not send newsletters.\n• To protect the service from abuse, for example by limiting repeated sign-in attempts."
+        },
+        "cookies": {
+          "title": "Cookies and browser storage",
+          "text": "We only use cookies that the app needs to work: the sign-in session, your interface language, whether the sidebar is collapsed and access to password-protected sets you have unlocked. We use no advertising or tracking cookies.\n\nThe browser also remembers a few small preferences, such as the question type you chose in Learn mode."
+        },
+        "services": {
+          "title": "Services that process data for us",
+          "text": "• Vercel: hosting of the website.\n• A PostgreSQL database provider: storage of your account and learning data.\n• Cloudinary: storage of profile photos.\n• Resend: sending emails.\n• Google: sign-in, only if you choose \"Continue with Google\".\n• Upstash: counters used to limit repeated requests.\n\nThese services only process data to provide their service to us."
+        },
+        "visible": {
+          "title": "What other people can see",
+          "text": "• Public sets, together with your name, username and photo as their author, can be seen by every Lingrow user.\n• Password-protected sets can be opened by people who know the password.\n• Private sets are visible only to you.\n• In a group, the members see each other's names, usernames and progress in the group's sets."
+        },
+        "retention": {
+          "title": "How long we keep data",
+          "text": "We keep your data while your account exists. Device records are deleted automatically 30 days after their last activity.\n\nWhen you delete your account (Settings → Danger zone), your account, sets, cards, progress and group memberships are deleted immediately. Backups of our providers may keep copies for a limited time before they are overwritten."
+        },
+        "rights": {
+          "title": "Your choices",
+          "text": "• You can see and change your name, username, email address and photo in Settings.\n• You can sign out other devices and change your password at any time.\n• You can delete your account and all of its data in Settings → Danger zone.\n• You can contact us with any question about your data."
+        },
+        "security": {
+          "title": "Security",
+          "text": "Passwords are stored as hashes, all traffic uses HTTPS, changing your password signs out your other devices, and repeated attempts are limited. No system is perfectly secure, so please use a strong password that you do not use elsewhere."
+        },
+        "children": {
+          "title": "Children",
+          "text": "Lingrow is not designed for children under 13. If the law of your country requires a parent's consent at your age, use Lingrow only with that consent."
+        },
+        "changes": {
+          "title": "Changes to this policy",
+          "text": "We may update this policy as the app changes. The date at the top shows the latest version; we will point out important changes in the app."
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms of use",
+      "intro": "These terms are the rules for using Lingrow. Please read them before creating an account.",
+      "sections": {
+        "accept": {
+          "title": "Accepting the terms",
+          "text": "By creating an account or using Lingrow you agree to these terms and to the Privacy policy. If you do not agree, please do not use the app."
+        },
+        "account": {
+          "title": "Your account",
+          "text": "• Give correct information and keep your email address up to date.\n• Keep your password secret; you are responsible for what happens in your account.\n• An account is for one person. Do not share it or use someone else's account."
+        },
+        "content": {
+          "title": "Your content",
+          "text": "The sets and cards you create remain yours. To run the service we store them and show them to you.\n\nWhen you make a set public, other users can view and study it, save it to their library and, if you allow copying, copy it into their own sets. Only add content you have the right to share."
+        },
+        "rules": {
+          "title": "What is not allowed",
+          "text": "• Content that is illegal, hateful, sexual, violent or harassing.\n• Material that infringes someone else's copyright or other rights.\n• Spam, advertising or misleading content.\n• Trying to break, overload or get around the protections of the service, or collecting data with automated tools."
+        },
+        "moderation": {
+          "title": "Reports and moderation",
+          "text": "Users can report public sets that break these rules. We may hide or delete such content and limit or close accounts that seriously or repeatedly break the rules."
+        },
+        "service": {
+          "title": "The service",
+          "text": "Lingrow is provided free of charge, \"as is\". We work to keep it available and correct, but we cannot promise that it will always work without interruptions or errors. We may change, add or remove features."
+        },
+        "liability": {
+          "title": "Liability",
+          "text": "As far as the law allows, we are not responsible for indirect losses or for the loss of data that results from using the service. Keep your own copies of content that is important to you."
+        },
+        "ending": {
+          "title": "Ending your use",
+          "text": "You can stop using Lingrow and delete your account at any time in Settings. We may close accounts that break these terms."
+        },
+        "changes": {
+          "title": "Changes to the terms",
+          "text": "We may update these terms. The date at the top shows the latest version; important changes will be announced in the app. Continuing to use Lingrow after a change means you accept the new terms."
+        }
+      }
+    }
   }
 }

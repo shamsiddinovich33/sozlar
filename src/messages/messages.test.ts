@@ -92,6 +92,9 @@ describe("messages", () => {
         link: (c) => String(c),
         brand: (c) => String(c),
         accent: (c) => String(c),
+        a: (c) => String(c),
+        terms: (c) => String(c),
+        privacy: (c) => String(c),
       };
       for (const key of reference.keys()) {
         const text = t.rich(key as never, values as never);

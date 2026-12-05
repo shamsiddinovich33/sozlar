@@ -829,5 +829,103 @@
     "dailyGoal": "Kunlik maqsad",
     "language": "Til",
     "danger": "Xavfli hudud"
+  },
+  "legal": {
+    "updated": "Oxirgi yangilanish: {date}",
+    "contents": "Mundarija",
+    "contactTitle": "Bog'lanish",
+    "contactEmail": "Ushbu hujjat yoki ma'lumotlaringiz haqida savolingiz bo'lsa, bizga yozing: <a>{email}</a>.",
+    "contactLinks": "Ushbu hujjat yoki ma'lumotlaringiz haqida savolingiz bo'lsa, sahifa pastidagi havolalar orqali bizga yozing.",
+    "privacyLink": "Maxfiylik siyosati",
+    "termsLink": "Foydalanish shartlari",
+    "agree": "Ro'yxatdan o'tish orqali siz <terms>Foydalanish shartlari</terms> va <privacy>Maxfiylik siyosati</privacy>ga rozilik bildirasiz.",
+    "privacy": {
+      "title": "Maxfiylik siyosati",
+      "intro": "Ushbu siyosat so'z o'rganish ilovasi Lingrow qanday ma'lumotlarni yig'ishi, ular nima uchun kerakligi, ularni qayta ishlashda kim yordam berishi va siz ular bilan nima qila olishingizni tushuntiradi. Biz reklama ko'rsatmaymiz va ma'lumotlaringizni sotmaymiz.",
+      "sections": {
+        "collect": {
+          "title": "Nimalarni yig'amiz",
+          "text": "• Hisob: ismingiz, foydalanuvchi nomingiz va email manzilingiz. Parolingiz hech qachon matn ko'rinishida saqlanmaydi — faqat himoyalangan xesh (bcrypt) shaklida.\n• Profil rasmi, agar uni yuklasangiz.\n• Google orqali kirsangiz: Google bizga beradigan ism, email va rasm.\n• O'qish ma'lumotlari: to'plamlaringiz va kartalaringiz, javoblaringiz, natijalaringiz, o'quv sessiyalari, kunlik maqsad va siz a'zo bo'lgan guruhlar.\n• Qurilmalar: brauzer va operatsion tizim, taxminiy shahar va mamlakat (hosting provayderi IP manzil bo'yicha aniqlaydi), kirish va oxirgi faollik vaqti.\n• Sozlamalar: interfeys tili."
+        },
+        "use": {
+          "title": "Nima uchun foydalanamiz",
+          "text": "• Xizmat ishlashi uchun: hisobga kirish, to'plamlarni saqlash, natijalarni kuzatish va statistikani ko'rsatish.\n• Hisobingizga kirgan qurilmalarni ko'rsatish va ulardan chiqishga imkon berish uchun.\n• Hisob uchun zarur xatlarni yuborish uchun, masalan emailni tasdiqlash yoki parolni tiklash. Biz reklama xatlari yubormaymiz.\n• Xizmatni suiiste'moldan himoya qilish uchun, masalan takroriy kirish urinishlarini cheklash."
+        },
+        "cookies": {
+          "title": "Cookie va brauzer xotirasi",
+          "text": "Biz faqat ilova ishlashi uchun zarur cookie'lardan foydalanamiz: kirish sessiyasi, interfeys tili, yon panel holati va siz ochgan parolli to'plamlarga kirish. Reklama yoki kuzatuv cookie'lari yo'q.\n\nBrauzer, shuningdek, bir nechta kichik sozlamani eslab qoladi, masalan Learn rejimida tanlagan savol turingizni."
+        },
+        "services": {
+          "title": "Ma'lumotlarni biz uchun qayta ishlovchi xizmatlar",
+          "text": "• Vercel — saytni joylashtirish (hosting).\n• PostgreSQL ma'lumotlar bazasi provayderi — hisob va o'qish ma'lumotlarini saqlash.\n• Cloudinary — profil rasmlarini saqlash.\n• Resend — xatlar yuborish.\n• Google — kirish, faqat «Google orqali davom etish»ni tanlasangiz.\n• Upstash — takroriy so'rovlarni cheklash uchun hisoblagichlar.\n\nUshbu xizmatlar ma'lumotlarni faqat bizga o'z xizmatini ko'rsatish uchun qayta ishlaydi."
+        },
+        "visible": {
+          "title": "Boshqalar nimani ko'radi",
+          "text": "• Ochiq to'plamlarni muallif sifatida ismingiz, foydalanuvchi nomingiz va rasmingiz bilan birga Lingrow'ning barcha foydalanuvchilari ko'ra oladi.\n• Parolli to'plamlarni parolni biladiganlar ocha oladi.\n• Shaxsiy to'plamlarni faqat siz ko'rasiz.\n• Guruhda a'zolar bir-birining ismi, foydalanuvchi nomi va guruh to'plamlaridagi natijalarini ko'radi."
+        },
+        "retention": {
+          "title": "Ma'lumotlar qancha saqlanadi",
+          "text": "Hisobingiz mavjud ekan, ma'lumotlaringizni saqlaymiz. Qurilma yozuvlari oxirgi faollikdan 30 kun o'tgach avtomatik o'chiriladi.\n\nHisobni o'chirganingizda (Sozlamalar → Xavfli hudud) hisob, to'plamlar, kartalar, natijalar va guruhlardagi a'zolik darhol o'chiriladi. Provayderlarimizning zaxira nusxalarida ma'lumotlar qayta yozilgunga qadar cheklangan vaqt saqlanishi mumkin."
+        },
+        "rights": {
+          "title": "Sizning imkoniyatlaringiz",
+          "text": "• Ism, foydalanuvchi nomi, email va rasmingizni Sozlamalarda ko'rish va o'zgartirish.\n• Istalgan vaqtda boshqa qurilmalardan chiqish va parolni almashtirish.\n• Sozlamalar → Xavfli hudud bo'limida hisobingiz va uning barcha ma'lumotlarini o'chirish.\n• Ma'lumotlaringiz bo'yicha har qanday savol bilan bizga murojaat qilish."
+        },
+        "security": {
+          "title": "Xavfsizlik",
+          "text": "Parollar xesh ko'rinishida saqlanadi, barcha trafik HTTPS orqali o'tadi, parol almashtirilganda boshqa qurilmalardagi sessiyalar yopiladi va takroriy urinishlar cheklanadi. Mutlaq xavfsiz tizim bo'lmaydi, shuning uchun boshqa joyda ishlatmaydigan kuchli parol qo'ying."
+        },
+        "children": {
+          "title": "Bolalar",
+          "text": "Lingrow 13 yoshgacha bo'lgan bolalar uchun mo'ljallanmagan. Agar mamlakatingiz qonuni sizning yoshingizda ota-ona roziligini talab qilsa, Lingrow'dan faqat shunday rozilik bilan foydalaning."
+        },
+        "changes": {
+          "title": "Siyosatdagi o'zgarishlar",
+          "text": "Ilova o'zgargani sari bu siyosatni yangilashimiz mumkin. Yuqoridagi sana joriy versiyani bildiradi; muhim o'zgarishlar haqida ilovada xabar beramiz."
+        }
+      }
+    },
+    "terms": {
+      "title": "Foydalanish shartlari",
+      "intro": "Ushbu shartlar Lingrow'dan foydalanish qoidalaridir. Iltimos, hisob ochishdan oldin ularni o'qib chiqing.",
+      "sections": {
+        "accept": {
+          "title": "Shartlarni qabul qilish",
+          "text": "Hisob ochish yoki Lingrow'dan foydalanish orqali siz ushbu shartlar va Maxfiylik siyosatiga rozilik bildirasiz. Agar rozi bo'lmasangiz, iltimos, ilovadan foydalanmang."
+        },
+        "account": {
+          "title": "Hisobingiz",
+          "text": "• To'g'ri ma'lumot kiriting va email manzilingizni dolzarb saqlang.\n• Parolingizni sir saqlang: hisobingizdagi harakatlar uchun siz javobgarsiz.\n• Hisob bir kishi uchun. Uni boshqalarga bermang va birovning hisobidan foydalanmang."
+        },
+        "content": {
+          "title": "Sizning kontentingiz",
+          "text": "Siz yaratgan to'plam va kartalar sizniki bo'lib qoladi. Xizmat ishlashi uchun biz ularni saqlaymiz va sizga ko'rsatamiz.\n\nTo'plamni ochiq qilsangiz, boshqa foydalanuvchilar uni ko'rishi va o'rganishi, kutubxonasiga saqlashi va — nusxalashga ruxsat bergan bo'lsangiz — o'z to'plamiga nusxalashi mumkin. Faqat ulashishga haqqingiz bor kontentni qo'shing."
+        },
+        "rules": {
+          "title": "Nimalar taqiqlangan",
+          "text": "• Noqonuniy, nafrat uyg'otuvchi, jinsiy, zo'ravonlik yoki haqoratli kontent.\n• Boshqalarning mualliflik yoki boshqa huquqlarini buzuvchi materiallar.\n• Spam, reklama va chalg'ituvchi kontent.\n• Xizmatni buzish, ortiqcha yuklash yoki himoyasini aylanib o'tishga urinish, shuningdek ma'lumotlarni avtomatik vositalar bilan yig'ish."
+        },
+        "moderation": {
+          "title": "Shikoyatlar va moderatsiya",
+          "text": "Foydalanuvchilar ushbu qoidalarni buzgan ochiq to'plamlar ustidan shikoyat qilishi mumkin. Biz bunday kontentni yashirishimiz yoki o'chirishimiz, qoidalarni jiddiy yoki qayta-qayta buzgan hisoblarni cheklashimiz yoki yopishimiz mumkin."
+        },
+        "service": {
+          "title": "Xizmat",
+          "text": "Lingrow bepul, «boricha» taqdim etiladi. Uning barqaror va to'g'ri ishlashi uchun harakat qilamiz, lekin har doim uzilish va xatolarsiz ishlashiga kafolat bera olmaymiz. Funksiyalarni o'zgartirishimiz, qo'shishimiz yoki olib tashlashimiz mumkin."
+        },
+        "liability": {
+          "title": "Javobgarlik",
+          "text": "Qonun ruxsat bergan darajada biz xizmatdan foydalanish natijasidagi bilvosita zararlar yoki ma'lumotlar yo'qolishi uchun javobgar emasmiz. Siz uchun muhim kontentning o'z nusxalarini saqlab qo'ying."
+        },
+        "ending": {
+          "title": "Foydalanishni to'xtatish",
+          "text": "Istalgan vaqtda Lingrow'dan foydalanishni to'xtatib, Sozlamalarda hisobingizni o'chirishingiz mumkin. Ushbu shartlarni buzgan hisoblarni yopishimiz mumkin."
+        },
+        "changes": {
+          "title": "Shartlardagi o'zgarishlar",
+          "text": "Ushbu shartlarni yangilashimiz mumkin. Yuqoridagi sana joriy versiyani bildiradi; muhim o'zgarishlar haqida ilovada xabar beramiz. O'zgarishdan keyin Lingrow'dan foydalanishda davom etsangiz, yangi shartlarni qabul qilgan bo'lasiz."
+        }
+      }
+    }
   }
 }
