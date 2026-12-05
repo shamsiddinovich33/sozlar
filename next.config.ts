@@ -17,4 +17,6 @@ export default withSentryConfig(withNextIntl(nextConfig), {
   // No managed tunnel: on Vercel it would generate an untyped app/sentry-tunnel/route.js that
   // fails the type check, and errors are sent straight to Sentry anyway.
   tunnelRoute: false,
+  // The client SDK is loaded lazily (src/instrumentation-client.ts), without navigation tracing.
+  suppressOnRouterTransitionStartWarning: true,
 });
