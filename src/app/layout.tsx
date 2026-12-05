@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url";
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
@@ -13,7 +14,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+const appUrl = siteUrl();
 
 const OG_LOCALES = { uz: "uz_UZ", ru: "ru_RU", en: "en_US" } as const;
 
