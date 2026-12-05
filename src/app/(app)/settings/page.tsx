@@ -8,12 +8,14 @@ import { DevicesList, type DeviceItem } from "@/components/profile/devices-list"
 import { LanguageSetting } from "@/components/profile/language-setting";
 import { PasswordForm } from "@/components/profile/password-form";
 import { ProfileForm } from "@/components/profile/profile-form";
+import { EmailStatus } from "@/components/verify/email-status";
 import { SettingsNav } from "@/components/settings/settings-nav";
 import { SettingsSection } from "@/components/settings/settings-section";
 import { auth } from "@/lib/auth";
 import { getCloudinaryConfig } from "@/lib/cloudinary";
 import { formatRelative } from "@/lib/dates";
 import { listDeviceSessions } from "@/lib/device-sessions";
+import { isEmailVerificationEnabled } from "@/lib/email-verification";
 import { getProfileAccount } from "@/lib/queries/profile";
 import { requireUser } from "@/lib/session";
 import { describeUserAgent, formatLocation } from "@/lib/user-agent";
@@ -79,6 +81,7 @@ export default async function SettingsPage() {
                 email: account.email,
               }}
             />
+            {isEmailVerificationEnabled() && <EmailStatus verified={account.emailVerified} />}
           </SettingsSection>
           <SettingsSection id="password" title={t("password")}>
             <PasswordForm hasPassword={account.hasPassword} />

@@ -55,13 +55,15 @@ const PARTICLE_STYLE = (() => {
   return Array.from({ length: PARTICLES }, () => {
     const angle = r() * Math.PI * 2;
     const dist = 18 + r() * 30; // % of the box
+    // Rounded and as strings: browsers shorten long decimals in styles, which would not match
+    // the server-rendered HTML during hydration.
     return {
-      left: `${50 + Math.cos(angle) * dist}%`,
-      top: `${50 + Math.sin(angle) * dist * Y_SQUASH}%`,
-      size: 1 + Math.round(r() * 2),
-      opacity: 0.15 + r() * 0.3,
-      duration: 6 + r() * 8,
-      delay: -r() * 10,
+      left: `${(50 + Math.cos(angle) * dist).toFixed(2)}%`,
+      top: `${(50 + Math.sin(angle) * dist * Y_SQUASH).toFixed(2)}%`,
+      size: `${1 + Math.round(r() * 2)}px`,
+      opacity: (0.15 + r() * 0.3).toFixed(2),
+      duration: `${(6 + r() * 8).toFixed(2)}s`,
+      delay: `${(-r() * 10).toFixed(2)}s`,
     };
   });
 })();
@@ -372,8 +374,8 @@ export function VocabularyCloud({
                 width: p.size,
                 height: p.size,
                 opacity: p.opacity,
-                animationDelay: `${p.delay}s`,
-                "--d": `${p.duration}s`,
+                animationDelay: p.delay,
+                "--d": p.duration,
               } as React.CSSProperties
             }
           />

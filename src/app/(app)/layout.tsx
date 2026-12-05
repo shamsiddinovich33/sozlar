@@ -6,11 +6,17 @@ import { MobileTabBar } from "@/components/layout/mobile-tab-bar";
 import { Sidebar, type SidebarMode } from "@/components/layout/sidebar";
 import { SIDEBAR_COOKIE } from "@/components/layout/sidebar-cookie";
 import { TopBar } from "@/components/layout/top-bar";
+import { VerifyBanner } from "@/components/verify/verify-banner";
+import { db } from "@/lib/db";
+import { isEmailVerificationEnabled } from "@/lib/email-verification";
 import { requireUser } from "@/lib/session";
 
 /** Shared frame of the signed-in app: sidebar (tab bar on phones), top bar and content. */
 export default async function AppLayout({ children }: { children: ReactNode }) {
-  const { name, username, image } = await requireUser();
+  const { id, name, username, image } = await requireUser();
+  const account = isEmailVerificationEnabled()
+    ? await db.user.findUnique({ where: { id }, select: { email: true, emailVerified: true } })
+    : null;
   const t = await getTranslations("nav");
   const saved = (await cookies()).get(SIDEBAR_COOKIE)?.value;
   const sidebarMode: SidebarMode =
@@ -31,6 +37,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           id="main"
           className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-28 sm:px-6 md:pt-8 md:pb-12"
         >
+          {account && !account.emailVerified && <VerifyBanner email={account.email} />}
           {children}
         </main>
       </div>

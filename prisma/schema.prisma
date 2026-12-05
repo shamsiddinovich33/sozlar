@@ -57,6 +57,7 @@ model User {
   groupSets     GroupSet[]
   devices       DeviceSession[]
   resetTokens   PasswordResetToken[]
+  verifyTokens  EmailVerificationToken[]
   savedSets     SavedSet[]
 }
 
@@ -275,6 +276,21 @@ model PasswordResetToken {
   id        String    @id @default(cuid())
   userId    String
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+/// One-time link that confirms the email address it was sent to.
+model EmailVerificationToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// The address the link was sent to; the link only works while it is still the user's email
+  email     String
   tokenHash String    @unique
   expiresAt DateTime
   usedAt    DateTime?

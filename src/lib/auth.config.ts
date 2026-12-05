@@ -1,7 +1,15 @@
 import type { NextAuthConfig } from "next-auth";
 
 /** Route prefixes that require an authenticated user. */
-const PROTECTED_PREFIXES = ["/dashboard", "/library", "/explore", "/profile", "/sets", "/groups"];
+const PROTECTED_PREFIXES = [
+  "/dashboard",
+  "/library",
+  "/explore",
+  "/profile",
+  "/settings",
+  "/sets",
+  "/groups",
+];
 /** Routes a signed-in user should not see (redirected to the dashboard). */
 const GUEST_ONLY_ROUTES = ["/", "/login", "/register"];
 

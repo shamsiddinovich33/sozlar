@@ -10,6 +10,7 @@ import { db } from "@/lib/db";
 import { getAppUrl } from "@/lib/app-url";
 import { isPasswordResetAvailable, sendEmail } from "@/lib/email";
 import { passwordResetEmail } from "@/lib/emails/password-reset";
+import { sendVerificationEmail } from "@/lib/email-verification";
 import { hashPassword } from "@/lib/password";
 import {
   RESET_TOKEN_TTL_MS,
@@ -95,9 +96,12 @@ export async function registerAction(
   }
 
   try {
-    await db.user.create({
+    const user = await db.user.create({
       data: { name, username, email, passwordHash: await hashPassword(password) },
+      select: { id: true, email: true, name: true, locale: true },
     });
+    // Before signIn, which ends this action with a redirect.
+    await sendVerificationEmail(user);
   } catch (error) {
     // Lost a race with a concurrent registration for the same email/username.
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {

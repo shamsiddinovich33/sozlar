@@ -13,9 +13,10 @@ import {
   signCloudinaryParams,
 } from "@/lib/cloudinary";
 import { db } from "@/lib/db";
+import { sendVerificationEmail } from "@/lib/email-verification";
 import { endOtherDeviceSessions } from "@/lib/device-sessions";
 import { hashPassword, verifyPassword } from "@/lib/password";
-import { accountLimiter } from "@/lib/rate-limit";
+import { accountLimiter, verifyEmailLimiter } from "@/lib/rate-limit";
 import { findTakenFields } from "@/lib/users";
 import {
   avatarSchema,
@@ -43,13 +44,30 @@ export async function updateProfile(input: unknown): Promise<FormActionResult<ke
     const data = profileSchema.parse(input);
     const taken = await findTakenFields(data.email, data.username, userId);
     if (taken.length > 0) return { taken };
+    const before = await db.user.findUnique({
+      where: { id: userId },
+      select: { email: true, locale: true },
+    });
+    const emailChanged = !!before && before.email !== data.email;
     try {
-      await db.user.update({ where: { id: userId }, data });
+      // A new address has to be confirmed again.
+      await db.user.update({
+        where: { id: userId },
+        data: emailChanged ? { ...data, emailVerified: null } : data,
+      });
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
         throw new ActionError(ACTION_ERRORS.generic);
       }
       throw error;
+    }
+    if (emailChanged) {
+      await sendVerificationEmail({
+        id: userId,
+        email: data.email,
+        name: data.name,
+        locale: before?.locale ?? null,
+      });
     }
     await refreshSession();
     return { taken: [] };
@@ -106,6 +124,23 @@ export async function setDailyGoal(input: unknown): Promise<ActionResult<number>
     revalidatePath("/dashboard");
     revalidatePath("/profile");
     return dailyGoal;
+  });
+}
+
+/** Sends a new email confirmation link (rate limited per account). */
+export async function resendVerificationEmail(): Promise<ActionResult<null>> {
+  return runAction(async () => {
+    const userId = await requireUserId();
+    const { success } = await verifyEmailLimiter.limit(userId);
+    if (!success) throw new ActionError(AUTH_MESSAGES.rateLimited);
+    const user = await db.user.findUnique({
+      where: { id: userId },
+      select: { id: true, email: true, name: true, locale: true, emailVerified: true },
+    });
+    if (!user || user.emailVerified) return null;
+    const sent = await sendVerificationEmail(user);
+    if (!sent) throw new ActionError(ACTION_ERRORS.generic);
+    return null;
   });
 }
 

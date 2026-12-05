@@ -816,7 +816,13 @@
     "resetIntroHtml": "Someone asked to reset the password of your account. Press the button to set a new password.",
     "resetButton": "Set a new password",
     "resetValidity": "The link works for 1 hour and only once.",
-    "resetIgnore": "If you didn't ask for this, ignore this email — your password will not change."
+    "resetIgnore": "If you didn't ask for this, ignore this email — your password will not change.",
+    "verifySubject": "Lingrow: confirm your email",
+    "verifyIntroText": "Please confirm that this is your email address by opening this link:",
+    "verifyIntroHtml": "Please confirm that this is your email address. Press the button to finish setting up your Lingrow account.",
+    "verifyButton": "Confirm email",
+    "verifyValidity": "The link works for 24 hours.",
+    "verifyIgnore": "If you didn't create a Lingrow account, ignore this email."
   },
   "settings": {
     "meta": "Settings",
@@ -927,5 +933,22 @@
         }
       }
     }
+  },
+  "verify": {
+    "meta": "Confirm email",
+    "doneTitle": "Email confirmed",
+    "doneText": "Thank you! Your email address is confirmed.",
+    "alreadyText": "This email address was already confirmed.",
+    "invalidTitle": "The link doesn't work",
+    "invalidText": "It has expired, has already been used or belongs to an old email address. You can send a new link from the settings.",
+    "toHome": "Go to Lingrow",
+    "toSettings": "Open settings",
+    "banner": "Please confirm your email <b>{email}</b> — we sent you a link.",
+    "resend": "Send again",
+    "sent": "A new confirmation link has been sent",
+    "sentShort": "Sent",
+    "changeEmail": "Change email",
+    "verified": "Email confirmed",
+    "notVerified": "Email not confirmed yet"
   }
 }

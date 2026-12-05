@@ -816,7 +816,13 @@
     "resetIntroHtml": "Hisobingiz parolini tiklash so'raldi. Yangi parol o'rnatish uchun tugmani bosing.",
     "resetButton": "Yangi parol o'rnatish",
     "resetValidity": "Havola 1 soat ishlaydi va faqat bir marta ishlatiladi.",
-    "resetIgnore": "Agar buni siz so'ramagan bo'lsangiz, xatga e'tibor bermang — parolingiz o'zgarmaydi."
+    "resetIgnore": "Agar buni siz so'ramagan bo'lsangiz, xatga e'tibor bermang — parolingiz o'zgarmaydi.",
+    "verifySubject": "Lingrow: emailingizni tasdiqlang",
+    "verifyIntroText": "Bu sizning email manzilingiz ekanini tasdiqlash uchun havolani oching:",
+    "verifyIntroHtml": "Bu sizning email manzilingiz ekanini tasdiqlang. Lingrow hisobingizni sozlashni yakunlash uchun tugmani bosing.",
+    "verifyButton": "Emailni tasdiqlash",
+    "verifyValidity": "Havola 24 soat amal qiladi.",
+    "verifyIgnore": "Agar siz Lingrow'da hisob ochmagan bo'lsangiz, bu xatga e'tibor bermang."
   },
   "settings": {
     "meta": "Sozlamalar",
@@ -927,5 +933,22 @@
         }
       }
     }
+  },
+  "verify": {
+    "meta": "Emailni tasdiqlash",
+    "doneTitle": "Email tasdiqlandi",
+    "doneText": "Rahmat! Email manzilingiz tasdiqlandi.",
+    "alreadyText": "Bu email manzil avval tasdiqlangan.",
+    "invalidTitle": "Havola ishlamayapti",
+    "invalidText": "Uning muddati tugagan, u allaqachon ishlatilgan yoki eski email manzilga tegishli. Yangi havolani sozlamalardan yuborishingiz mumkin.",
+    "toHome": "Lingrow'ga o'tish",
+    "toSettings": "Sozlamalarni ochish",
+    "banner": "Emailingizni tasdiqlang: <b>{email}</b> — biz sizga havola yubordik.",
+    "resend": "Qayta yuborish",
+    "sent": "Yangi tasdiqlash havolasi yuborildi",
+    "sentShort": "Yuborildi",
+    "changeEmail": "Emailni o'zgartirish",
+    "verified": "Email tasdiqlangan",
+    "notVerified": "Email hali tasdiqlanmagan"
   }
 }

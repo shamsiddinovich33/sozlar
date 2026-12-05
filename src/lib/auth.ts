@@ -69,11 +69,15 @@ export const { handlers, auth, signIn, signOut, unstable_update } = NextAuth({
       const sid = "token" in message ? message.token?.sid : undefined;
       if (sid) await endDeviceSession(sid);
     },
-    // OAuth users are created by the adapter without a username: assign a unique one.
+    // OAuth users are created by the adapter without a username: assign a unique one. Google
+    // has already verified their email address.
     async createUser({ user }) {
       if (!user.id || user.username) return;
       const username = await generateUsername(user.email ?? user.name ?? "user");
-      await db.user.update({ where: { id: user.id }, data: { username } });
+      await db.user.update({
+        where: { id: user.id },
+        data: { username, emailVerified: new Date() },
+      });
     },
   },
   callbacks: {
