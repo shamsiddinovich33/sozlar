@@ -46,17 +46,20 @@ Open <http://localhost:3000>. After seeding you can sign in as
 
 ### Environment variables
 
-| Variable                                                               | Required | Purpose                                                                                                                                                                                                                                                                                                          |
-| ---------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                                                         | yes      | PostgreSQL connection used by the app (the pooled URL on Neon/Supabase)                                                                                                                                                                                                                                          |
-| `DIRECT_URL`                                                           | yes      | Direct, non-pooled connection used by migrations (same as `DATABASE_URL` locally)                                                                                                                                                                                                                                |
-| `AUTH_SECRET`                                                          | yes      | Signs sessions and set-unlock cookies. Generate with `openssl rand -base64 32`                                                                                                                                                                                                                                   |
-| `AUTH_URL`                                                             | prod     | Public base URL, e.g. `https://lingrow.example.com`                                                                                                                                                                                                                                                              |
-| `NEXT_PUBLIC_APP_URL`                                                  | prod     | Same URL, used for SEO / OpenGraph links                                                                                                                                                                                                                                                                         |
-| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`                                 | optional | Google sign-in. Redirect URI: `<AUTH_URL>/api/auth/callback/google`                                                                                                                                                                                                                                              |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`                   | optional | Rate limiting across server instances. Without them an in-memory limiter is used (fine for development and single-instance deployments)                                                                                                                                                                          |
-| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | optional | Avatar uploads (signed, direct from the browser). Without them the upload button is hidden                                                                                                                                                                                                                       |
-| `RESEND_API_KEY`, `EMAIL_FROM`                                         | optional | Password reset emails via [Resend](https://resend.com). Without a key the "Parolni unutdingizmi?" link is hidden in production; in development the link is printed to the server log. `EMAIL_FROM` defaults to `Lingrow <onboarding@resend.dev>` (Resend's test sender, which only delivers to your own address) |
+| Variable                                                               | Required | Purpose                                                                                                                                                                                                                                                                                              |
+| ---------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                                         | yes      | PostgreSQL connection used by the app (the pooled URL on Neon/Supabase)                                                                                                                                                                                                                              |
+| `DIRECT_URL`                                                           | yes      | Direct, non-pooled connection used by migrations (same as `DATABASE_URL` locally)                                                                                                                                                                                                                    |
+| `AUTH_SECRET`                                                          | yes      | Signs sessions and set-unlock cookies. Generate with `openssl rand -base64 32`                                                                                                                                                                                                                       |
+| `AUTH_URL`                                                             | prod     | Public base URL, e.g. `https://lingrow.example.com`                                                                                                                                                                                                                                                  |
+| `NEXT_PUBLIC_APP_URL`                                                  | prod     | Same URL, used for SEO / OpenGraph links                                                                                                                                                                                                                                                             |
+| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`                                 | optional | Google sign-in. Redirect URI: `<AUTH_URL>/api/auth/callback/google`                                                                                                                                                                                                                                  |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`                   | optional | Rate limiting across server instances. Without them an in-memory limiter is used (fine for development and single-instance deployments)                                                                                                                                                              |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | optional | Avatar uploads (signed, direct from the browser). Without them the upload button is hidden                                                                                                                                                                                                           |
+| `RESEND_API_KEY`, `EMAIL_FROM`                                         | optional | Password reset and email confirmation via [Resend](https://resend.com). Without a key both are off in production; in development the links are printed to the server log. `EMAIL_FROM` defaults to `Lingrow <onboarding@resend.dev>` (Resend's test sender, which only delivers to your own address) |
+| `NEXT_PUBLIC_SENTRY_DSN`                                               | optional | Error monitoring with Sentry (server, browser and error boundaries). Off when empty; it is inlined at build time, so redeploy after setting it                                                                                                                                                       |
+| `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN`                    | optional | Upload source maps to Sentry during the build for readable stack traces                                                                                                                                                                                                                              |
+| `CONTACT_EMAIL`                                                        | optional | Contact address shown on `/privacy` and `/terms`                                                                                                                                                                                                                                                     |
 
 ## Scripts
 
@@ -113,6 +116,25 @@ a correct-answer **streak** and counters.
 Every answer is saved through a Server Action that applies the same rules on the server, so a
 session can be resumed at any time.
 
+## Production checklist
+
+The server logs `[config] Production configuration needs attention` at start when something on
+this list is missing (`src/lib/config-check.ts`).
+
+1. **Required:** `DATABASE_URL`, `DIRECT_URL`, `AUTH_SECRET` (32+ characters), `NEXT_PUBLIC_APP_URL`
+   and `AUTH_URL` set to the public URL. Vercel runs `prisma migrate deploy` before each build.
+2. **Rate limiting:** set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (free Upstash
+   Redis). Without them each serverless instance counts on its own, so login and sign-up
+   limits are easy to get around.
+3. **Email:** `RESEND_API_KEY` and `EMAIL_FROM` with a domain verified in Resend; otherwise there is
+   no password reset and no email confirmation.
+4. **Monitoring:** `NEXT_PUBLIC_SENTRY_DSN`. Point an uptime monitor (e.g. UptimeRobot, Better Stack)
+   at `GET /api/health`, which answers `{"status":"ok"}` when the app and database work.
+5. **Backups:** turn on your database provider's backups / point-in-time restore (Neon: "History
+   retention"; Supabase: "Backups"; Vercel Postgres is Neon). Test a restore once.
+6. **Legal:** set `CONTACT_EMAIL`, and have the texts of `/privacy` and `/terms`
+   (`src/messages/*.json`, `legal`) checked for your country before a public launch.
+
 ## Notes
 
 - "Kashf etish" lists public sets whose owners ticked "Kashf etish bo'limida ko'rsatish" (on by
@@ -153,7 +175,9 @@ session can be resumed at any time.
   Web Speech API in the set's languages: English is always offered, other languages only when the
   device has a voice for them (most browsers have no Uzbek voice, so no button is shown there).
   "Kashf etish" can filter by term and definition language.
-- Email changes are not verified, because the app does not send emails.
+- Email confirmation: new accounts and changed emails get a one-time link (24 h, hash stored,
+  only the newest works). Until confirmed, the app shows a banner with "Send again" (rate limited)
+  and the settings show the status. Sign-in is not blocked; Google accounts count as confirmed.
 - `pnpm-workspace.yaml` sets `minimumReleaseAge: 1440`: pnpm only installs package versions that
   have been public for at least a day (the default supply-chain policy of newer pnpm releases).
   If an install reports `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION` after a dependency update, wait a

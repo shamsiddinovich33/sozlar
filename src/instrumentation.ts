@@ -7,6 +7,15 @@ import { SENTRY_DATA_COLLECTION, SENTRY_TRACES_SAMPLE_RATE } from "@/lib/sentry-
  * Only errors and stack traces are sent (see SENTRY_DATA_COLLECTION).
  */
 export async function register() {
+  // Point out missing production settings once, when the server starts.
+  if (
+    process.env.NEXT_RUNTIME === "nodejs" &&
+    process.env.NODE_ENV === "production" &&
+    !process.env.CI
+  ) {
+    const { logConfigIssues } = await import("@/lib/config-check");
+    logConfigIssues();
+  }
   const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
   if (!dsn) return;
   Sentry.init({
