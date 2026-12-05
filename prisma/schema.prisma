@@ -51,6 +51,8 @@ model User {
   locale        String?
   /// Words per day the home-page goal ring aims for (chosen in the profile settings)
   dailyGoal     Int       @default(20)
+  /// Set by an admin: the account cannot sign in or act until it is cleared
+  suspendedAt   DateTime?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
@@ -67,6 +69,7 @@ model User {
   resetTokens   PasswordResetToken[]
   verifyTokens  EmailVerificationToken[]
   setReports    SetReport[]
+  adminActions  AdminAuditLog[]
   savedSets     SavedSet[]
 }
 
@@ -327,4 +330,21 @@ model SetReport {
 
   @@unique([setId, reporterId])
   @@index([setId])
+}
+
+/// Every action taken in the admin panel (who, what, on which record, when).
+model AdminAuditLog {
+  id         String   @id @default(cuid())
+  adminId    String
+  /// e.g. "report.dismiss", "set.delete", "user.suspend"
+  action     String
+  targetType String
+  targetId   String
+  /// Short human-readable context (set title, email, reason)
+  details    String?  @db.VarChar(500)
+  createdAt  DateTime @default(now())
+
+  admin User @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
 }

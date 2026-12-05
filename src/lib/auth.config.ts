@@ -7,6 +7,7 @@ const PROTECTED_PREFIXES = [
   "/explore",
   "/profile",
   "/settings",
+  "/admin",
   "/sets",
   "/groups",
 ];

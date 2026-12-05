@@ -51,12 +51,20 @@ async function main(): Promise<void> {
   const passwordHash = await bcrypt.hash(DEMO_USER.password, 12);
   const user = await db.user.upsert({
     where: { email: DEMO_USER.email },
-    update: { name: DEMO_USER.name, username: DEMO_USER.username, passwordHash },
+    // The demo email counts as confirmed (so the account can be made an admin in tests).
+    update: {
+      name: DEMO_USER.name,
+      username: DEMO_USER.username,
+      passwordHash,
+      emailVerified: new Date(),
+      suspendedAt: null,
+    },
     create: {
       email: DEMO_USER.email,
       username: DEMO_USER.username,
       name: DEMO_USER.name,
       passwordHash,
+      emailVerified: new Date(),
     },
   });
 

@@ -5,7 +5,7 @@ import { Prisma } from "@prisma/client";
 import { AuthError, CredentialsSignin } from "next-auth";
 
 import { signIn } from "@/lib/auth";
-import { AUTH_MESSAGES, RATE_LIMITED_CODE } from "@/lib/auth-errors";
+import { AUTH_MESSAGES, RATE_LIMITED_CODE, SUSPENDED_CODE } from "@/lib/auth-errors";
 import { db } from "@/lib/db";
 import { getAppUrl } from "@/lib/app-url";
 import { isPasswordResetAvailable, sendEmail } from "@/lib/email";
@@ -49,7 +49,9 @@ function credentialsErrorResult(error: AuthError): { ok: false; formError: strin
       formError:
         error.code === RATE_LIMITED_CODE
           ? AUTH_MESSAGES.rateLimited
-          : AUTH_MESSAGES.invalidCredentials,
+          : error.code === SUSPENDED_CODE
+            ? AUTH_MESSAGES.suspended
+            : AUTH_MESSAGES.invalidCredentials,
     };
   }
   return { ok: false, formError: AUTH_MESSAGES.generic };

@@ -4,7 +4,7 @@ import Google from "next-auth/providers/google";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 
 import { authConfig } from "@/lib/auth.config";
-import { RATE_LIMITED_CODE } from "@/lib/auth-errors";
+import { RATE_LIMITED_CODE, SUSPENDED_CODE } from "@/lib/auth-errors";
 import { db } from "@/lib/db";
 import {
   DEVICE_CHECK_INTERVAL_MS,
@@ -19,6 +19,10 @@ import { generateUsername } from "@/lib/username";
 
 class RateLimitedError extends CredentialsSignin {
   code = RATE_LIMITED_CODE;
+}
+
+class SuspendedError extends CredentialsSignin {
+  code = SUSPENDED_CODE;
 }
 
 export const { handlers, auth, signIn, signOut, unstable_update } = NextAuth({
@@ -46,6 +50,8 @@ export const { handlers, auth, signIn, signOut, unstable_update } = NextAuth({
 
         const valid = await verifyPassword(password, user.passwordHash);
         if (!valid) return null;
+        // Only told after the right password, so it can't be used to probe accounts.
+        if (user.suspendedAt) throw new SuspendedError();
 
         return {
           id: user.id,
@@ -82,6 +88,15 @@ export const { handlers, auth, signIn, signOut, unstable_update } = NextAuth({
   },
   callbacks: {
     ...authConfig.callbacks,
+    // Suspended accounts cannot sign in with Google either.
+    async signIn({ user, account }) {
+      if (account?.provider === "credentials" || !user.email) return true;
+      const existing = await db.user.findUnique({
+        where: { email: user.email },
+        select: { suspendedAt: true },
+      });
+      return !existing?.suspendedAt;
+    },
     session(params) {
       const session = authConfig.callbacks.session(params);
       if (params.token.sid) session.sessionId = params.token.sid;

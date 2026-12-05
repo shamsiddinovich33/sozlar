@@ -3,6 +3,7 @@ import {
   House,
   Library,
   Settings,
+  ShieldCheck,
   UserRound,
   UsersRound,
   type LucideIcon,
@@ -11,7 +12,7 @@ import {
 /** `label` is a key in the "nav" messages. */
 export type NavItem = {
   href: string;
-  label: "dashboard" | "library" | "explore" | "groups" | "profile" | "settings";
+  label: "dashboard" | "library" | "explore" | "groups" | "profile" | "settings" | "admin";
   icon: LucideIcon;
 };
 
@@ -27,6 +28,9 @@ export const NAV_ITEMS: NavItem[] = [
 export const SIDEBAR_FOOTER_ITEMS: NavItem[] = [
   { href: "/settings", label: "settings", icon: Settings },
 ];
+
+/** Only shown to admins (sidebar footer and the avatar menu). */
+export const ADMIN_ITEM: NavItem = { href: "/admin", label: "admin", icon: ShieldCheck };
 
 function matches(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { LogOut, Settings, UserRound } from "lucide-react";
+import { LogOut, Settings, ShieldCheck, UserRound } from "lucide-react";
 
 import { signOutAction } from "@/app/(app)/actions";
 import { UserAvatar, getInitials } from "@/components/layout/user-avatar";
@@ -16,12 +16,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 type UserMenuProps = {
+  isAdmin?: boolean;
   name: string | null;
   username: string | null;
   image: string | null;
 };
 
-export function UserMenu({ name, username, image }: UserMenuProps) {
+export function UserMenu({ name, username, image, isAdmin = false }: UserMenuProps) {
   const t = useTranslations("nav");
 
   return (
@@ -52,6 +53,14 @@ export function UserMenu({ name, username, image }: UserMenuProps) {
             {t("settings")}
           </Link>
         </DropdownMenuItem>
+        {isAdmin && (
+          <DropdownMenuItem asChild>
+            <Link href="/admin">
+              <ShieldCheck aria-hidden />
+              {t("admin")}
+            </Link>
+          </DropdownMenuItem>
+        )}
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onSelect={() => void signOutAction()}>
           <LogOut aria-hidden />

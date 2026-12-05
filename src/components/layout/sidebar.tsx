@@ -9,6 +9,7 @@ import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 import { LingrowMark } from "@/components/brand/lingrow-mark";
 import {
+  ADMIN_ITEM,
   NAV_ITEMS,
   SIDEBAR_FOOTER_ITEMS,
   isNavActive,
@@ -29,7 +30,13 @@ const focusRing =
  * orange bar that slides between items; the width change is animated and the choice is kept
  * in a cookie, so the server renders the right width without a flash.
  */
-export function Sidebar({ mode: initialMode }: { mode: SidebarMode }) {
+export function Sidebar({
+  mode: initialMode,
+  isAdmin = false,
+}: {
+  mode: SidebarMode;
+  isAdmin?: boolean;
+}) {
   const pathname = usePathname();
   const t = useTranslations("nav");
   const reduceMotion = useReducedMotion();
@@ -129,7 +136,9 @@ export function Sidebar({ mode: initialMode }: { mode: SidebarMode }) {
 
       <nav aria-label={t("main")} className="flex flex-1 flex-col px-3 py-3">
         <ul className="grid gap-1">{NAV_ITEMS.map(renderItem)}</ul>
-        <ul className="mt-auto grid gap-1 pt-3">{SIDEBAR_FOOTER_ITEMS.map(renderItem)}</ul>
+        <ul className="mt-auto grid gap-1 pt-3">
+          {(isAdmin ? [ADMIN_ITEM, ...SIDEBAR_FOOTER_ITEMS] : SIDEBAR_FOOTER_ITEMS).map(renderItem)}
+        </ul>
       </nav>
 
       <div className="border-t border-white/[0.06] p-3">

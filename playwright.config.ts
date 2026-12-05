@@ -38,6 +38,8 @@ export default defineConfig({
         command: `pnpm start --port ${PORT}`,
         url: `${baseURL}/api/health`,
         reuseExistingServer: !process.env.CI,
+        // The seeded demo user is the admin in the tests.
+        env: { ADMIN_EMAILS: process.env.ADMIN_EMAILS ?? "demo@sozlik.uz" },
         timeout: 120_000,
       },
 });

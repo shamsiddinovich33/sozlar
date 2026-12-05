@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { MobileTabBar } from "@/components/layout/mobile-tab-bar";
@@ -9,14 +10,19 @@ import { TopBar } from "@/components/layout/top-bar";
 import { VerifyBanner } from "@/components/verify/verify-banner";
 import { db } from "@/lib/db";
 import { isEmailVerificationEnabled } from "@/lib/email-verification";
+import { getAdminId } from "@/lib/admin";
 import { requireUser } from "@/lib/session";
 
 /** Shared frame of the signed-in app: sidebar (tab bar on phones), top bar and content. */
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const { id, name, username, image } = await requireUser();
-  const account = isEmailVerificationEnabled()
-    ? await db.user.findUnique({ where: { id }, select: { email: true, emailVerified: true } })
-    : null;
+  const isAdmin = (await getAdminId()) !== null;
+  const account = await db.user.findUnique({
+    where: { id },
+    select: { email: true, emailVerified: true, suspendedAt: true },
+  });
+  // A suspended (or deleted) account is signed out at once, not only at the next token check.
+  if (!account || account.suspendedAt) redirect("/session-ended");
   const t = await getTranslations("nav");
   const saved = (await cookies()).get(SIDEBAR_COOKIE)?.value;
   const sidebarMode: SidebarMode =
@@ -30,14 +36,16 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       >
         {t("skipToContent")}
       </a>
-      <Sidebar mode={sidebarMode} />
+      <Sidebar mode={sidebarMode} isAdmin={isAdmin} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <TopBar name={name} username={username} image={image} />
+        <TopBar name={name} username={username} image={image} isAdmin={isAdmin} />
         <main
           id="main"
           className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-28 sm:px-6 md:pt-8 md:pb-12"
         >
-          {account && !account.emailVerified && <VerifyBanner email={account.email} />}
+          {isEmailVerificationEnabled() && !account.emailVerified && (
+            <VerifyBanner email={account.email} />
+          )}
           {children}
         </main>
       </div>

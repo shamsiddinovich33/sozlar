@@ -11,7 +11,9 @@ export function TopBar({
   name,
   username,
   image,
+  isAdmin = false,
 }: {
+  isAdmin?: boolean;
   name: string | null;
   username: string | null;
   image: string | null;
@@ -30,7 +32,7 @@ export function TopBar({
           <span className="hidden sm:inline">{t("newSet")}</span>
         </Link>
         <LanguageSwitcher />
-        <UserMenu name={name} username={username} image={image} />
+        <UserMenu name={name} username={username} image={image} isAdmin={isAdmin} />
       </div>
     </header>
   );

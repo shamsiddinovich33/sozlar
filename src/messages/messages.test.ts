@@ -88,6 +88,7 @@ describe("messages", () => {
         reason: "r",
         code: "c",
         username: "u",
+        user: "u@example.com",
         b: (c) => String(c),
         link: (c) => String(c),
         brand: (c) => String(c),

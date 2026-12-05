@@ -25,7 +25,8 @@
     "signOut": "Sign out",
     "newSet": "New set",
     "createSet": "Create a new set",
-    "settings": "Settings"
+    "settings": "Settings",
+    "admin": "Admin"
   },
   "landing": {
     "navLabel": "Main",
@@ -173,7 +174,11 @@
       "failedWith": "The image was not uploaded: {reason}",
       "failed": "The image was not uploaded"
     },
-    "reportOwnSet": "You can't report your own set"
+    "reportOwnSet": "You can't report your own set",
+    "accountSuspended": "This account has been suspended. Contact support if you think this is a mistake",
+    "adminSelf": "You can't do this to your own account",
+    "adminProtected": "Admin accounts can't be suspended here",
+    "userNotFound": "User not found"
   },
   "validation": {
     "emailRequired": "Email is required",
@@ -966,5 +971,52 @@
     "changeEmail": "Change email",
     "verified": "Email confirmed",
     "notVerified": "Email not confirmed yet"
+  },
+  "admin": {
+    "meta": "Admin panel",
+    "title": "Admin panel",
+    "subtitle": "Reports, users and the action log.",
+    "nav": "Admin sections",
+    "overview": "Overview",
+    "reports": "Reports",
+    "users": "Users",
+    "audit": "Action log",
+    "stats": {
+      "users": "Users",
+      "newUsers": "New in 7 days",
+      "suspended": "Suspended",
+      "sets": "Sets",
+      "publicSets": "Public sets",
+      "openReports": "Open reports"
+    },
+    "noReports": "No open reports. 🎉",
+    "owner": "Owner",
+    "hidden": "hidden from Explore",
+    "cards": "{count, plural, one {# card} other {# cards}}",
+    "reportCount": "{count, plural, one {# report} other {# reports}}",
+    "moderate": {
+      "dismiss": "Dismiss",
+      "dismissConfirm": "Close the reports on \"{title}\" without changes?",
+      "hide": "Hide from Explore",
+      "hideConfirm": "Hide \"{title}\" from Explore and close its reports? The set stays public by link.",
+      "private": "Make private",
+      "privateConfirm": "Make \"{title}\" private (only its owner sees it) and close its reports?",
+      "delete": "Delete set",
+      "deleteConfirm": "Delete \"{title}\" with all its cards for good? This cannot be undone."
+    },
+    "done": "Done",
+    "searchUsers": "Search by email, username or name",
+    "search": "Search",
+    "noUsers": "No users found",
+    "adminBadge": "Admin",
+    "suspendedBadge": "Suspended",
+    "unverified": "email not confirmed",
+    "joined": "Joined {time}",
+    "setsCount": "{count, plural, one {# set} other {# sets}}",
+    "suspend": "Suspend",
+    "restore": "Restore",
+    "suspendConfirm": "Suspend {user}? They are signed out everywhere and can't sign in until restored.",
+    "restoreConfirm": "Restore {user}? They can sign in again.",
+    "noAudit": "No admin actions yet."
   }
 }

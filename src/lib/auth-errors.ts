@@ -1,5 +1,6 @@
 /** Custom `code` values thrown from the Credentials `authorize` callback. */
 export const RATE_LIMITED_CODE = "rate_limited";
+export const SUSPENDED_CODE = "suspended";
 
 /** Message keys (see src/messages). */
 export const AUTH_MESSAGES = {
@@ -9,6 +10,7 @@ export const AUTH_MESSAGES = {
   emailTaken: "errors.emailTaken",
   usernameTaken: "errors.usernameTaken",
   invalidInput: "errors.invalidInput",
+  suspended: "errors.accountSuspended",
 } as const;
 
 /** Maps an Auth.js `?error=` query value to a message key. */

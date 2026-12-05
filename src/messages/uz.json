@@ -25,7 +25,8 @@
     "signOut": "Chiqish",
     "newSet": "Yangi to'plam",
     "createSet": "Yangi to'plam yaratish",
-    "settings": "Sozlamalar"
+    "settings": "Sozlamalar",
+    "admin": "Admin"
   },
   "landing": {
     "navLabel": "Asosiy",
@@ -173,7 +174,11 @@
       "failedWith": "Rasm yuklanmadi: {reason}",
       "failed": "Rasm yuklanmadi"
     },
-    "reportOwnSet": "O'z to'plamingiz ustidan shikoyat qila olmaysiz"
+    "reportOwnSet": "O'z to'plamingiz ustidan shikoyat qila olmaysiz",
+    "accountSuspended": "Bu hisob bloklangan. Xato deb hisoblasangiz, qo'llab-quvvatlash bilan bog'laning",
+    "adminSelf": "Buni o'z hisobingizga qila olmaysiz",
+    "adminProtected": "Admin hisoblarini bu yerda bloklab bo'lmaydi",
+    "userNotFound": "Foydalanuvchi topilmadi"
   },
   "validation": {
     "emailRequired": "Email kiritilishi shart",
@@ -966,5 +971,52 @@
     "changeEmail": "Emailni o'zgartirish",
     "verified": "Email tasdiqlangan",
     "notVerified": "Email hali tasdiqlanmagan"
+  },
+  "admin": {
+    "meta": "Admin panel",
+    "title": "Admin panel",
+    "subtitle": "Shikoyatlar, foydalanuvchilar va amallar jurnali.",
+    "nav": "Admin panel bo'limlari",
+    "overview": "Umumiy",
+    "reports": "Shikoyatlar",
+    "users": "Foydalanuvchilar",
+    "audit": "Amallar jurnali",
+    "stats": {
+      "users": "Foydalanuvchilar",
+      "newUsers": "7 kunda yangi",
+      "suspended": "Bloklangan",
+      "sets": "To'plamlar",
+      "publicSets": "Ochiq to'plamlar",
+      "openReports": "Ochiq shikoyatlar"
+    },
+    "noReports": "Ochiq shikoyatlar yo'q. 🎉",
+    "owner": "Egasi",
+    "hidden": "Kashf etishdan yashirilgan",
+    "cards": "{count} ta karta",
+    "reportCount": "{count} ta shikoyat",
+    "moderate": {
+      "dismiss": "Rad etish",
+      "dismissConfirm": "«{title}» bo'yicha shikoyatlar o'zgarishsiz yopilsinmi?",
+      "hide": "Kashf etishdan yashirish",
+      "hideConfirm": "«{title}» Kashf etish bo'limidan yashirilib, shikoyatlar yopilsinmi? To'plam havola orqali ochiq qoladi.",
+      "private": "Yopiq qilish",
+      "privateConfirm": "«{title}» yopiq qilinsinmi (faqat egasi ko'radi) va shikoyatlar yopilsinmi?",
+      "delete": "To'plamni o'chirish",
+      "deleteConfirm": "«{title}» barcha kartalari bilan butunlay o'chirilsinmi? Buni qaytarib bo'lmaydi."
+    },
+    "done": "Bajarildi",
+    "searchUsers": "Email, foydalanuvchi nomi yoki ism bo'yicha qidirish",
+    "search": "Qidirish",
+    "noUsers": "Foydalanuvchi topilmadi",
+    "adminBadge": "Admin",
+    "suspendedBadge": "Bloklangan",
+    "unverified": "email tasdiqlanmagan",
+    "joined": "Ro'yxatdan o'tgan: {time}",
+    "setsCount": "{count} ta to'plam",
+    "suspend": "Bloklash",
+    "restore": "Blokdan chiqarish",
+    "suspendConfirm": "{user} bloklansinmi? Barcha qurilmalardan chiqariladi va blokdan chiqarilmaguncha kira olmaydi.",
+    "restoreConfirm": "{user} blokdan chiqarilsinmi? U yana kira oladi.",
+    "noAudit": "Hali admin amallari yo'q."
   }
 }
