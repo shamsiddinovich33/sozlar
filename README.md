@@ -60,6 +60,7 @@ Open <http://localhost:3000>. After seeding you can sign in as
 | `NEXT_PUBLIC_SENTRY_DSN`                                               | optional | Error monitoring with Sentry (server, browser and error boundaries). Off when empty; it is inlined at build time, so redeploy after setting it                                                                                                                                                       |
 | `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN`                    | optional | Upload source maps to Sentry during the build for readable stack traces                                                                                                                                                                                                                              |
 | `CONTACT_EMAIL`                                                        | optional | Contact address shown on `/privacy` and `/terms`                                                                                                                                                                                                                                                     |
+| `ADMIN_EMAILS`                                                         | optional | Comma-separated admin emails for `/admin` (the account must exist and its email be confirmed)                                                                                                                                                                                                        |
 
 ## Scripts
 
@@ -133,7 +134,9 @@ this list is missing (`src/lib/config-check.ts`).
    at `GET /api/health`, which answers `{"status":"ok"}` when the app and database work.
 5. **Backups:** turn on your database provider's backups / point-in-time restore (Neon: "History
    retention"; Supabase: "Backups"; Vercel Postgres is Neon). Test a restore once.
-6. **Legal:** set `CONTACT_EMAIL`, and have the texts of `/privacy` and `/terms`
+6. **Admins:** set `ADMIN_EMAILS` to your own address, sign in and confirm the email; keep the
+   list short.
+7. **Legal:** set `CONTACT_EMAIL`, and have the texts of `/privacy` and `/terms`
    (`src/messages/*.json`, `legal`) checked for your country before a public launch.
 
 ## Notes
@@ -172,8 +175,16 @@ this list is missing (`src/lib/config-check.ts`).
 - Reports: anyone who can open someone else's set can report it (reason + optional details; one
   report per user and set, rate limited). Each new report emails `CONTACT_EMAIL` (when email is
   configured) and raises `Set.reportCount`; at 3 the set leaves "Kashf etish" until reviewed.
-  There is no admin screen yet: review `SetReport` rows with `pnpm db:studio`, then set
-  `resolvedAt` and reset the set's `reportCount` (or delete the set).
+  Admins handle them in the admin panel.
+- Admin panel (`/admin`): an admin is an account whose email is in `ADMIN_EMAILS` **and is
+  confirmed** (so nobody can claim an admin address by signing up with it first) and that is not
+  suspended. This is checked against the database on every admin page and action, never taken
+  from the session token; everyone else gets a plain 404 and no link. Admins see an overview,
+  handle reports (dismiss, hide from Explore, make private, delete), search users and suspend or
+  restore them (not other admins or themselves), and read the action log; every action is
+  written to `AdminAuditLog` in the same transaction. A suspended account cannot sign in (also
+  not with Google), its devices are signed out, the app sends it to the sign-in page on the next
+  request and every server action refuses it.
 - All write operations are Server Actions that validate input with Zod and check ownership or
   access on the server. Password-protected sets are unlocked with a signed, user-bound cookie.
 - Every set has a term language and a definition language (12 languages, `src/lib/set-languages.ts`);
